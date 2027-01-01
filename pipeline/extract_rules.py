@@ -38,29 +38,59 @@ def classify(text):
 
 
 def split_condition_effect(sentence):
-    """「條件者，效果」/「條件時，效果」切分；切不出來就 always。"""
-    m = re.match(r"^(.{2,60}?)(?:者|時|後)，(.+)$", sentence)
+    """法條句型切分：條件者/時/後、因/於/若、主詞+應得不得。"""
+    m = re.match(r"^(.{2,120}?)(?:者|時|後|前)，(.+)$", sentence)
     if m:
         return m.group(1).strip("，"), m.group(2).strip("。")
-    m = re.match(r"^(?:因|於|若)(.{2,60}?)[，](.+)$", sentence)
+    m = re.match(r"^(?:因|於|若|在)(.{2,120}?)[，](.+)$", sentence)
     if m:
         return m.group(1).strip("，"), m.group(2).strip("。")
+    m = re.match(r"^(.{2,40}?)(應|得|不得|須|負)(.+)$", sentence)
+    if m:
+        return m.group(1).strip("，"), (m.group(2) + m.group(3)).strip("。")
     return None, sentence.strip("。")
+
+
+def list_items(text):
+    """款列舉：一、二、三、… 轉 or 條件。"""
+    items = re.findall(r"^[一二三四五六七八九十百]+、(.+)$", text, re.M)
+    items = [i.strip("。； ")[:40] for i in items if i.strip()]
+    if len(items) < 2:
+        return None
+    cond = {"type": "fact", "id": items[0]}
+    for it in items[1:]:
+        cond = {"type": "or", "a": cond, "b": {"type": "fact", "id": it}}
+    return cond
 
 
 def extract(row):
     text = row["content"].replace("\r", "\n")
-    # 取第一個實質句子（多項條文只取第一項，審查時補）
-    sentences = [s.strip() for s in re.split(r"[。\n]", text) if s.strip()]
-    main = sentences[0] if sentences else text
+    if text.strip().startswith("（刪除）") or text.strip() == "刪除":
+        return {"kind": "constitutive", "condition": {"type": "always"},
+                "effect": "本條刪除", "effectText": "本條刪除",
+                "exceptions": [], "backTranslation": "本條刪除。"}
+    # 取第一個含規範詞的句子，跳過款列舉行
+    sentences = [s.strip() for s in re.split(r"[。\n]", text)
+                 if s.strip() and not re.match(r"^[一二三四五六七八九十]+、", s.strip())]
+    main = next((s for s in sentences
+                 if not s.startswith("但")
+                 and re.search(r"應|得|不得|須|無效|視為|推定|者，", s)),
+                sentences[0] if sentences else text)
     # 但書切出
     exception_note = ""
     if "但" in main:
         main, exception_note = main.split("但", 1)
         main = main.strip("，。")
     cond_text, effect = split_condition_effect(main)
-    condition = ({"type": "fact", "id": cond_text} if cond_text
-                 else {"type": "always"})
+    if not effect:
+        effect = main.strip("，。") or "依本條規定"
+    items_cond = list_items(text)
+    if items_cond is not None and ("情形" in main or cond_text is None):
+        condition = items_cond
+        cond_text = cond_text or "符合下列情形之一"
+    else:
+        condition = ({"type": "fact", "id": cond_text} if cond_text
+                     else {"type": "always"})
     kind = classify(main)
     back = (f"若{cond_text}，則{effect}。" if cond_text
             else f"{effect}。")

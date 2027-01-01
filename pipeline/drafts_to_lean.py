@@ -62,7 +62,30 @@ def main():
     ap.add_argument("--out", required=True)
     ap.add_argument("--name", default="generatedRegistry")
     ap.add_argument("--module", default="LawLean.Expert.Generated")
+    ap.add_argument("--per-file", type=int, default=0,
+                    help="每檔最多幾條，0=單檔；全量轉換用 1000 分檔")
     args = ap.parse_args()
+
+    if args.per_file:
+        import os, subprocess, sys
+        rows_all = [json.loads(l) for l in open(args.drafts, encoding="utf-8")]
+        valid = [r for r in rows_all if r.get("valid")]
+        os.makedirs(args.out, exist_ok=True)
+        n = 0
+        for i in range(0, len(valid), args.per_file):
+            part = f"{args.out}/part{i // args.per_file:04d}.jsonl"
+            with open(part, "w", encoding="utf-8") as f:
+                for r in valid[i:i + args.per_file]:
+                    f.write(json.dumps(r, ensure_ascii=False) + "\n")
+            subprocess.run([sys.executable, __file__, "--drafts", part,
+                            "--out", part.replace(".jsonl", ".lean"),
+                            "--name", f"{args.name}{i // args.per_file}",
+                            "--module", f"{args.module}.Part{i // args.per_file}"],
+                           check=True, capture_output=True)
+            os.remove(part)
+            n += 1
+        print(f"{len(valid)} 條 -> {args.out}/ 共 {n} 檔")
+        return
 
     rows, skipped = [], 0
     with open(args.drafts, encoding="utf-8") as f:
