@@ -87,7 +87,11 @@ def extract(row):
     if not effect:
         effect = main.strip("，。") or "依本條規定"
     items_cond = list_items(text)
-    if items_cond is not None and ("情形" in main or cond_text is None):
+    if items_cond is not None and re.search(r"如下|左列|下列|情形", main):
+        condition = items_cond
+        effect = re.sub(r"(如下|左列事項|下列事項)[:：]?$", "", main).strip("，。")
+        cond_text = "符合下列情形之一"
+    elif items_cond is not None and cond_text is None:
         condition = items_cond
         cond_text = cond_text or "符合下列情形之一"
     else:
@@ -150,3 +154,18 @@ def main():
 
 if __name__ == "__main__":
     main()
+
+
+def extract_all(row):
+    """多項條文逐項抽，每項一條草稿，附 paragraph 編號。"""
+    paras = [p.strip() for p in row["content"].replace("\r", "\n").split("\n")
+             if p.strip() and not re.match(r"^[一二三四五六七八九十]+、", p.strip())
+             and re.search(r"應|得|不得|須|無效|視為|推定|者，|禁止|行為能力|權利能力|成年", p)]
+    if len(paras) <= 1:
+        return [(None, extract(row))]
+    out = []
+    for i, para in enumerate(paras, 1):
+        sub = dict(row, content=para)
+        # 款列舉在原文，逐項時把款項併回該項
+        out.append((i, extract(sub)))
+    return out
