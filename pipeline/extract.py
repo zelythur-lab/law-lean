@@ -158,6 +158,8 @@ def main():
     ap.add_argument("--out", default="drafts.jsonl")
     ap.add_argument("--law", default=None, help="只抽這部法，如 民法")
     ap.add_argument("--limit", type=int, default=20)
+    ap.add_argument("--offset", type=int, default=0,
+                    help="跳過前 N 條，續跑用")
     ap.add_argument("--backend", choices=["mock", "hf"], default="mock")
     ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
     ap.add_argument("--batch", type=int, default=8,
@@ -176,36 +178,42 @@ def main():
                 continue
             if "條" not in row["article_no"]:
                 continue  # 跳過編/章/節標題，不是條文
+            if args.offset > 0:
+                args.offset -= 1
+                continue
             rows.append(row)
             if len(rows) >= args.limit:
                 break
 
-    if extract_batch is not None:
-        all_drafts = extract_batch(rows)
-    else:
-        all_drafts = [mock_extract(r) for r in rows]
-
     ok = bad = 0
     with open(args.out, "w", encoding="utf-8") as out:
-        for row, draft in zip(rows, all_drafts):
-            if "_error" in draft:
-                err = draft.pop("_error")
+        for start in range(0, len(rows), 100):
+            chunk = rows[start:start + 100]
+            if extract_batch is not None:
+                drafts = extract_batch(chunk)
             else:
-                err = validate_draft(draft)
-            record = {
-                "law": row["law_name"],
-                "article": row["article_no"],
-                "pcode": row["pcode"],
-                "sourceText": row["content"],
-                "draft": draft,
-                "valid": err is None,
-                "error": err,
-                "extractedBy": args.backend if args.backend == "mock"
-                               else args.model,
-                "humanConfirmed": False,
-            }
-            out.write(json.dumps(record, ensure_ascii=False) + "\n")
-            ok, bad = ok + (err is None), bad + (err is not None)
+                drafts = [mock_extract(r) for r in chunk]
+            for row, draft in zip(chunk, drafts):
+                if "_error" in draft:
+                    err = draft.pop("_error")
+                else:
+                    err = validate_draft(draft)
+                if err is None:
+                    ok += 1
+                else:
+                    bad += 1
+                out.write(json.dumps({
+                    "law": row["law_name"], "article": row["article_no"],
+                    "pcode": row["pcode"], "sourceText": row["content"],
+                    "draft": draft, "valid": err is None, "error": err,
+                    "extractedBy": args.model if args.backend == "hf"
+                                   else "mock",
+                    "humanConfirmed": False,
+                }, ensure_ascii=False) + "\n")
+            out.flush()
+            print(f"已落地 {min(start + 100, len(rows))}/{len(rows)}",
+                  flush=True)
+
     print(f"抽取 {len(rows)} 條：合法草稿 {ok}、不合格 {bad} -> {args.out}")
     print("提醒：草稿還沒進註冊表，要人工確認 + 差別測試全過才行。")
 
