@@ -1,0 +1,6 @@
+name = "law-lean"
+version = "0.1.0"
+defaultTargets = ["LawLean"]
+
+[[lean_lib]]
+name = "LawLean"
