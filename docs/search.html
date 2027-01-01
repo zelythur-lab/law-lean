@@ -380,6 +380,12 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       });
 
       const db = JSON.parse(document.getElementById('law-lean-json').textContent);
+      db.statutes.forEach((x,i)=>{x.id=i;x.raw=x.sourceText;x.cond=x.conditionText;x.effect=x.outcomeText;x.ex=x.exceptionText||'（無）';x.ledger='（無）';x.trustLabel='草稿';});
+      fetch('shards/manifest.json').then(r=>r.json()).then(manifest=>{
+        window.__shardManifest=manifest;
+        const total=manifest.reduce((a,m)=>a+m.count,0);
+        const el=document.querySelector('h1'); if(el) el.textContent='條文查詢（全量 '+total.toLocaleString()+' 條分片）';
+      }).catch(()=>{});
       const normBadgeClass = {
         obligation: 'bg-light-norm-obligation-container dark:bg-dark-norm-obligation-container text-light-on-norm-obligation-container dark:text-dark-on-norm-obligation-container',
         power: 'bg-light-norm-power-container dark:bg-dark-norm-power-container text-light-on-norm-power-container dark:text-dark-on-norm-power-container',
