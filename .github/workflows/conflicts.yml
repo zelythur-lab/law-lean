@@ -1,0 +1,25 @@
+name: find-conflicts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '0 2 * * 1'
+jobs:
+  conflicts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Build law db
+        run: python3 pipeline/build_db.py --out .lawdb
+      - name: L1 audit
+        run: python3 pipeline/audit_all.py
+      - name: Find conflicts
+        run: python3 pipeline/find_conflicts.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: conflict-report
+          path: |
+            pipeline/L1_REPORT.md
+            docs/conflicts.json
