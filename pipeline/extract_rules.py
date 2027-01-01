@@ -49,7 +49,7 @@ def validate_draft(d):
         return "缺 backTranslation（反向翻譯是必填緩衝層）"
     return None
 
-POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請"]
+POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請", "召集", "終止", "辭任", "解任", "指定", "承認", "追認"]
 
 
 def classify(text):
@@ -57,7 +57,7 @@ def classify(text):
         return "constitutive"
     if "不得" in text or "禁止" in text:
         return "prohibition"
-    if re.search(r"(^|，|；)得|得請求|得為|得因|得於|得.{0,8}(聲請|請求|解除|撤銷|宣告)", text):
+    if re.search(r"(^|，|；)得|得請求|得為|得因|得於|得.{0,8}(聲請|請求|解除|撤銷|宣告|召集|終止|辭任|解任|指定|承認|追認)", text):
         return "power" if any(w in text for w in POWER_WORDS) else "permission"
     if "應" in text or "須" in text or "負" in text and "責任" in text:
         return "obligation"
