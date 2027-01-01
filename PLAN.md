@@ -286,3 +286,17 @@ law-lean/
   Lean 4.37.1 `lake build` 全過，具體案件 example 由 kernel 驗算。
   待接：以時定期間的時刻版求值、修正版快照、一則具體裁判、
   一個真實案件差別測試。
+- 2027-01-01：用戶定案直接做完整專案、剩下掛 Colab 跑資料庫。
+  核心全層已落地並編譯通過（27 jobs）：Core/Time（雙時間軸）、
+  Core/Fact（事實維度）、Core/Norm（規則 IR 與註冊表）、
+  Core/Eval（可廢止求值器，含阻卻違法種子案件）、
+  Core/Interpretation（解釋參數與敏感度）、Core/Review（審查管線）、
+  Ledger（覆寫帳本與憲法效力）、Procedure（程序前置環境）、
+  Pipeline/Draft（AI 抽取緩衝層）。
+  資料庫管線 pipeline/build_db.py 已實測：全國法規資料庫開放資料
+  法律 1,351 部、條文 51,461 條進 SQLite + articles.jsonl；
+  colab/law_db.ipynb 自包含筆記本，掛 Colab 依序執行即可，
+  命令（order）全抓在 Colab 跑。
+  尚未完成：八千餘部法規逐條形式化（靠 Colab 資料庫 + AI 抽取
+  管線逐步推進，草稿過反向翻譯/差別測試/人工確認才進註冊表）、
+  憲判與大法庭見解資料入帳本、真實判決差別測試案件庫。
