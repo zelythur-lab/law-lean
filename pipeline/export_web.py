@@ -53,14 +53,14 @@ def main():
                 continue
             import re
             art = re.search(r"第\s*([\d\-]+)\s*條", row["article_no"]).group(1)
-            for para, d in extract_all(row):
+            for para, d, para_text in extract_all(row):
                 if (row["law_name"], art, para) in seen:
                     continue
                 rules.append({
                     "law": row["law_name"], "article": art, "para": para,
                     "kind": d["kind"], "condition": d["condition"],
                     "effect": d["effect"], "effectText": d["effectText"],
-                    "sourceText": row["content"], "exceptions": [],
+                    "sourceText": para_text, "exceptions": [],
                     "priority": 0})
     os.makedirs("web", exist_ok=True)
     with open("web/rules.json", "w", encoding="utf-8") as f:

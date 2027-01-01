@@ -162,14 +162,22 @@ if __name__ == "__main__":
 
 def extract_all(row):
     """多項條文逐項抽，每項一條草稿，附 paragraph 編號。"""
-    paras = [p.strip() for p in row["content"].replace("\r", "\n").split("\n")
-             if p.strip() and not re.match(r"^[一二三四五六七八九十]+、", p.strip())
-             and re.search(r"應|得|不得|須|無效|視為|推定|者，|禁止|行為能力|權利能力|成年", p)]
+    # 逐項拆分：款列舉併回所屬項，每項原文分開
+    paras = []
+    for p in row["content"].replace("\r", "\n").split("\n"):
+        p = p.strip()
+        if not p:
+            continue
+        if re.match(r"^[一二三四五六七八九十]+、", p) and paras:
+            paras[-1] += "\n" + p
+        else:
+            paras.append(p)
+    paras = [p for p in paras
+             if re.search(r"應|得|不得|須|無效|視為|推定|者，|禁止|行為能力|權利能力|成年", p)]
     if len(paras) <= 1:
-        return [(None, extract(row))]
+        return [(None, extract(row), row["content"])]
     out = []
     for i, para in enumerate(paras, 1):
         sub = dict(row, content=para)
-        # 款列舉在原文，逐項時把款項併回該項
-        out.append((i, extract(sub)))
+        out.append((i, extract(sub), para))
     return out
