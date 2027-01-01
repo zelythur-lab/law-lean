@@ -21,8 +21,8 @@
 ```
 
 憲判與大法庭另外抓（司法院網站擋直接連線，走瀏覽器）：
-`pipeline/cons_all.json`（憲判 60 筆）、
-`pipeline/grand_chamber_list.json`（大法庭 65 筆），
+`pipeline/data/cons_all.json`（憲判 60 筆）、
+`pipeline/data/grand_chamber_list.json`（大法庭 65 筆），
 進 Ledger 效力帳本，掃描時先標記已失效條文。
 
 ## 為什麼不用 LLM 抽取

@@ -20,7 +20,34 @@ import sys
 import os
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from extract import validate_draft  # noqa: E402
+KINDS = {"obligation", "prohibition", "permission", "power", "constitutive"}
+
+
+def validate_expr(e):
+    if not isinstance(e, dict) or "type" not in e:
+        return "condition 格式錯誤"
+    if e["type"] in ("fact", "param"):
+        return None if e.get("id") else "fact/param 缺 id"
+    if e["type"] == "always":
+        return None
+    if e["type"] == "not":
+        return validate_expr(e.get("a"))
+    if e["type"] in ("and", "or"):
+        return validate_expr(e.get("a")) or validate_expr(e.get("b"))
+    return f"未知 condition type：{e['type']}"
+
+
+def validate_draft(d):
+    if d.get("kind") not in KINDS:
+        return f"kind 不合法：{d.get('kind')}"
+    err = validate_expr(d.get("condition"))
+    if err:
+        return err
+    if not d.get("effect"):
+        return "缺 effect"
+    if not d.get("backTranslation"):
+        return "缺 backTranslation（反向翻譯是必填緩衝層）"
+    return None
 
 POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請"]
 

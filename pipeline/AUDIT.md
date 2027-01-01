@@ -22,6 +22,6 @@
 
 ## 已停用路線
 
-extract.py（LLM 抽取，Colab 備援）、extract_nim.py（NIM 實測逾時）、
-train_lora.py / make_dataset.py / seed_gold.jsonl（自己的模型路線，
+archive/extract.py（LLM 抽取，Colab 備援）、
+archive/train_lora.py / make_dataset.py / seed_gold.jsonl（自己的模型路線，
 2027-01-01 改專家系統後停用，檔案留著不用）。
