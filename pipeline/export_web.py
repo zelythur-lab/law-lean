@@ -60,7 +60,7 @@ def main():
                     "law": row["law_name"], "article": art, "para": para, "sent": sent,
                     "kind": d["kind"], "condition": d["condition"],
                     "effect": d["effect"], "effectText": d["effectText"],
-                    "sourceText": para_text, "exceptions": [],
+                    "sourceText": para_text, "exceptions": [], "exceptionText": d.get("exceptionText",""),
                     "priority": 0})
     os.makedirs("web", exist_ok=True)
     with open("web/rules.json", "w", encoding="utf-8") as f:

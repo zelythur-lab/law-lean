@@ -83,12 +83,15 @@ def extract(row):
                 sentences[0] if sentences else text)
     # 除…外是例外不是條件，先拿掉避免條件翻反
     main = re.sub(r"\s+", "", main)
+    exc_m = re.search(r"除([^，。]{1,30})外，?", main)
+    exception_text = exc_m.group(1) if exc_m else ""
     main = re.sub(r"除[^，。]{1,30}外，?", "", main)
     # 但書切出
     exception_note = ""
     if "但" in main:
         main, exception_note = main.split("但", 1)
         main = main.strip("，。")
+        exception_text = (exception_text + "；" if exception_text else "") + "但" + exception_note.strip("。")
     cond_text, effect = split_condition_effect(main)
     if not effect:
         effect = main.strip("，。") or "依本條規定"
@@ -113,7 +116,7 @@ def extract(row):
         "condition": condition,
         "effect": effect[:40],
         "effectText": effect,
-        "exceptions": [],
+        "exceptions": [], "exceptionText": exception_text,
         "backTranslation": back,
     }
 

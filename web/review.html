@@ -79,6 +79,7 @@ function render(){
       <p><b>種類</b>：${g.kind}</p>
       <p><b>條件</b>：${condText(g.condition)}</p>
       <p><b>結果</b>：${g.effectText||g.effect}</p>
+      <p><b>但書/例外（優先 if）</b>：${g.exceptionText||'（無）'}</p>
       <div class="chips" data-i="${gi2}"></div>
       <textarea id="note-${gi2}" placeholder="錯誤原因（按錯誤時填）">${j?j.note||'':''}</textarea><br>
       <button class="ok" onclick="judgeAt(${gi2},true)">正確</button>
