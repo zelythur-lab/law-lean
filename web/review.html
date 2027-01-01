@@ -81,9 +81,11 @@ function render(){
     <button onclick="idx=Math.max(0,idx-1);save();render()">上一條</button>
     <button onclick="idx++;save();render()">下一條</button>
   </div>`;
+  renderChips();
 }
 const QUICK=['結果重複條件','條件切錯','主句選錯','種類錯','漏例外','漏但書','效果截斷','條件漏了','結果不完整','準用句搶主句'];
 function renderChips(){
+  if(!document.getElementById('chips'))return;
   document.getElementById('chips').innerHTML=QUICK.map(q=>
     `<span class="chip" onclick="addNote('${q}')">${q}</span>`).join('');
 }
