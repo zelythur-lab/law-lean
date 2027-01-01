@@ -49,15 +49,23 @@ def validate_draft(d):
         return "缺 backTranslation（反向翻譯是必填緩衝層）"
     return None
 
-POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請", "召集", "終止", "辭任", "解任", "指定", "承認", "追認"]
+POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請", "召集", "終止", "辭任", "解任", "指定", "承認", "追認", "撤回", "讓與", "主張", "行使", "拍賣", "提存", "減輕", "免除", "申請", "催告", "除去", "解散", "變更", "求償", "抗辯"]
 
 
 def classify(text):
     if re.search(r"無效|視為|推定|即為|構成|為成年|無行為能力|有限制行為能力", text):
         return "constitutive"
+    if re.search(r"準用之$|亦同$|從其約定$|依本章之規定$|依.*之規定$", text):
+        return "constitutive"
+    if re.search(r"應以.*(同意|過半數|決之)|應有.*(出席|同意)", text):
+        return "constitutive"
     if "不得" in text or "禁止" in text:
         return "prohibition"
-    if re.search(r"(^|，|；)得|得請求|得為|得因|得於|得.{0,8}(聲請|請求|解除|撤銷|宣告|召集|終止|辭任|解任|指定|承認|追認)", text):
+    if re.search(r"無須|不負.*責任|僅就.*負", text):
+        return "permission"
+    if "有求償權" in text or "有.*請求權" in text:
+        return "power"
+    if re.search(r"得", text) and "應得" not in text and "所得" not in text:
         return "power" if any(w in text for w in POWER_WORDS) else "permission"
     if "應" in text or "須" in text or "負" in text and "責任" in text:
         return "obligation"
