@@ -101,11 +101,14 @@ def civilGeneralRegistry : Registry where
 def fullRegistry : Registry where
   rules := seedRegistry.rules ++ civilGeneralRegistry.rules
 
+-- 多條同時觸發時結論為 none、效果進 conflicts，不硬選；
+-- 專家系統的正確輸出是適用條文清單加爭點，不是單一結論。
 example : (evaluate fullRegistry
-    (caseEnv ["未滿七歲"])).conclusion = some "無行為能力" := rfl
+    (caseEnv ["未滿七歲"])).applied.contains ⟨"民法", "13", some 1⟩
+    = true := rfl
 
 example : (evaluate fullRegistry
-    (caseEnv ["失蹤滿七年", "利害關係人或檢察官聲請"])).conclusion
-    = some "法院得為死亡之宣告" := rfl
+    (caseEnv ["失蹤滿七年", "利害關係人或檢察官聲請"])).applied.contains
+    ⟨"民法", "8", some 1⟩ = true := rfl
 
 end LawLean.Expert

@@ -91,7 +91,7 @@ def evaluate (reg : Registry) (env : Env) : EvalResult :=
   let top := surviving.filter (·.priority == maxPriority)
   let effects := top.map (·.effect)
   let uniqueEffects := dedup effects
-  { conclusion := uniqueEffects.head?
+  { conclusion := if uniqueEffects.length == 1 then uniqueEffects.head? else none
     applied := surviving.map (·.id)
     defeated := defeated.map (·.id)
     conflicts := if uniqueEffects.length > 1 then uniqueEffects else []
