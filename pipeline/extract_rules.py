@@ -182,6 +182,14 @@ def extract_all(row):
         head = lines[0]
         rest = "\n".join(lines[1:])
         sents = [x.strip() for x in re.split(r"[。；]", head) if x.strip()]
+        # 但書不拆句：但開頭的句子併回前一句當例外
+        merged = []
+        for x in sents:
+            if x.startswith("但") and merged:
+                merged[-1] += "。" + x
+            else:
+                merged.append(x)
+        sents = merged
         if len(sents) <= 1:
             out.append((i if len(paras) > 1 else None, 1,
                         extract(dict(row, content=para)), para))
