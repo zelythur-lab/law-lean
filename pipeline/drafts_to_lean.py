@@ -73,7 +73,13 @@ def main():
             else:
                 skipped += 1
 
-    body = ",\n".join(rule_lean(r) for r in rows)
+    # 分塊避免 Lean 遞迴深度上限（1225 條單一 list 會爆）
+    chunks = [rows[i:i + 100] for i in range(0, len(rows), 100)]
+    chunk_defs = ""
+    for i, chunk in enumerate(chunks):
+        body = ",\n".join(rule_lean(r) for r in chunk)
+        chunk_defs += f"def {args.name}Chunk{i} : List Rule := [\n{body}\n]\n\n"
+    joiner = " ++ ".join(f"{args.name}Chunk{i}" for i in range(len(chunks)))
     src = f'''/-
   {args.module} — 草稿轉換生成，未人工審查
   來源 {args.drafts}：{len(rows)} 條入庫、{skipped} 條不合格跳過。
@@ -86,10 +92,8 @@ namespace LawLean.Expert
 
 open LawLean.Core
 
-def {args.name} : Registry where
-  rules := [
-{body}
-  ]
+{chunk_defs}def {args.name} : Registry where
+  rules := {joiner}
 
 end LawLean.Expert
 '''

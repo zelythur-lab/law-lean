@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""無 LLM 規則式抽取器：靠法條句型，不靠模型。
+
+台灣法條句型高度固定：
+  「X者，Y」 條件 X、效果 Y
+  「但…」    但書例外
+  不得/禁止 -> prohibition，得 -> permission/power，
+  應/須/負責任 -> obligation，無效/視為/推定 -> constitutive
+確定性、免費、本機秒跑，格式永遠合法。
+代價：條件切分粗糙、kind 判讀約八成、複雜句型會切錯，
+一樣要人工審查，但不用等 Colab、不用 GPU。
+
+用法：
+  python3 extract_rules.py --articles lawdb/articles.jsonl --law 民法 --limit 1225
+"""
+import argparse
+import json
+import re
+import sys
+import os
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from extract import validate_draft  # noqa: E402
+
+POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請"]
+
+
+def classify(text):
+    if re.search(r"無效|視為|推定|即為|構成|為成年|無行為能力|有限制行為能力", text):
+        return "constitutive"
+    if "不得" in text or "禁止" in text:
+        return "prohibition"
+    if re.search(r"(^|，|；)得|得請求|得為|得因|得於", text):
+        return "power" if any(w in text for w in POWER_WORDS) else "permission"
+    if "應" in text or "須" in text or "負" in text and "責任" in text:
+        return "obligation"
+    return "constitutive"
+
+
+def split_condition_effect(sentence):
+    """「條件者，效果」/「條件時，效果」切分；切不出來就 always。"""
+    m = re.match(r"^(.{2,60}?)(?:者|時|後)，(.+)$", sentence)
+    if m:
+        return m.group(1).strip("，"), m.group(2).strip("。")
+    m = re.match(r"^(?:因|於|若)(.{2,60}?)[，](.+)$", sentence)
+    if m:
+        return m.group(1).strip("，"), m.group(2).strip("。")
+    return None, sentence.strip("。")
+
+
+def extract(row):
+    text = row["content"].replace("\r", "\n")
+    # 取第一個實質句子（多項條文只取第一項，審查時補）
+    sentences = [s.strip() for s in re.split(r"[。\n]", text) if s.strip()]
+    main = sentences[0] if sentences else text
+    # 但書切出
+    exception_note = ""
+    if "但" in main:
+        main, exception_note = main.split("但", 1)
+        main = main.strip("，。")
+    cond_text, effect = split_condition_effect(main)
+    condition = ({"type": "fact", "id": cond_text} if cond_text
+                 else {"type": "always"})
+    kind = classify(main)
+    back = (f"若{cond_text}，則{effect}。" if cond_text
+            else f"{effect}。")
+    if exception_note:
+        back += f"但{exception_note.strip('。')}。"
+    return {
+        "kind": kind,
+        "condition": condition,
+        "effect": effect[:40],
+        "effectText": main,
+        "exceptions": [],
+        "backTranslation": back,
+    }
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--articles", default="lawdb/articles.jsonl")
+    ap.add_argument("--out", default="drafts.jsonl")
+    ap.add_argument("--law", default=None)
+    ap.add_argument("--limit", type=int, default=50)
+    ap.add_argument("--offset", type=int, default=0)
+    args = ap.parse_args()
+
+    rows, skip = [], args.offset
+    with open(args.articles, encoding="utf-8") as f:
+        for line in f:
+            row = json.loads(line)
+            if args.law and row["law_name"] != args.law:
+                continue
+            if "條" not in row["article_no"]:
+                continue
+            if skip > 0:
+                skip -= 1
+                continue
+            rows.append(row)
+            if len(rows) >= args.limit:
+                break
+
+    ok = 0
+    with open(args.out, "w", encoding="utf-8") as out:
+        for row in rows:
+            draft = extract(row)
+            err = validate_draft(draft)
+            ok += err is None
+            out.write(json.dumps({
+                "law": row["law_name"], "article": row["article_no"],
+                "pcode": row["pcode"], "sourceText": row["content"],
+                "draft": draft, "valid": err is None, "error": err,
+                "extractedBy": "rule-based", "humanConfirmed": False,
+            }, ensure_ascii=False) + "\n")
+    print(f"抽取 {len(rows)} 條：合法草稿 {ok}、不合格 {len(rows) - ok}"
+          f" -> {args.out}")
+
+
+if __name__ == "__main__":
+    main()
