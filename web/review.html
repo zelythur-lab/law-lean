@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>law-lean 人工審查</title>
+<style>
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.6}
+.card{border:1px solid #ddd;border-radius:8px;padding:14px;margin:10px 0}
+.src{background:#f6f6f6;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:14px}
+button{padding:10px 22px;font-size:16px;margin:6px;cursor:pointer}
+.ok{background:#1a73e8;color:#fff;border:0}.bad{background:#d93025;color:#fff;border:0}
+textarea{width:100%;height:70px}
+</style>
+</head>
+<body>
+<h1>人工審查</h1>
+<p>逐條看：原文和轉換結果對不對。對就按「正確」，錯就按「錯誤」並寫原因。進度自動存瀏覽器，審完按匯出把結果給我。</p>
+<p id="prog"></p>
+<div id="box"></div>
+<button id="export">匯出審查結果 JSON</button>
+<script>
+let RULES=[], idx=+(localStorage.getItem('review_idx')||0);
+let results=JSON.parse(localStorage.getItem('review_results')||'{}');
+function condText(e){
+  if(!e)return''; 
+  if(e.type==='always')return'（無條件）';
+  if(e.type==='fact'||e.type==='param')return e.id;
+  if(e.type==='not')return '非（'+condText(e.a)+'）';
+  if(e.type==='and')return condText(e.a)+' 且 '+condText(e.b);
+  if(e.type==='or')return condText(e.a)+' 或 '+condText(e.b);
+  return e.type;
+}
+function render(){
+  document.getElementById('prog').textContent=
+    `第 ${idx+1} / ${RULES.length} 條，已審 ${Object.keys(results).length} 條`;
+  const r=RULES[idx]; if(!r){document.getElementById('box').innerHTML='審完了';return;}
+  document.getElementById('box').innerHTML=`
+  <div class="card">
+    <h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}</h2>
+    <div class="src">${r.sourceText||''}</div>
+    <p><b>種類</b>：${r.kind}</p>
+    <p><b>條件</b>：${condText(r.condition)}</p>
+    <p><b>結果</b>：${r.effectText||r.effect}</p>
+    <textarea id="note" placeholder="錯誤原因（按錯誤時填）"></textarea><br>
+    <button class="ok" onclick="judge(true)">正確</button>
+    <button class="bad" onclick="judge(false)">錯誤</button>
+    <button onclick="idx=Math.max(0,idx-1);save();render()">上一條</button>
+    <button onclick="idx++;save();render()">跳過</button>
+  </div>`;
+}
+function save(){localStorage.setItem('review_idx',idx);
+  localStorage.setItem('review_results',JSON.stringify(results));}
+function judge(ok){
+  const r=RULES[idx];
+  results[r.law+'|'+r.article+'|'+(r.para||'')] =
+    {ok, note:document.getElementById('note').value};
+  idx++; save(); render();
+}
+document.getElementById('export').onclick=()=>{
+  const blob=new Blob([JSON.stringify(results,null,1)],{type:'application/json'});
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+  a.download='review-results.json';a.click();
+};
+fetch('rules.json').then(r=>r.json()).then(d=>{RULES=d;render();});
+</script>
+</body>
+</html>
