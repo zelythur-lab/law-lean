@@ -73,7 +73,7 @@ def extract(row):
                 "effect": "本條刪除", "effectText": "本條刪除",
                 "exceptions": [], "backTranslation": "本條刪除。"}
     # 取第一個含規範詞的句子，跳過款列舉行
-    sentences = [s.strip() for s in re.split(r"[。\n]", text)
+    sentences = [s.strip() for s in re.split(r"。", text)
                  if s.strip() and not re.match(r"^[一二三四五六七八九十]+、", s.strip())]
     main = next((s for s in sentences
                  if not s.startswith("但")
