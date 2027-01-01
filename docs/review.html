@@ -104,6 +104,17 @@ function judgeAt(i,ok){
   results[key(RULES[i])]={ok,note:document.getElementById('note-'+i).value};
   save();render();
 }
+const QUICK=['結果重複條件','條件切錯','主句選錯','種類錯','漏例外','漏但書','效果截斷','條件漏了','結果不完整','準用句搶主句'];
+function renderChips(){
+  document.querySelectorAll('.chips').forEach(el=>{
+    el.innerHTML=QUICK.map(q=>`<span class="chip" onclick="addNote(${el.dataset.i},'${q}')">${q}</span>`).join('');
+  });
+}
+function addNote(i,q){
+  const t=document.getElementById('note-'+i);
+  t.value=t.value?(t.value.endsWith('；')?t.value+q:t.value+'；'+q):q;
+  t.focus();
+}
 function save(){localStorage.setItem('review_idx',idx);
   localStorage.setItem('review_results',JSON.stringify(results));}
 function judge(ok){judgeAt(idx,ok);return;
