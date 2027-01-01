@@ -106,12 +106,13 @@ def mock_extract(row):
 
 def hf_extract_factory(model_name):
     import torch
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import (AutoModelForCausalLM, AutoTokenizer,
+                              BitsAndBytesConfig)
 
     tok = AutoTokenizer.from_pretrained(model_name)
     model = AutoModelForCausalLM.from_pretrained(
-        model_name, torch_dtype=torch.float16, device_map="auto",
-        load_in_4bit=True)
+        model_name, dtype=torch.float16, device_map="auto",
+        quantization_config=BitsAndBytesConfig(load_in_4bit=True))
 
     def extract(row):
         msgs = [{"role": "user", "content": build_prompt(row)}]
