@@ -172,8 +172,7 @@ def extract_all(row):
             paras[-1] += "\n" + p
         else:
             paras.append(p)
-    paras = [p for p in paras
-             if re.search(r"應|得|不得|須|無效|視為|推定|者，|禁止|行為能力|權利能力|成年", p)]
+    # 不過濾：每一項都保留，項號才是真的
     if len(paras) <= 1:
         return [(None, extract(row), row["content"])]
     out = []
