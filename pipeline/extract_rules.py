@@ -39,6 +39,9 @@ def classify(text):
 
 def split_condition_effect(sentence):
     """法條句型切分：條件者/時/後、因/於/若、主詞+應得不得。"""
+    m = re.match(r"^(.{2,120}?)者，((?:應|得|不得|須|負|由|以|視為|推定).+)$", sentence)
+    if m:
+        return m.group(1).strip("，"), m.group(2).strip("。")
     m = re.match(r"^(.{2,120}?)(?:者|時|後|前)，(.+)$", sentence)
     if m:
         return m.group(1).strip("，"), m.group(2).strip("。")
@@ -77,6 +80,7 @@ def extract(row):
                  and re.search(r"應|得|不得|須|無效|視為|推定|者，", s)),
                 sentences[0] if sentences else text)
     # 除…外是例外不是條件，先拿掉避免條件翻反
+    main = re.sub(r"\s+", "", main)
     main = re.sub(r"除[^，。]{1,30}外，?", "", main)
     # 但書切出
     exception_note = ""
@@ -89,7 +93,7 @@ def extract(row):
     items_cond = list_items(text)
     if items_cond is not None and re.search(r"如下|左列|下列|情形", main):
         condition = items_cond
-        effect = re.sub(r"(如下|左列事項|下列事項)[:：]?$", "", main).strip("，。")
+        effect = re.sub(r"(如下|左列事項|下列事項)?[:：]?$", "", main).strip("，。：")
         cond_text = "符合下列情形之一"
     elif items_cond is not None and cond_text is None:
         condition = items_cond
