@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+"""草稿 -> Lean 規則庫轉換器。
+
+把 extract.py 的 drafts.jsonl 轉成 Lean Registry 原始碼，
+人工審查改的是生成檔，不用手刻每一條。
+只轉 valid 草稿；kind 分錯、語意翻反這類問題轉換器抓不到，
+生成檔頭會標明未審查，審完再改標記並 import 進 LawLean.lean。
+
+用法：
+  python3 drafts_to_lean.py --drafts drafts.jsonl \
+      --out LawLean/Expert/Generated.lean --name generatedRegistry
+"""
+import argparse
+import json
+import re
+
+KINDS = {"obligation", "prohibition", "permission", "power", "constitutive"}
+
+
+def esc(s):
+    return (s or "").replace("\\", "\\\\").replace('"', '\\"') \
+                    .replace("\n", " ").replace("\r", " ")
+
+
+def expr(e):
+    t = e.get("type")
+    if t == "always":
+        return ".always"
+    if t == "never":
+        return ".never"
+    if t in ("fact", "param"):
+        return f'(.{t} "{esc(e.get("id", ""))}")'
+    if t == "not":
+        return f"(.not {expr(e['a'])})"
+    if t in ("and", "or"):
+        return f"(.{t} {expr(e['a'])} {expr(e['b'])})"
+    raise ValueError(f"未知表達式 {t}")
+
+
+def article_num(article):
+    m = re.search(r"第\s*([\d\-]+)\s*條", article or "")
+    return m.group(1) if m else (article or "").strip()
+
+
+def rule_lean(row):
+    d = row["draft"]
+    kind = d.get("kind") if d.get("kind") in KINDS else "constitutive"
+    exc = ", ".join(
+        f'⟨"{esc(x.get("law", ""))}", "{esc(str(x.get("article", "")))}", none⟩'
+        for x in d.get("exceptions", []) if isinstance(x, dict))
+    return f'''    {{ id := ⟨"{esc(row["law"])}", "{article_num(row["article"])}", none⟩,
+      kind := .{kind},
+      condition := {expr(d["condition"])},
+      effect := "{esc(d.get("effect", ""))}",
+      effectText := "{esc(d.get("effectText", ""))}",
+      sourceText := "{esc(row.get("sourceText", ""))}"{f", exceptions := [{exc}]" if exc else ""} }}'''
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--drafts", required=True)
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--name", default="generatedRegistry")
+    ap.add_argument("--module", default="LawLean.Expert.Generated")
+    args = ap.parse_args()
+
+    rows, skipped = [], 0
+    with open(args.drafts, encoding="utf-8") as f:
+        for line in f:
+            r = json.loads(line)
+            if r.get("valid"):
+                rows.append(r)
+            else:
+                skipped += 1
+
+    body = ",\n".join(rule_lean(r) for r in rows)
+    src = f'''/-
+  {args.module} — 草稿轉換生成，未人工審查
+  來源 {args.drafts}：{len(rows)} 條入庫、{skipped} 條不合格跳過。
+  審查重點：kind 分類、多項條文只抽第一項、雙重否定翻反、簡體字。
+-/
+
+import LawLean.Expert.Expert
+
+namespace LawLean.Expert
+
+open LawLean.Core
+
+def {args.name} : Registry where
+  rules := [
+{body}
+  ]
+
+end LawLean.Expert
+'''
+    with open(args.out, "w", encoding="utf-8") as f:
+        f.write(src)
+    print(f"{len(rows)} 條 -> {args.out}（跳過不合格 {skipped}）")
+
+
+if __name__ == "__main__":
+    main()
