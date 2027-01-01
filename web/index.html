@@ -48,8 +48,14 @@ function evalExpr(e){
   } return false;
 }
 const rid=r=>r.law+'|'+r.article;
+function mentions(e){
+  if(!e)return false;
+  if(e.type==='fact'||e.type==='param')return selected.has(e.id);
+  return mentions(e.a)||mentions(e.b);
+}
 function evaluate(){
-  const triggered=RULES.filter(r=>evalExpr(r.condition));
+  // 只看條件提到已選事實的規則，避免 always/not 規則灌爆結果
+  const triggered=RULES.filter(r=>mentions(r.condition)&&evalExpr(r.condition));
   const tids=new Set(triggered.map(rid));
   const defeated=triggered.filter(r=>(r.exceptions||[]).some(x=>tids.has(x.law+'|'+x.article)));
   const surviving=triggered.filter(r=>!defeated.includes(r));
