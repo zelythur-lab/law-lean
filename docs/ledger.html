@@ -453,7 +453,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           </article>
         `;
       };
-      document.getElementById('expiration-wall').innerHTML = pendingItems.map(renderCard).join('');
+      document.getElementById('expiration-wall').innerHTML = pendingItems.map(i => renderCard(i, false)).join('');
       document.getElementById('amended-wall').innerHTML = amendedItems.map(i => renderCard(i, true)).join('');
 
       // 2. 憲判字前後對照
