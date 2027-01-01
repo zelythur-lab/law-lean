@@ -552,7 +552,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         const pillCls = isOverdue
           ? 'bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container'
           : (item.remainingDays <= 90 ? 'bg-light-trust-tested-container dark:bg-dark-trust-tested-container text-light-on-trust-tested-container dark:text-dark-on-trust-tested-container' : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container');
-        const dayText = isOverdue ? `已逾期 ${Math.abs(item.remainingDays)} 天` : `剩餘 ${item.remainingDays} 天`;
+        const dayText = isOverdue ? `期限屆滿 ${Math.abs(item.remainingDays)} 天（修法狀態未追蹤）` : `剩餘 ${item.remainingDays} 天`;
         return `
           <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border ${borderCls} p-gutter-md flex flex-col gap-gutter-sm">
             <div class="flex items-center justify-between gap-gutter-sm">
