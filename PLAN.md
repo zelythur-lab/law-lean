@@ -295,8 +295,9 @@ law-lean/
   Pipeline/Draft（AI 抽取緩衝層）。
   資料庫管線 pipeline/build_db.py 已實測：全國法規資料庫開放資料
   法律 1,351 部、條文 51,461 條進 SQLite + articles.jsonl；
-  colab/law_db.ipynb 自包含筆記本，掛 Colab 依序執行即可，
-  命令（order）全抓在 Colab 跑。
+  colab/law_db.ipynb 自包含筆記本，掛 Colab 依序執行即可；
+  2027-01-01 用戶已在 Colab 全抓完成：法規 11,814 部、
+  條文 237,107 條（法律加命令）。
   尚未完成：八千餘部法規逐條形式化（靠 Colab 資料庫 + AI 抽取
   管線逐步推進，草稿過反向翻譯/差別測試/人工確認才進註冊表）、
   憲判與大法庭見解資料入帳本、真實判決差別測試案件庫。
