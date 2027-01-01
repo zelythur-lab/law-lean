@@ -111,7 +111,7 @@ def extract(row):
     # 除…外是例外不是條件，先拿掉避免條件翻反
     main = re.sub(r"\s+", "", main)
     exc_m = re.search(r"除([^，。]{1,30})外，?", main)
-    exception_text = exc_m.group(1) if exc_m else ""
+    exception_text = f"除{exc_m.group(1)}外" if exc_m else ""
     main = re.sub(r"除[^，。]{1,30}外，?", "", main)
     # 但書切出
     exception_note = ""
