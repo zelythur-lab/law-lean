@@ -76,6 +76,8 @@ def extract(row):
                  if not s.startswith("但")
                  and re.search(r"應|得|不得|須|無效|視為|推定|者，", s)),
                 sentences[0] if sentences else text)
+    # 除…外是例外不是條件，先拿掉避免條件翻反
+    main = re.sub(r"除[^，。]{1,30}外，?", "", main)
     # 但書切出
     exception_note = ""
     if "但" in main:
