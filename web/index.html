@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>law-lean 法律專家系統</title>
+<style>
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.6}
+h1{font-size:22px} .sub{color:#666;font-size:14px}
+input{width:100%;padding:10px;font-size:16px;box-sizing:border-box}
+.chip{display:inline-block;border:1px solid #999;border-radius:999px;padding:2px 10px;margin:3px;cursor:pointer;font-size:14px}
+.chip.on{background:#1a73e8;color:#fff;border-color:#1a73e8}
+.card{border:1px solid #ddd;border-radius:8px;padding:10px 14px;margin:8px 0}
+.defeated{opacity:.55} .kind{font-size:12px;color:#1a73e8}
+.src{font-size:13px;color:#555;white-space:pre-wrap}
+button{padding:8px 18px;font-size:16px;margin:10px 0}
+</style>
+</head>
+<body>
+<h1>law-lean 法律專家系統</h1>
+<p class="sub">民法全部規則骨架（未人工審查）＋種子人工規則。勾選已證明的事實，引擎回適用條文、被例外撤銷與競合。純前端，無後端。</p>
+<input id="q" placeholder="搜尋事實，例如：故意、失蹤、未滿七歲">
+<div id="facts"></div>
+<button id="run">推論</button>
+<div id="out"></div>
+<script>
+let RULES=[], selected=new Set();
+const factIds=()=>{const s=new Set();
+  const walk=e=>{if(!e)return; if(e.type==='fact')s.add(e.id); walk(e.a); walk(e.b);};
+  RULES.forEach(r=>walk(r.condition)); return [...s];};
+let ALLFACTS=[];
+function renderFacts(){
+  const q=document.getElementById('q').value.trim();
+  const list=ALLFACTS.filter(f=>selected.has(f)||!q||f.includes(q)).slice(0,80);
+  document.getElementById('facts').innerHTML=list.map(f=>
+    `<span class="chip ${selected.has(f)?'on':''}" data-f="${f.replace(/"/g,'&quot;')}">${f}</span>`).join('');
+  document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{
+    const f=c.dataset.f; selected.has(f)?selected.delete(f):selected.add(f); renderFacts();});
+}
+function evalExpr(e){
+  if(!e)return false;
+  switch(e.type){
+    case 'always':return true; case 'never':return false;
+    case 'fact':case 'param':return selected.has(e.id);
+    case 'not':return !evalExpr(e.a);
+    case 'and':return evalExpr(e.a)&&evalExpr(e.b);
+    case 'or':return evalExpr(e.a)||evalExpr(e.b);
+  } return false;
+}
+const rid=r=>r.law+'|'+r.article;
+function evaluate(){
+  const triggered=RULES.filter(r=>evalExpr(r.condition));
+  const tids=new Set(triggered.map(rid));
+  const defeated=triggered.filter(r=>(r.exceptions||[]).some(x=>tids.has(x.law+'|'+x.article)));
+  const surviving=triggered.filter(r=>!defeated.includes(r));
+  const maxP=Math.max(0,...surviving.map(r=>r.priority||0));
+  const top=surviving.filter(r=>(r.priority||0)===maxP);
+  const effects=[...new Set(top.map(r=>r.effect))];
+  return {surviving,defeated,effects};
+}
+const name=r=>`${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}`;
+function card(r,cls=''){
+  return `<div class="card ${cls}"><b>${name(r)}</b> <span class="kind">${r.kind}</span><br>${r.effectText||r.effect}<div class="src">${(r.sourceText||'').slice(0,200)}</div></div>`;
+}
+document.getElementById('run').onclick=()=>{
+  const {surviving,defeated,effects}=evaluate();
+  document.getElementById('out').innerHTML=
+    `<h2>結論：${effects.length===1?effects[0]:'（多條同時觸發，見競合）'}</h2>`+
+    (effects.length>1?`<p>競合效果：${effects.join('；')}</p>`:'')+
+    `<h3>適用條文（${surviving.length}）</h3>`+surviving.slice(0,50).map(r=>card(r)).join('')+
+    (defeated.length?`<h3>被例外撤銷（${defeated.length}）</h3>`+defeated.map(r=>card(r,'defeated')).join(''):'');
+};
+document.getElementById('q').oninput=renderFacts;
+fetch('rules.json').then(r=>r.json()).then(d=>{RULES=d;ALLFACTS=factIds();renderFacts();});
+</script>
+</body>
+</html>
