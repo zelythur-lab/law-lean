@@ -83,7 +83,7 @@ def main():
         print(out.stderr[:2000]); sys.exit(1)
     lean_lines = out.stdout.strip().splitlines()
 
-    # JS 側（鏡像 web/index.html 的 evaluate）
+    # JS 側（鏡像 docs/index.html 的 evaluate）
     js = """
 const cases = JSON.parse(require('fs').readFileSync(0,'utf8'));
 function ev(e,sel){switch(e.type){case 'always':return true;case 'never':return false;

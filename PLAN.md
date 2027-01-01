@@ -81,8 +81,7 @@ LawLean/
   Laws/        垂直切片（民法 119-124 期間計算）
   Pipeline/    草稿三關
 pipeline/      資料管線（Python，見 FLOW.md）
-web/           查詢與審查介面原始檔
-docs/          GitHub Pages 發布版（www.zelythur.me/law-lean/）
+docs/          網站（GitHub Pages，www.zelythur.me/law-lean/）
 colab/         Colab 筆記本（資料庫全量抓取備援）
 ```
 

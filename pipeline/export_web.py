@@ -63,9 +63,9 @@ def main():
                     "sourceText": para_text, "exceptions": [], "exceptionText": d.get("exceptionText",""),
                     "priority": 0})
     os.makedirs("web", exist_ok=True)
-    with open("web/rules.json", "w", encoding="utf-8") as f:
+    with open("docs/rules.json", "w", encoding="utf-8") as f:
         json.dump(rules, f, ensure_ascii=False)
-    print(f"{len(rules)} 條規則 -> web/rules.json")
+    print(f"{len(rules)} 條規則 -> docs/rules.json")
 
 
 if __name__ == "__main__":

@@ -12,7 +12,7 @@
                     ┌─────────────────┼─────────────────┐
               drafts_to_lean.py   export_web.py     候選篩選
                     │                 │                 │
-              Lean Registry      web/rules.json    candidates.json
+              Lean Registry      docs/rules.json    candidates.json
               （kernel 驗）      （JS 求值器）     （人工審查）
                                                         │
                                               審查結果修抽取規則
