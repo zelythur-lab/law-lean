@@ -48,7 +48,7 @@ def build_prompt(row):
 開放結構詞彙（如「情節重大」）填 param，不要自己定義。
 全部用繁體中文，不要出現簡體字。
 condition 只能有 type、id、a、b 四種欄位；not 的內容放 a 裡面，
-寫成 {"type": "not", "a": {"type": "fact", "id": "..."}}，不要把 id 直接放在 not 上。
+not 的 a 裡面放完整的 fact 物件，不要把 id 直接放在 not 上。
 and/or 只有 a、b 兩個子條件，三個以上就巢狀包，不要加 c 欄位。
 
 JSON 格式：
