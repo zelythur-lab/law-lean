@@ -73,16 +73,74 @@ AI/規則抽取的忠實度落差 kernel 驗不到。
 ## 目錄結構
 
 ```
-LawLean/
-  Core/        Date, Time, Fact, Norm, Eval, Interpretation, Review
-  Ledger/      憲判/判例效力帳本
-  Procedure/   程序門檻、事實凍結
-  Expert/      種子規則庫、民法總則確認版、報告產生器
-  Laws/        垂直切片（民法 119-124 期間計算）
-  Pipeline/    草稿三關
-pipeline/      資料管線（Python，見 FLOW.md）
-docs/          網站（GitHub Pages，www.zelythur.me/law-lean/）
-colab/         Colab 筆記本（資料庫全量抓取備援）
+law-lean/
+├── README.md                  專案介紹、現況、授權
+├── PLAN.md                    架構設計（本檔）
+├── FLOW.md                    資料流與抽取規則
+├── VERIFY_PLAN.md             漏洞驗證分級與月份排程
+├── LawLean.lean               Lean 模組總入口
+├── lakefile.toml              Lean 建置設定
+├── lean-toolchain             Lean 版本
+├── lake-manifest.json         Lean 依賴清單（零外部依賴）
+├── .gitignore                 本地資料庫不進 repo
+│
+├── LawLean/                   Lean 核心
+│   ├── Core/
+│   │   ├── Date.lean          曆法地基、期間計算
+│   │   ├── Time.lean          雙時間軸、從舊從輕
+│   │   ├── Fact.lean          事實狀態、舉證、推定
+│   │   ├── Norm.lean          規則型別、五種類、註冊表
+│   │   ├── Eval.lean          可廢止求值器（優先 if）
+│   │   ├── Interpretation.lean 解釋方法
+│   │   └── Review.lean        比例原則審查管線
+│   ├── Ledger/
+│   │   ├── Ledger.lean        憲判/判例效力帳本結構
+│   │   └── Seeds.lean         釋字 748 種子條目
+│   ├── Procedure/
+│   │   └── Procedure.lean     程序門檻、事實凍結
+│   ├── Expert/
+│   │   ├── Expert.lean        種子規則庫、解釋報告
+│   │   ├── CivilGeneral.lean  民法總則人工確認版
+│   │   ├── CivilAll.lean      民法全量生成版（未審）
+│   │   └── Generated.lean     前 50 條生成版（未審）
+│   ├── Laws/
+│   │   └── CivilCodePeriod.lean 民法 119-124 期間計算切片
+│   └── Pipeline/
+│       └── Draft.lean         草稿三關
+│
+├── pipeline/                  資料管線（Python）
+│   ├── build_db.py            抓全國法規資料庫全量
+│   ├── extract_rules.py       規則式抽取器（逐項逐句）
+│   ├── export_web.py          匯出網站規則 JSON
+│   ├── drafts_to_lean.py      草稿轉 Lean 註冊表
+│   ├── differential.py        JS vs Lean 差別測試
+│   ├── AUDIT.md               抽取器驗證報告
+│   ├── data/
+│   │   ├── cons_all.json      憲判字 60 筆
+│   │   ├── cons_list.json     憲判字清單
+│   │   └── grand_chamber_list.json 大法庭 65 筆
+│   └── archive/               停用路線封存
+│       ├── extract.py         LLM 抽取（Colab 備援）
+│       ├── train_lora.py      自己的模型訓練（停用）
+│       ├── make_dataset.py    訓練資料組裝（停用）
+│       ├── seed_gold.jsonl    金標種子（停用）
+│       └── drafts-civil-1-50.jsonl LLM 草稿審查紀錄
+│
+├── docs/                      網站（GitHub Pages）
+│   ├── index.html             查詢介面
+│   ├── review.html            人工審查介面
+│   ├── rules.json             民法 2,500 條規則
+│   └── candidates.json        審查候選
+│
+├── design/                    網站設計（Gemini 產出整理）
+│   ├── README.md              總覽
+│   ├── features.md            P0-P2 功能清單
+│   ├── loading.md             全量載入策略
+│   ├── homepage.md            首頁與手機規格
+│   └── avoid.md               不要做的功能
+│
+└── colab/
+    └── law_db.ipynb           Colab 全量抓取筆記本
 ```
 
 ## 建造順序
