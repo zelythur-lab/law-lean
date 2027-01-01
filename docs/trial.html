@@ -1,0 +1,706 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>trial.html — law-lean 推論試算</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001F40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#13345C',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#545F71',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3F9',
+        'light-on-secondary-container': '#111C2B',
+        'light-tertiary': '#7A4512',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE2',
+        'light-on-tertiary-container': '#2E1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EEEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C3C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ABC8F8',
+        'light-applicable': '#146C43',
+        'light-on-applicable': '#FFFFFF',
+        'light-applicable-container': '#DCFCE7',
+        'light-on-applicable-container': '#0B462B',
+        'light-defeated': '#475569',
+        'light-on-defeated': '#FFFFFF',
+        'light-defeated-container': '#E2E8F0',
+        'light-on-defeated-container': '#1E293B',
+        'light-conflict': '#B91C1C',
+        'light-on-conflict': '#FFFFFF',
+        'light-conflict-container': '#FEE2E2',
+        'light-on-conflict-container': '#7F1D1D',
+        'light-norm-obligation': '#1E40AF',
+        'light-on-norm-obligation': '#FFFFFF',
+        'light-norm-obligation-container': '#DBEAFE',
+        'light-on-norm-obligation-container': '#1E3A8A',
+        'light-norm-prohibition': '#9F1239',
+        'light-on-norm-prohibition': '#FFFFFF',
+        'light-norm-prohibition-container': '#FFE4E6',
+        'light-on-norm-prohibition-container': '#881337',
+        'light-norm-permission': '#0F766E',
+        'light-on-norm-permission': '#FFFFFF',
+        'light-norm-permission-container': '#CCFBF1',
+        'light-on-norm-permission-container': '#134E4A',
+        'light-norm-power': '#6D28D9',
+        'light-on-norm-power': '#FFFFFF',
+        'light-norm-power-container': '#EDE9FE',
+        'light-on-norm-power-container': '#4C1D95',
+        'light-norm-constitutive': '#9A3412',
+        'light-on-norm-constitutive': '#FFFFFF',
+        'light-norm-constitutive-container': '#FFEDD5',
+        'light-on-norm-constitutive-container': '#7C2D12',
+        'light-trust-verified': '#15803D',
+        'light-on-trust-verified': '#FFFFFF',
+        'light-trust-verified-container': '#DCFCE7',
+        'light-on-trust-verified-container': '#14532D',
+        'light-trust-tested': '#A16207',
+        'light-on-trust-tested': '#FFFFFF',
+        'light-trust-tested-container': '#FEF3C7',
+        'light-on-trust-tested-container': '#713F12',
+        'light-trust-draft': '#4B5563',
+        'light-on-trust-draft': '#FFFFFF',
+        'light-trust-draft-container': '#F3F4F6',
+        'light-on-trust-draft-container': '#1F2937',
+        'dark-primary': '#ABC8F8',
+        'dark-on-primary': '#0F3159',
+        'dark-primary-container': '#1E4273',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#BCC7DC',
+        'dark-on-secondary': '#273141',
+        'dark-secondary-container': '#3D4759',
+        'dark-on-secondary-container': '#D8E3F9',
+        'dark-tertiary': '#F8BA83',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#673D10',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1F',
+        'dark-surface-container': '#1E2023',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C3C6CF',
+        'dark-outline': '#8D9199',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#425F8A',
+        'dark-applicable': '#4ADE80',
+        'dark-on-applicable': '#052E16',
+        'dark-applicable-container': '#14532D',
+        'dark-on-applicable-container': '#DCFCE7',
+        'dark-defeated': '#94A3B8',
+        'dark-on-defeated': '#0F172A',
+        'dark-defeated-container': '#334155',
+        'dark-on-defeated-container': '#F1F5F9',
+        'dark-conflict': '#FCA5A5',
+        'dark-on-conflict': '#450A0A',
+        'dark-conflict-container': '#7F1D1D',
+        'dark-on-conflict-container': '#FEE2E2',
+        'dark-norm-obligation': '#93C5FD',
+        'dark-on-norm-obligation': '#1E3A8A',
+        'dark-norm-obligation-container': '#1E3A8A',
+        'dark-on-norm-obligation-container': '#DBEAFE',
+        'dark-norm-prohibition': '#FDA4AF',
+        'dark-on-norm-prohibition': '#4C0519',
+        'dark-norm-prohibition-container': '#881337',
+        'dark-on-norm-prohibition-container': '#FFE4E6',
+        'dark-norm-permission': '#5EEAD4',
+        'dark-on-norm-permission': '#042F2E',
+        'dark-norm-permission-container': '#134E4A',
+        'dark-on-norm-permission-container': '#CCFBF1',
+        'dark-norm-power': '#C4B5FD',
+        'dark-on-norm-power': '#2E1065',
+        'dark-norm-power-container': '#4C1D95',
+        'dark-on-norm-power-container': '#EDE9FE',
+        'dark-norm-constitutive': '#FDBA74',
+        'dark-on-norm-constitutive': '#431407',
+        'dark-norm-constitutive-container': '#7C2D12',
+        'dark-on-norm-constitutive-container': '#FFEDD5',
+        'dark-trust-verified': '#86EFAC',
+        'dark-on-trust-verified': '#052E16',
+        'dark-trust-verified-container': '#14532D',
+        'dark-on-trust-verified-container': '#DCFCE7',
+        'dark-trust-tested': '#FCD34D',
+        'dark-on-trust-tested': '#451A03',
+        'dark-trust-tested-container': '#713F12',
+        'dark-on-trust-tested-container': '#FEF3C7',
+        'dark-trust-draft': '#D1D5DB',
+        'dark-on-trust-draft': '#111827',
+        'dark-trust-draft-container': '#374151',
+        'dark-on-trust-draft-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <!-- 規則 JSON 資料源（所有條號、種類、結果敘述皆從此載入） -->
+  <script id="law-lean-json" type="application/json">
+  {
+    "facts": [
+      { "id": "lease", "label": "雙方訂有住宅租賃契約（房客向房東承租）", "default": true },
+      { "id": "deposit", "label": "房客已交付兩個月押金", "default": true },
+      { "id": "wear", "label": "牆面泛黃屬於正常使用自然耗損", "default": true },
+      { "id": "contract-repair", "label": "租約另寫「退租時由房客負責重新粉刷」", "default": true },
+      { "id": "arrears", "label": "房客積欠水電費未繳", "default": false }
+    ],
+    "rules": [
+      {
+        "statuteId": "租賃住宅市場發展及管理條例第 12 條",
+        "normType": "obligation",
+        "normLabel": "義務・必須做",
+        "trustLevel": "verified",
+        "trustLabel": "數學驗證＋人工覆核",
+        "outcomeState": "applicable",
+        "outcomeText": "出租人應於租賃契約消滅、承租人返還租賃住宅及清償債務時，返還押金或抵充後之賸餘押金。",
+        "requires": ["lease", "deposit"],
+        "reasoningSteps": [
+          "1. 成立條件：存在住宅租賃契約，且承租人已交付押金。",
+          "2. 例外檢查：若無積欠租金或水電費抵充事由，應全額返還。",
+          "3. 最終效果：房東負返還押金之義務。"
+        ],
+        "leanProofId": "TW_RENT_ACT_12_v2.4"
+      },
+      {
+        "statuteId": "民法第 432 條第 1 項",
+        "normType": "permission",
+        "normLabel": "許可・可以做",
+        "trustLevel": "verified",
+        "trustLabel": "數學驗證＋人工覆核",
+        "outcomeState": "applicable",
+        "outcomeText": "承租人依約定方法使用租賃物所致之正常毀損或自然耗損，免負損害賠償責任。",
+        "requires": ["lease", "wear"],
+        "reasoningSteps": [
+          "1. 成立條件：承租人依約定方法為住宅通常使用。",
+          "2. 例外檢查：牆面泛黃屬自然耗損，非可歸責於承租人之毀損。",
+          "3. 最終效果：承租人不負賠償責任。"
+        ],
+        "leanProofId": "TW_CIVIL_432_1_v1.9"
+      },
+      {
+        "statuteId": "民法第 432 條第 2 項",
+        "normType": "obligation",
+        "normLabel": "義務・必須做",
+        "trustLevel": "tested",
+        "trustLabel": "機器測試通過未覆核",
+        "outcomeState": "defeated",
+        "outcomeText": "本條課予承租人違反保管義務之賠償責任，但因本案「牆面泛黃屬於正常使用自然耗損」，被正常使用例外推翻。",
+        "requires": ["lease", "wear"]
+      }
+    ],
+    "conflictPair": {
+      "issue": "爭點：定型化契約特約能否排除「自然耗損免賠」？",
+      "requires": ["lease", "wear", "contract-repair"],
+      "ruleA": {
+        "statuteId": "民法第 153 條（契約自由原則）",
+        "normType": "power",
+        "normLabel": "權能・能改變法律關係",
+        "outcomeText": "租約寫明「由房客負責重新粉刷」，依契約自由原則，房東可主張從押金扣抵粉刷費。"
+      },
+      "ruleB": {
+        "statuteId": "消費者保護法第 12 條",
+        "normType": "prohibition",
+        "normLabel": "禁止・禁止做",
+        "outcomeText": "定型化契約條款違反誠信原則、對消費者顯失公平者無效；轉嫁自然耗損修繕義務之特約無效，房東不得扣抵押金。"
+      }
+    }
+  }
+  </script>
+
+  <div class="min-h-[884px] flex flex-col pb-[76px] lg:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 共用頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg h-[64px] flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">balance</span>
+          <span class="font-headline text-title-lg">law-lean</span>
+        </a>
+        <nav aria-label="主導覽" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="index.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">首頁</a>
+          <a href="trial.htmltrial.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">推論試算</a>
+          <a href="search.htmlsearch.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">條文查詢</a>
+          <a href="holes.htmlholes.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">漏洞儀表板</a>
+          <a href="ledger.htmlledger.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">效力帳本</a>
+          <a href="learn.htmllearn.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">學習指南</a>
+        </nav>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="theme-toggle" type="button" aria-label="切換深色或淺色模式" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[20px]" id="theme-icon" aria-hidden="true">dark_mode</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" hidden aria-label="手機版主導覽" class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-page-margin py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="index.html" class="flex items-center min-h-[44px] px-gutter-md rounded font-label text-label-lg">首頁</a>
+        <a href="trial.htmltrial.html" aria-current="page" class="flex items-center min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">推論試算</a>
+        <a href="search.htmlsearch.html" class="flex items-center min-h-[44px] px-gutter-md rounded font-label text-label-lg">條文查詢</a>
+        <a href="holes.htmlholes.html" class="flex items-center min-h-[44px] px-gutter-md rounded font-label text-label-lg">漏洞儀表板</a>
+        <a href="ledger.htmlledger.html" class="flex items-center min-h-[44px] px-gutter-md rounded font-label text-label-lg">效力帳本</a>
+        <a href="learn.htmllearn.html" class="flex items-center min-h-[44px] px-gutter-md rounded font-label text-label-lg">學習指南</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
+      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
+        <div>
+          <h1 class="font-headline text-headline-lg">推論試算：租屋押金與修繕爭議</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">勾選實際發生的事實，系統由規則 JSON 即時計算適用、被推翻與衝突條文。</p>
+        </div>
+        <div class="inline-flex rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-xs" role="group" aria-label="資料狀態預覽">
+          <button type="button" data-view-state="ready" class="state-btn min-h-[36px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">正常</button>
+          <button type="button" data-view-state="loading" class="state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm">載入中</button>
+          <button type="button" data-view-state="empty" class="state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm">無結果</button>
+          <button type="button" data-view-state="error" class="state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm">載入失敗</button>
+        </div>
+      </section>
+
+      <!-- 上半部：事實勾選區 -->
+      <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <label for="fact-search" class="font-label text-label-md">搜尋事實關鍵字（打白話詞如「房東」對應「出租人」）</label>
+          <div class="relative">
+            <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
+            <input id="fact-search" type="search" placeholder="輸入：房東、押金、自然耗損..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-md">
+          </div>
+          <p id="synonym-hint" hidden class="font-label text-label-sm text-light-primary dark:text-dark-primary">已為您對應法律用語：「房東」→「出租人」、「房客」→「承租人」</p>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <div class="flex items-center justify-between">
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">已選事實（點右側 × 可取消）：</span>
+            <button id="clear-all-facts" type="button" class="min-h-[36px] px-gutter-sm font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">全部取消</button>
+          </div>
+          <div id="pinned-facts" class="flex flex-wrap gap-gutter-sm"></div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">點選新增或取消事實：</span>
+          <div id="fact-chips" class="flex flex-wrap gap-gutter-sm"></div>
+        </div>
+
+        <div class="pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-sm">
+            <button id="copy-link-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">share</span>
+              <span id="copy-link-text">複製分享連結</span>
+            </button>
+            <button id="copy-cite-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+              <span id="copy-cite-text">複製引註摘要</span>
+            </button>
+            <button id="counterfactual-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
+              <span>差什麼會變</span>
+            </button>
+          </div>
+          <label class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer">
+            <input id="ledger-toggle" type="checkbox" class="w-5 h-5 rounded text-light-primary dark:text-dark-primary">
+            <span class="font-label text-label-md">套用憲判／大法庭效力帳本</span>
+          </label>
+        </div>
+      </section>
+
+      <!-- 狀態容器：未勾選任何事實引導 / 載入中 / 查無結果 / 錯誤 / 正常結果 -->
+      <section id="results-section" class="flex flex-col gap-gutter-lg">
+        <!-- 未勾選任何事實時的引導狀態 -->
+        <div id="state-no-facts" hidden class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
+          <span class="material-symbols-outlined text-[36px] text-light-primary dark:text-dark-primary" aria-hidden="true">checklist</span>
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 class="font-headline text-headline-md">尚未勾選任何事實</h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">請在上方點選至少一項情境事實（例如「雙方訂有住宅租賃契約」），系統就會開始推論適用的法條。</p>
+          </div>
+          <button id="restore-default-facts" type="button" class="min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">帶入「租屋扣押金」預設事實</button>
+        </div>
+
+        <!-- 載入中狀態 -->
+        <div id="state-loading" hidden class="flex flex-col gap-gutter-md" aria-busy="true">
+          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+        </div>
+
+        <!-- 空狀態（查無結果） -->
+        <div id="state-empty" hidden class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+          <h2 class="font-title text-title-lg">查無符合條件之法條結果</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">目前勾選的事實組合沒有觸發已收錄之條文，請嘗試增減事實標籤。</p>
+        </div>
+
+        <!-- 錯誤狀態 -->
+        <div id="state-error" hidden class="rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
+          <div class="flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
+            <div>
+              <p class="font-title text-title-md">推論規則載入失敗</p>
+              <p class="font-body text-body-md">無法讀取條文規則 JSON，請重新載入頁面。</p>
+            </div>
+          </div>
+          <button type="button" onclick="window.setTrialViewState(&#39;ready&#39;)" class="min-h-[44px] px-gutter-md rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-md">重新載入</button>
+        </div>
+
+        <!-- 正常結果區（由規則 JSON 動態生成） -->
+        <div id="state-ready" class="flex flex-col gap-gutter-lg">
+          <div id="ledger-banner" hidden class="rounded-md bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container p-gutter-md flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] shrink-0 mt-gutter-xs" aria-hidden="true">gavel</span>
+            <p class="font-body text-body-md">已套用效力帳本：<strong>最高法院大法庭見解</strong>已標記租賃定型化契約條款限制。</p>
+          </div>
+          <div id="applicable-group" class="flex flex-col gap-gutter-md"></div>
+          <div id="defeated-group" class="flex flex-col gap-gutter-md"></div>
+          <div id="conflict-group" class="flex flex-col gap-gutter-md"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 手機版底部固定結果摘要條 -->
+    <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-t border-light-outline-variant dark:border-dark-outline-variant shadow-lg px-page-margin py-gutter-sm">
+      <a href="#results-section" class="flex items-center justify-between min-h-[44px] font-label text-label-lg tabular-nums">
+        <span id="mobile-summary-text">適用 2｜被推翻 1｜衝突 1</span>
+        <span class="inline-flex items-center gap-gutter-xs"><span>看結果</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span></span>
+      </a>
+    </div>
+
+    <!-- 翻盤條件 Modal -->
+    <div id="counterfactual-modal" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end lg:items-center justify-center p-0 lg:p-gutter-lg">
+      <div class="w-full lg:max-w-lg rounded-t-lg lg:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 class="font-headline text-headline-sm">差什麼會變？翻盤條件分析</h3>
+          <button id="close-cf-btn" type="button" aria-label="關閉翻盤條件分析" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[20px]">close</span></button>
+        </div>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-md"><strong>1. 改勾選「房客積欠水電費未繳」：</strong>房東將獲得抵充押金之權能。</li>
+          <li class="p-gutter-md rounded bg-light-surface-container-low dark:bg-dark-surface-container font-body text-body-md"><strong>2. 取消「牆面泛黃屬於自然耗損」：</strong>民法第 432 條第 2 項恢復適用。</li>
+        </ul>
+      </div>
+    </div>
+
+    <footer class="bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs"><span class="font-title text-title-md">law-lean 台灣法律可驗證程式</span><p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">零後端靜態網站・供教學、研究與立法檢視，非正式法律意見</p></div>
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <a href="learn.htmllearn.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">專案介紹與方法論</a>
+          <a href="https://github.com/zelythur-lab/law-lean" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">GitHub 開放原始碼</a>
+          <a href="search.htmlsearch.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">條文人工審查入口</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      try { if (localStorage.getItem('law-lean-theme') === 'dark') { root.classList.add('dark'); themeIcon.textContent = 'light_mode'; } } catch (e) {}
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        try { localStorage.setItem('law-lean-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      });
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const h = mobileMenu.hasAttribute('hidden');
+        h ? mobileMenu.removeAttribute('hidden') : mobileMenu.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      });
+
+      const db = JSON.parse(document.getElementById('law-lean-json').textContent);
+      const selectedFacts = new Set(db.facts.filter(f => f.default).map(f => f.id));
+
+      const normBadgeClass = {
+        obligation: 'bg-light-norm-obligation-container dark:bg-dark-norm-obligation-container text-light-on-norm-obligation-container dark:text-dark-on-norm-obligation-container',
+        prohibition: 'bg-light-norm-prohibition-container dark:bg-dark-norm-prohibition-container text-light-on-norm-prohibition-container dark:text-dark-on-norm-prohibition-container',
+        permission: 'bg-light-norm-permission-container dark:bg-dark-norm-permission-container text-light-on-norm-permission-container dark:text-dark-on-norm-permission-container',
+        power: 'bg-light-norm-power-container dark:bg-dark-norm-power-container text-light-on-norm-power-container dark:text-dark-on-norm-power-container',
+        constitutive: 'bg-light-norm-constitutive-container dark:bg-dark-norm-constitutive-container text-light-on-norm-constitutive-container dark:text-dark-on-norm-constitutive-container'
+      };
+
+      const chipsEl = document.getElementById('fact-chips');
+      const pinnedEl = document.getElementById('pinned-facts');
+      let currentViewState = 'ready';
+
+      function renderFacts() {
+        pinnedEl.innerHTML = '';
+        chipsEl.innerHTML = '';
+        db.facts.forEach(fact => {
+          const active = selectedFacts.has(fact.id);
+          if (active) {
+            const p = document.createElement('span');
+            p.className = 'inline-flex items-center gap-gutter-xs min-h-[44px] pl-gutter-md pr-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md';
+            p.innerHTML = `<span>${fact.label}</span><button type="button" aria-label="移除 ${fact.label}" class="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full"><span class="material-symbols-outlined text-[18px]">close</span></button>`;
+            p.querySelector('button').addEventListener('click', () => { selectedFacts.delete(fact.id); renderAll(); });
+            pinnedEl.appendChild(p);
+          }
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+          btn.className = active
+            ? 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md'
+            : 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md';
+          btn.innerHTML = active ? `<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span>${fact.label}</span>` : `<span>${fact.label}</span>`;
+          btn.addEventListener('click', () => {
+            active ? selectedFacts.delete(fact.id) : selectedFacts.add(fact.id);
+            renderAll();
+          });
+          chipsEl.appendChild(btn);
+        });
+      }
+
+      function renderResults() {
+        const noFactsEl = document.getElementById('state-no-facts');
+        const readyEl = document.getElementById('state-ready');
+        const loadingEl = document.getElementById('state-loading');
+        const emptyEl = document.getElementById('state-empty');
+        const errorEl = document.getElementById('state-error');
+        [noFactsEl, readyEl, loadingEl, emptyEl, errorEl].forEach(el => el.setAttribute('hidden', ''));
+
+        if (currentViewState !== 'ready') {
+          document.getElementById('state-' + currentViewState).removeAttribute('hidden');
+          return;
+        }
+        if (selectedFacts.size === 0) {
+          noFactsEl.removeAttribute('hidden');
+          document.getElementById('mobile-summary-text').textContent = '尚未勾選事實（請至少選 1 項）';
+          return;
+        }
+
+        const matchedRules = db.rules.filter(r => r.requires.every(req => selectedFacts.has(req)));
+        const applicable = matchedRules.filter(r => r.outcomeState === 'applicable');
+        const defeated = matchedRules.filter(r => r.outcomeState === 'defeated');
+        const hasConflict = db.conflictPair.requires.every(req => selectedFacts.has(req));
+
+        if (applicable.length === 0 && defeated.length === 0 && !hasConflict) {
+          emptyEl.removeAttribute('hidden');
+          document.getElementById('mobile-summary-text').textContent = '適用 0｜被推翻 0｜衝突 0';
+          return;
+        }
+
+        readyEl.removeAttribute('hidden');
+        document.getElementById('mobile-summary-text').textContent = `適用 ${applicable.length}｜被推翻 ${defeated.length}｜衝突 ${hasConflict ? 1 : 0}`;
+
+        // 適用組
+        const appGroup = document.getElementById('applicable-group');
+        appGroup.innerHTML = applicable.length ? `
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-applicable dark:bg-dark-applicable text-light-on-applicable dark:text-dark-on-applicable font-label text-label-md tabular-nums">${applicable.length}</span>
+            <h2 class="font-headline text-headline-md text-light-applicable dark:text-dark-applicable">這些適用</h2>
+          </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            ${applicable.map(r => `
+              <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-applicable dark:border-dark-applicable p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                  <div class="flex flex-wrap items-center gap-gutter-xs">
+                    <span class="font-title text-title-md">${r.statuteId}</span>
+                    <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[r.normType]} font-label text-label-sm">${r.normLabel}</span>
+                  </div>
+                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-trust-verified-container dark:bg-dark-trust-verified-container text-light-on-trust-verified-container dark:text-dark-on-trust-verified-container font-label text-label-sm">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span><span>${r.trustLabel}</span>
+                  </span>
+                </div>
+                <p class="font-body text-body-md">${r.outcomeText}</p>
+                <details class="group rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+                  <summary class="flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-sm cursor-pointer list-none font-label text-label-md">
+                    <span>展開推論樹（成立條件 → 例外 → 效果）</span>
+                    <span class="material-symbols-outlined text-[20px] group-open:rotate-180" aria-hidden="true">expand_more</span>
+                  </summary>
+                  <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md">
+                    ${(r.reasoningSteps || []).map(s => `<p>${s}</p>`).join('')}
+                    <details class="mt-gutter-xs"><summary class="min-h-[44px] flex items-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">進階：查看驗證詳情</summary><p class="font-mono text-mono-sm">Lean Proof ID: ${r.leanProofId}</p></details>
+                  </div>
+                </details>
+              </article>
+            `).join('')}
+          </div>
+        ` : '';
+
+        // 被推翻組
+        const defGroup = document.getElementById('defeated-group');
+        defGroup.innerHTML = defeated.length ? `
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-defeated dark:bg-dark-defeated text-light-on-defeated dark:text-dark-on-defeated font-label text-label-md tabular-nums">${defeated.length}</span>
+            <h2 class="font-headline text-headline-md text-light-defeated dark:text-dark-defeated">這些本來適用，但被例外取消</h2>
+          </div>
+          ${defeated.map(r => `
+            <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+                <div class="flex flex-wrap items-center gap-gutter-xs">
+                  <span class="font-title text-title-md">${r.statuteId}</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[r.normType]} font-label text-label-sm">${r.normLabel}</span>
+                </div>
+                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-trust-tested-container dark:bg-dark-trust-tested-container text-light-on-trust-tested-container dark:text-dark-on-trust-tested-container font-label text-label-sm">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span><span>${r.trustLabel}</span>
+                </span>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${r.outcomeText}</p>
+            </article>
+          `).join('')}
+        ` : '';
+
+        // 衝突組（上下對照卡）
+        const conGroup = document.getElementById('conflict-group');
+        const cp = db.conflictPair;
+        conGroup.innerHTML = hasConflict ? `
+          <div class="flex items-center gap-gutter-sm">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-conflict dark:bg-dark-conflict text-light-on-conflict dark:text-dark-on-conflict font-label text-label-md tabular-nums">1</span>
+            <h2 class="font-headline text-headline-md text-light-conflict dark:text-dark-conflict">這兩條同時成立但結果相反，需要進一步判斷</h2>
+          </div>
+          <div class="rounded-md border-2 border-light-conflict dark:border-dark-conflict bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
+            <p class="font-label text-label-md text-light-conflict dark:text-dark-conflict">${cp.issue}</p>
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-title text-title-md">條文 A：${cp.ruleA.statuteId}</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[cp.ruleA.normType]} font-label text-label-sm">${cp.ruleA.normLabel}</span>
+                </div>
+                <p class="font-body text-body-md">${cp.ruleA.outcomeText}</p>
+              </div>
+              <div class="flex justify-center"><span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span><span>結果相反・互相衝突</span></span></div>
+              <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
+                <div class="flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
+                  <span class="font-title text-title-md">條文 B：${cp.ruleB.statuteId}</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[cp.ruleB.normType]} font-label text-label-sm">${cp.ruleB.normLabel}</span>
+                </div>
+                <p class="font-body text-body-md">${cp.ruleB.outcomeText}</p>
+              </div>
+            </div>
+          </div>
+        ` : '';
+      }
+
+      function renderAll() { renderFacts(); renderResults(); }
+      renderAll();
+
+      document.getElementById('clear-all-facts').addEventListener('click', () => { selectedFacts.clear(); renderAll(); });
+      document.getElementById('restore-default-facts').addEventListener('click', () => { db.facts.filter(f => f.default).forEach(f => selectedFacts.add(f.id)); renderAll(); });
+      document.getElementById('fact-search').addEventListener('input', (e) => {
+        const v = e.target.value.trim();
+        (v.includes('房東') || v.includes('房客')) ? document.getElementById('synonym-hint').removeAttribute('hidden') : document.getElementById('synonym-hint').setAttribute('hidden', '');
+      });
+      document.getElementById('ledger-toggle').addEventListener('change', (e) => {
+        e.target.checked ? document.getElementById('ledger-banner').removeAttribute('hidden') : document.getElementById('ledger-banner').setAttribute('hidden', '');
+      });
+      document.getElementById('counterfactual-btn').addEventListener('click', () => document.getElementById('counterfactual-modal').removeAttribute('hidden'));
+      document.getElementById('close-cf-btn').addEventListener('click', () => document.getElementById('counterfactual-modal').setAttribute('hidden', ''));
+      document.getElementById('copy-link-btn').addEventListener('click', () => { document.getElementById('copy-link-text').textContent = '已複製連結'; setTimeout(() => document.getElementById('copy-link-text').textContent = '複製分享連結', 1500); });
+      document.getElementById('copy-cite-btn').addEventListener('click', () => { document.getElementById('copy-cite-text').textContent = '已複製引註'; setTimeout(() => document.getElementById('copy-cite-text').textContent = '複製引註摘要', 1500); });
+
+      window.setTrialViewState = function (state) {
+        currentViewState = state;
+        document.querySelectorAll('.state-btn').forEach(btn => {
+          const active = btn.dataset.viewState === state;
+          btn.className = active
+            ? 'state-btn min-h-[36px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        });
+        renderResults();
+      };
+      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setTrialViewState(b.dataset.viewState)));
+    })();
+  </script>
+
+
+</body></html>

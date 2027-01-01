@@ -1,0 +1,731 @@
+<!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>holes.html — 漏洞儀表板 — law-lean</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'light-primary': '#001F40',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#13345C',
+        'light-on-primary-container': '#D5E3FF',
+        'light-secondary': '#545F71',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#D8E3F9',
+        'light-on-secondary-container': '#111C2B',
+        'light-tertiary': '#7A4512',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#FFEEE2',
+        'light-on-tertiary-container': '#2E1600',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FAF9FD',
+        'light-on-background': '#1A1C1F',
+        'light-surface': '#FAF9FD',
+        'light-surface-dim': '#DAD9DD',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F4F3F7',
+        'light-surface-container': '#EEEDF1',
+        'light-surface-container-high': '#E9E7EC',
+        'light-surface-container-highest': '#E3E2E6',
+        'light-on-surface': '#1A1C1F',
+        'light-surface-variant': '#E0E2EC',
+        'light-on-surface-variant': '#43474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C3C6CF',
+        'light-inverse-surface': '#2F3033',
+        'light-inverse-on-surface': '#F1F0F4',
+        'light-inverse-primary': '#ABC8F8',
+        'light-applicable': '#146C43',
+        'light-on-applicable': '#FFFFFF',
+        'light-applicable-container': '#DCFCE7',
+        'light-on-applicable-container': '#0B462B',
+        'light-defeated': '#475569',
+        'light-on-defeated': '#FFFFFF',
+        'light-defeated-container': '#E2E8F0',
+        'light-on-defeated-container': '#1E293B',
+        'light-conflict': '#B91C1C',
+        'light-on-conflict': '#FFFFFF',
+        'light-conflict-container': '#FEE2E2',
+        'light-on-conflict-container': '#7F1D1D',
+        'light-norm-obligation': '#1E40AF',
+        'light-on-norm-obligation': '#FFFFFF',
+        'light-norm-obligation-container': '#DBEAFE',
+        'light-on-norm-obligation-container': '#1E3A8A',
+        'light-norm-prohibition': '#9F1239',
+        'light-on-norm-prohibition': '#FFFFFF',
+        'light-norm-prohibition-container': '#FFE4E6',
+        'light-on-norm-prohibition-container': '#881337',
+        'light-norm-permission': '#0F766E',
+        'light-on-norm-permission': '#FFFFFF',
+        'light-norm-permission-container': '#CCFBF1',
+        'light-on-norm-permission-container': '#134E4A',
+        'light-norm-power': '#6D28D9',
+        'light-on-norm-power': '#FFFFFF',
+        'light-norm-power-container': '#EDE9FE',
+        'light-on-norm-power-container': '#4C1D95',
+        'light-norm-constitutive': '#9A3412',
+        'light-on-norm-constitutive': '#FFFFFF',
+        'light-norm-constitutive-container': '#FFEDD5',
+        'light-on-norm-constitutive-container': '#7C2D12',
+        'light-trust-verified': '#15803D',
+        'light-on-trust-verified': '#FFFFFF',
+        'light-trust-verified-container': '#DCFCE7',
+        'light-on-trust-verified-container': '#14532D',
+        'light-trust-tested': '#A16207',
+        'light-on-trust-tested': '#FFFFFF',
+        'light-trust-tested-container': '#FEF3C7',
+        'light-on-trust-tested-container': '#713F12',
+        'light-trust-draft': '#4B5563',
+        'light-on-trust-draft': '#FFFFFF',
+        'light-trust-draft-container': '#F3F4F6',
+        'light-on-trust-draft-container': '#1F2937',
+        'dark-primary': '#ABC8F8',
+        'dark-on-primary': '#0F3159',
+        'dark-primary-container': '#1E4273',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#BCC7DC',
+        'dark-on-secondary': '#273141',
+        'dark-secondary-container': '#3D4759',
+        'dark-on-secondary-container': '#D8E3F9',
+        'dark-tertiary': '#F8BA83',
+        'dark-on-tertiary': '#4C2700',
+        'dark-tertiary-container': '#673D10',
+        'dark-on-tertiary-container': '#FFDCC1',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#121316',
+        'dark-on-background': '#E3E2E6',
+        'dark-surface': '#121316',
+        'dark-surface-dim': '#121316',
+        'dark-surface-bright': '#38393C',
+        'dark-surface-container-lowest': '#0D0E11',
+        'dark-surface-container-low': '#1A1C1F',
+        'dark-surface-container': '#1E2023',
+        'dark-surface-container-high': '#292A2D',
+        'dark-surface-container-highest': '#343538',
+        'dark-on-surface': '#E3E2E6',
+        'dark-surface-variant': '#43474E',
+        'dark-on-surface-variant': '#C3C6CF',
+        'dark-outline': '#8D9199',
+        'dark-outline-variant': '#43474E',
+        'dark-inverse-surface': '#E3E2E6',
+        'dark-inverse-on-surface': '#2F3033',
+        'dark-inverse-primary': '#425F8A',
+        'dark-applicable': '#4ADE80',
+        'dark-on-applicable': '#052E16',
+        'dark-applicable-container': '#14532D',
+        'dark-on-applicable-container': '#DCFCE7',
+        'dark-defeated': '#94A3B8',
+        'dark-on-defeated': '#0F172A',
+        'dark-defeated-container': '#334155',
+        'dark-on-defeated-container': '#F1F5F9',
+        'dark-conflict': '#FCA5A5',
+        'dark-on-conflict': '#450A0A',
+        'dark-conflict-container': '#7F1D1D',
+        'dark-on-conflict-container': '#FEE2E2',
+        'dark-norm-obligation': '#93C5FD',
+        'dark-on-norm-obligation': '#1E3A8A',
+        'dark-norm-obligation-container': '#1E3A8A',
+        'dark-on-norm-obligation-container': '#DBEAFE',
+        'dark-norm-prohibition': '#FDA4AF',
+        'dark-on-norm-prohibition': '#4C0519',
+        'dark-norm-prohibition-container': '#881337',
+        'dark-on-norm-prohibition-container': '#FFE4E6',
+        'dark-norm-permission': '#5EEAD4',
+        'dark-on-norm-permission': '#042F2E',
+        'dark-norm-permission-container': '#134E4A',
+        'dark-on-norm-permission-container': '#CCFBF1',
+        'dark-norm-power': '#C4B5FD',
+        'dark-on-norm-power': '#2E1065',
+        'dark-norm-power-container': '#4C1D95',
+        'dark-on-norm-power-container': '#EDE9FE',
+        'dark-norm-constitutive': '#FDBA74',
+        'dark-on-norm-constitutive': '#431407',
+        'dark-norm-constitutive-container': '#7C2D12',
+        'dark-on-norm-constitutive-container': '#FFEDD5',
+        'dark-trust-verified': '#86EFAC',
+        'dark-on-trust-verified': '#052E16',
+        'dark-trust-verified-container': '#14532D',
+        'dark-on-trust-verified-container': '#DCFCE7',
+        'dark-trust-tested': '#FCD34D',
+        'dark-on-trust-tested': '#451A03',
+        'dark-trust-tested-container': '#713F12',
+        'dark-on-trust-tested-container': '#FEF3C7',
+        'dark-trust-draft': '#D1D5DB',
+        'dark-on-trust-draft': '#111827',
+        'dark-trust-draft-container': '#374151',
+        'dark-on-trust-draft-container': '#F3F4F6',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Noto Sans TC"', 'sans-serif'],
+        'headline': ['"Noto Sans TC"', 'sans-serif'],
+        'title': ['"Noto Sans TC"', 'sans-serif'],
+        'body': ['"Noto Sans TC"', 'sans-serif'],
+        'label': ['"Noto Sans TC"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['38px', { lineHeight: '48px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '250ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
+
+  <!-- 結構化 JSON 資料源（非寫死於 HTML DOM） -->
+  <script id="law-lean-json" type="application/json">
+  {
+    "siteMetrics": {
+      "civilCodeCount": 2500,
+      "constitutionalJudgmentCount": 60,
+      "grandChamberCount": 65,
+      "verifiedCasesCount": 500,
+      "disclaimerText": "供教學、研究與立法檢視，非正式法律意見"
+    },
+    "gapItems": [
+      {
+        "gapId": "GAP-2026-001",
+        "gapType": "conflict",
+        "gapTypeLabel": "條文打架",
+        "statutes": ["民法第 429 條", "租賃住宅市場發展及管理條例第 12 條"],
+        "title": "租屋修繕義務與契約自由的競合衝突",
+        "plainSummary": "民法原則規定房東要負責修繕，但允許雙方用契約改掉；租賃專法卻對住宅租賃設下強制保護底線，兩條同時成立時結果相反。",
+        "trustStatus": "verified",
+        "trustLabel": "數學驗證＋人工覆核",
+        "leanProofRef": "LawLean.Civil.Lease.RepairConflict_v2",
+        "localGraph": {
+          "upperLayer": {
+            "statute": "租賃住宅市場發展及管理條例第 12 條",
+            "relation": "特別法強制規定（不可約定拋棄）"
+          },
+          "centerNode": {
+            "statute": "住宅租賃修繕責任歸屬",
+            "relation": "兩條同時成立但結論互斥"
+          },
+          "lowerLayer": {
+            "statute": "民法第 429 條第 1 項但書",
+            "relation": "允許契約另行約定由房客修繕"
+          },
+          "hasCycle": false,
+          "cycleNote": "非循環，屬普通法與特別法優先順序未於契約範本明示。"
+        }
+      },
+      {
+        "gapId": "GAP-2026-002",
+        "gapType": "loop",
+        "gapTypeLabel": "例外繞圈",
+        "statutes": ["民法第 227 條", "民法第 359 條", "民法第 360 條"],
+        "title": "買賣瑕疵擔保與不完全給付互相準用繞圈",
+        "plainSummary": "東西有瑕疵時，不完全給付要求回到買賣瑕疵規定，瑕疵規定又反過來準用一般債務不履行要件，容易讓主張路徑陷入死循環。",
+        "trustStatus": "tested",
+        "trustLabel": "機器測試通過未覆核",
+        "leanProofRef": "LawLean.Civil.Sale.DefectCycle_v1",
+        "localGraph": {
+          "upperLayer": {
+            "statute": "民法第 227 條（不完全給付）",
+            "relation": "主張損害賠償須檢驗有無可歸責事由"
+          },
+          "centerNode": {
+            "statute": "買受人瑕疵救濟請求權",
+            "relation": "互相準用形成死循環路徑"
+          },
+          "lowerLayer": {
+            "statute": "民法第 359 條 / 第 360 條",
+            "relation": "減價、解約或欠缺保證品質賠償反指回第 227 條"
+          },
+          "hasCycle": true,
+          "cycleNote": "死循環警報：第 227 條要件參照第 354–360 條效果，第 360 條未涵蓋之擴大損害又回指第 227 條。"
+        }
+      },
+      {
+        "gapId": "GAP-2026-003",
+        "gapType": "omission",
+        "gapTypeLabel": "規定缺口",
+        "statutes": ["民法第 79 條", "消費者保護法第 19 條"],
+        "title": "未成年人網購七日內退貨與父母拒絕承認之先後順序缺口",
+        "plainSummary": "未成年人未經父母同意網購後，在七天猶豫期內自行退貨與父母事後拒絕承認，條文未明定哪一個先發生效力，退費對象認定易生爭議。",
+        "trustStatus": "draft",
+        "trustLabel": "未審查草稿",
+        "leanProofRef": "LawLean.Consumer.MinorReturnGap_draft",
+        "localGraph": {
+          "upperLayer": {
+            "statute": "民法第 79 條",
+            "relation": "限制行為能力人契約效力未定"
+          },
+          "centerNode": {
+            "statute": "七日猶豫期內撤銷／退貨",
+            "relation": "雙方行為效力交錯，法條未明定優先序"
+          },
+          "lowerLayer": {
+            "statute": "消費者保護法第 19 條",
+            "relation": "無條件解除契約並請求退還價金"
+          },
+          "hasCycle": false,
+          "cycleNote": "非循環，屬兩部法律交界處的適用順序空白。"
+        }
+      }
+    ]
+  }
+  </script>
+
+  <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- 共用頂部導覽列 -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg h-[64px] flex items-center justify-between gap-gutter-md">
+        <a href="index.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] text-light-primary dark:text-dark-primary">
+          <span class="material-symbols-outlined text-[24px]" aria-hidden="true">balance</span>
+          <span class="font-headline text-title-lg" data-design-text-token="title-lg">law-lean</span>
+        </a>
+        <nav aria-label="主導覽" class="hidden lg:flex items-center gap-gutter-xs">
+          <a href="index.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">首頁</a>
+          <a href="trial.htmltrial.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">推論試算</a>
+          <a href="search.htmlsearch.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">條文查詢</a>
+          <a href="holes.htmlholes.html" aria-current="page" class="inline-flex items-center min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">漏洞儀表板</a>
+          <a href="ledger.htmlledger.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">效力帳本</a>
+          <a href="learn.htmllearn.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">學習指南</a>
+        </nav>
+        <div class="flex items-center gap-gutter-xs">
+          <button id="theme-toggle" type="button" aria-label="切換深色或淺色模式" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[20px]" id="theme-icon" aria-hidden="true">dark_mode</span>
+          </button>
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface">
+            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
+          </button>
+        </div>
+      </div>
+      <nav id="mobile-menu" hidden aria-label="手機版主導覽" class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-page-margin py-gutter-sm flex flex-col gap-gutter-xs">
+        <a href="index.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">首頁</a>
+        <a href="trial.htmltrial.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">推論試算</a>
+        <a href="search.htmlsearch.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">條文查詢</a>
+        <a href="holes.htmlholes.html" aria-current="page" class="flex items-center min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-lg">漏洞儀表板</a>
+        <a href="ledger.htmlledger.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">效力帳本</a>
+        <a href="learn.htmllearn.html" class="flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface dark:text-dark-on-surface font-label text-label-lg">學習指南</a>
+      </nav>
+    </header>
+
+    <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg lg:py-gutter-xl flex flex-col gap-gutter-lg">
+      <!-- 頁面標頭與狀態預覽切換 -->
+      <section class="flex flex-col lg:flex-row lg:items-end justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h1 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">法條漏洞儀表板</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">列出程式自動掃描出的條文打架、規定缺口與例外繞圈，支援勾選多筆匯出檢視報告。</p>
+        </div>
+        <div class="inline-flex flex-wrap items-center gap-gutter-xs p-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant self-start" role="group" aria-label="畫面狀態切換">
+          <button type="button" data-view-state="ready" class="state-btn min-h-[44px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm">正常</button>
+          <button type="button" data-view-state="loading" class="state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">載入中</button>
+          <button type="button" data-view-state="empty" class="state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">空狀態</button>
+          <button type="button" data-view-state="error" class="state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">錯誤</button>
+        </div>
+      </section>
+
+      <!-- 搜尋與篩選列 -->
+      <section class="flex flex-col lg:flex-row gap-gutter-md lg:items-center justify-between">
+        <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="漏洞類型篩選">
+          <button type="button" data-filter="all" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">全部 (3)</button>
+          <button type="button" data-filter="conflict" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">條文打架</button>
+          <button type="button" data-filter="loop" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">例外繞圈</button>
+          <button type="button" data-filter="omission" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">規定缺口</button>
+        </div>
+        <div class="relative w-full lg:w-[320px]">
+          <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" aria-hidden="true">search</span>
+          <input id="gap-search" type="search" placeholder="搜尋條號或關鍵字（如：租賃、227）" class="w-full min-h-[44px] pl-10 pr-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-body text-body-md text-light-on-surface dark:text-dark-on-surface">
+        </div>
+      </section>
+
+      <!-- 多筆勾選匯出工具列（動態顯示，預設預先勾選兩筆以展示操作狀態） -->
+      <section id="export-toolbar" class="rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
+          <span id="selected-count-text" class="font-label text-label-lg tabular-nums">已勾選 2 筆漏洞</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">content_copy</span>
+            <span>複製立法檢視摘要</span>
+          </button>
+          <button id="btn-export-json" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-surface-container-lowest dark:bg-dark-surface-container text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">data_object</span>
+            <span>匯出 JSON</span>
+          </button>
+          <button id="btn-clear-selection" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm rounded text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
+            <span>取消全選</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 狀態 1：正常資料清單 -->
+      <section id="holes-ready" class="flex flex-col gap-gutter-md"></section>
+
+      <!-- 狀態 2：載入中骨架 -->
+      <section id="holes-loading" hidden class="flex flex-col gap-gutter-md" aria-busy="true">
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="h-5 w-40 rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+          <div class="h-6 w-3/4 rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+          <div class="h-4 w-full rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+        </div>
+        <div class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
+          <div class="h-5 w-32 rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+          <div class="h-6 w-2/3 rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+          <div class="h-4 w-5/6 rounded bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+        </div>
+      </section>
+
+      <!-- 狀態 3：空狀態（查無結果） -->
+      <section id="holes-empty" hidden class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
+        <h2 class="font-title text-title-md">找不到符合條件的法條漏洞</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">請試著切換「全部」篩選條件，或清除搜尋關鍵字。</p>
+        <button id="btn-reset-filter" type="button" class="min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">顯示全部漏洞</button>
+      </section>
+
+      <!-- 狀態 4：錯誤狀態 -->
+      <section id="holes-error" hidden class="rounded-md bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container p-gutter-xl flex flex-col items-center text-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-[36px]" aria-hidden="true">error_outline</span>
+        <h2 class="font-title text-title-md">漏洞資料載入失敗</h2>
+        <p class="font-body text-body-md">無法讀取條文漏洞 JSON 清單，請檢查網路連線或重新載入。</p>
+        <button type="button" onclick="window.setHolesViewState(&#39;ready&#39;)" class="min-h-[44px] px-gutter-md rounded bg-light-conflict dark:bg-dark-conflict text-light-on-conflict dark:text-dark-on-conflict font-label text-label-md">重新嘗試</button>
+      </section>
+
+      <div id="toast-msg" hidden role="status" class="fixed bottom-4 right-4 z-40 rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary px-gutter-md py-gutter-sm font-label text-label-md shadow-lg"></div>
+    </main>
+
+    <footer class="border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low">
+      <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span class="font-title text-title-md text-light-primary dark:text-dark-primary">law-lean 台灣法律可驗證程式</span>
+          <span id="footer-disclaimer" class="font-body text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">零後端靜態網站・供教學、研究與立法檢視，非正式法律意見</span>
+        </div>
+        <div class="flex flex-wrap gap-gutter-md">
+          <a href="learn.htmllearn.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary">專案介紹與學習指南</a>
+          <a href="https://github.com/zelythur-lab/law-lean" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary">GitHub</a>
+          <a href="search.htmlsearch.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary">審查介面入口</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeIcon = document.getElementById('theme-icon');
+      function applyTheme(dark) {
+        root.classList.toggle('dark', dark);
+        themeIcon.textContent = dark ? 'light_mode' : 'dark_mode';
+      }
+      try { applyTheme(localStorage.getItem('law-lean-theme') === 'dark'); } catch (e) {}
+      document.getElementById('theme-toggle').addEventListener('click', () => {
+        const next = !root.classList.contains('dark');
+        applyTheme(next);
+        try { localStorage.setItem('law-lean-theme', next ? 'dark' : 'light'); } catch (e) {}
+      });
+
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      menuBtn.addEventListener('click', () => {
+        const open = mobileMenu.hasAttribute('hidden');
+        open ? mobileMenu.removeAttribute('hidden') : mobileMenu.setAttribute('hidden', '');
+        menuBtn.setAttribute('aria-expanded', String(open));
+      });
+
+      const db = JSON.parse(document.getElementById('law-lean-json').textContent);
+      document.getElementById('footer-disclaimer').textContent = '零後端靜態網站・' + db.siteMetrics.disclaimerText;
+
+      let activeFilter = 'all';
+      let searchQuery = '';
+      const selectedIds = new Set(['GAP-2026-001', 'GAP-2026-002']);
+      const expandedGraphIds = new Set(['GAP-2026-002']);
+
+      function showToast(msg) {
+        const toast = document.getElementById('toast-msg');
+        toast.textContent = msg;
+        toast.removeAttribute('hidden');
+        setTimeout(() => toast.setAttribute('hidden', ''), 2200);
+      }
+
+      function updateToolbar() {
+        const bar = document.getElementById('export-toolbar');
+        const txt = document.getElementById('selected-count-text');
+        if (selectedIds.size === 0) {
+          bar.setAttribute('hidden', '');
+        } else {
+          bar.removeAttribute('hidden');
+          txt.textContent = `已勾選 ${selectedIds.size} 筆漏洞`;
+        }
+      }
+
+      function trustBadgeHtml(status, label) {
+        const map = {
+          verified: 'bg-light-trust-verified-container dark:bg-dark-trust-verified-container text-light-on-trust-verified-container dark:text-dark-on-trust-verified-container',
+          tested: 'bg-light-trust-tested-container dark:bg-dark-trust-tested-container text-light-on-trust-tested-container dark:text-dark-on-trust-tested-container',
+          draft: 'bg-light-trust-draft-container dark:bg-dark-trust-draft-container text-light-on-trust-draft-container dark:text-dark-on-trust-draft-container'
+        };
+        const iconMap = { verified: 'verified', tested: 'science', draft: 'edit_note' };
+        return `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${map[status]} font-label text-label-sm">
+          <span class="material-symbols-outlined text-[16px]" aria-hidden="true">${iconMap[status]}</span>
+          <span>${label}</span>
+        </span>`;
+      }
+
+      function gapTypeBadgeHtml(type, label) {
+        const map = {
+          conflict: 'bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container',
+          loop: 'bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container',
+          omission: 'bg-light-defeated-container dark:bg-dark-defeated-container text-light-on-defeated-container dark:text-dark-on-defeated-container'
+        };
+        return `<span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full ${map[type]} font-label text-label-sm">${label}</span>`;
+      }
+
+      function renderList() {
+        const q = searchQuery.trim().toLowerCase();
+        const filtered = db.gapItems.filter(item => {
+          const matchFilter = activeFilter === 'all' || item.gapType === activeFilter;
+          const matchQuery = !q || item.title.toLowerCase().includes(q) || item.plainSummary.toLowerCase().includes(q) || item.statutes.join(' ').toLowerCase().includes(q);
+          return matchFilter && matchQuery;
+        });
+
+        const container = document.getElementById('holes-ready');
+        const emptyEl = document.getElementById('holes-empty');
+
+        if (filtered.length === 0) {
+          container.setAttribute('hidden', '');
+          emptyEl.removeAttribute('hidden');
+          return;
+        }
+        emptyEl.setAttribute('hidden', '');
+        container.removeAttribute('hidden');
+
+        container.innerHTML = filtered.map(item => {
+          const checked = selectedIds.has(item.gapId);
+          const graphOpen = expandedGraphIds.has(item.gapId);
+          const g = item.localGraph;
+          const cycleBorder = g.hasCycle ? 'border-light-conflict dark:border-dark-conflict' : 'border-light-outline-variant dark:border-dark-outline-variant';
+
+          return `
+            <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+              <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-gutter-sm">
+                <label class="inline-flex items-start gap-gutter-sm min-h-[44px] cursor-pointer">
+                  <input type="checkbox" data-gap-id="${item.gapId}" ${checked ? 'checked' : ''} class="gap-checkbox mt-1 w-5 h-5 rounded border-light-outline dark:border-dark-outline text-light-primary dark:text-dark-primary">
+                  <div class="flex flex-col gap-gutter-xs">
+                    <div class="flex flex-wrap items-center gap-gutter-xs">
+                      ${gapTypeBadgeHtml(item.gapType, item.gapTypeLabel)}
+                      ${trustBadgeHtml(item.trustStatus, item.trustLabel)}
+                      <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums">${item.gapId}</span>
+                    </div>
+                    <h2 class="font-title text-title-lg">${item.title}</h2>
+                  </div>
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                ${item.statutes.map(s => `<span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container-low dark:bg-dark-surface-container-high font-label text-label-md text-light-primary dark:text-dark-primary">${s}</span>`).join('')}
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${item.plainSummary}</p>
+
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <button type="button" data-toggle-graph="${item.gapId}" aria-expanded="${graphOpen}" class="toggle-graph-btn inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm rounded text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span class="material-symbols-outlined text-[20px]" aria-hidden="true">${graphOpen ? 'expand_less' : 'account_tree'}</span>
+                  <span>${graphOpen ? '收合局部引用圖' : '展開局部引用圖（誰推翻誰、誰準用誰）'}</span>
+                </button>
+                <a href="trial.htmltrial.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-sm rounded text-light-primary dark:text-dark-primary font-label text-label-md">
+                  <span>到推論試算驗證</span>
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+                </a>
+              </div>
+
+              <!-- 局部引用圖（上下兩層垂直排列，絕不橫向捲動） -->
+              <div id="graph-${item.gapId}" ${graphOpen ? '' : 'hidden'} class="rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border ${cycleBorder} p-gutter-md flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">局部引用關係圖（上下兩層）</span>
+                  ${g.hasCycle ? `<span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">sync_problem</span><span>死循環紅標</span></span>` : ''}
+                </div>
+
+                <!-- 上層 -->
+                <div class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">上層條文</span>
+                  <span class="font-title text-title-md text-light-primary dark:text-dark-primary">${g.upperLayer.statute}</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${g.upperLayer.relation}</span>
+                </div>
+
+                <div class="flex justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[22px] ${g.hasCycle ? 'text-light-conflict dark:text-dark-conflict' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${g.hasCycle ? 'swap_vert' : 'arrow_downward'}</span>
+                </div>
+
+                <!-- 中間衝突節點 -->
+                <div class="rounded ${g.hasCycle ? 'bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container border border-light-conflict dark:border-dark-conflict' : 'bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container'} p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm">爭議核心</span>
+                  <span class="font-title text-title-md">${g.centerNode.statute}</span>
+                  <span class="font-body text-body-md">${g.centerNode.relation}</span>
+                </div>
+
+                <div class="flex justify-center" aria-hidden="true">
+                  <span class="material-symbols-outlined text-[22px] ${g.hasCycle ? 'text-light-conflict dark:text-dark-conflict' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${g.hasCycle ? 'swap_vert' : 'arrow_downward'}</span>
+                </div>
+
+                <!-- 下層 -->
+                <div class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border ${g.hasCycle ? 'border-light-conflict dark:border-dark-conflict' : 'border-light-outline-variant dark:border-dark-outline-variant'} p-gutter-sm flex flex-col gap-gutter-xs">
+                  <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">下層條文／例外規定</span>
+                  <span class="font-title text-title-md text-light-primary dark:text-dark-primary">${g.lowerLayer.statute}</span>
+                  <span class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${g.lowerLayer.relation}</span>
+                </div>
+
+                <p class="font-body text-label-md ${g.hasCycle ? 'text-light-conflict dark:text-dark-conflict' : 'text-light-on-surface-variant dark:text-dark-on-surface-variant'}">${g.cycleNote}</p>
+
+                <!-- 技術細節摺疊區 -->
+                <details class="rounded bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm">
+                  <summary class="min-h-[44px] flex items-center justify-between cursor-pointer font-label text-label-md text-light-on-surface dark:text-dark-on-surface">
+                    <span>進階：查看驗證詳情</span>
+                    <span class="material-symbols-outlined text-[20px]" aria-hidden="true">code</span>
+                  </summary>
+                  <p class="pt-gutter-xs font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Lean 證明識別碼：${item.leanProofRef}</p>
+                </details>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        container.querySelectorAll('.gap-checkbox').forEach(cb => {
+          cb.addEventListener('change', () => {
+            cb.checked ? selectedIds.add(cb.dataset.gapId) : selectedIds.delete(cb.dataset.gapId);
+            updateToolbar();
+          });
+        });
+
+        container.querySelectorAll('.toggle-graph-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.toggleGraph;
+            if (expandedGraphIds.has(id)) expandedGraphIds.delete(id);
+            else expandedGraphIds.add(id);
+            renderList();
+          });
+        });
+      }
+
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          activeFilter = chip.dataset.filter;
+          document.querySelectorAll('.filter-chip').forEach(c => {
+            const isSel = c.dataset.filter === activeFilter;
+            c.className = isSel
+              ? 'filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md'
+              : 'filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md';
+          });
+          renderList();
+        });
+      });
+
+      document.getElementById('gap-search').addEventListener('input', e => {
+        searchQuery = e.target.value;
+        renderList();
+      });
+
+      document.getElementById('btn-reset-filter').addEventListener('click', () => {
+        activeFilter = 'all';
+        searchQuery = '';
+        document.getElementById('gap-search').value = '';
+        document.querySelector('.filter-chip[data-filter="all"]').click();
+      });
+
+      document.getElementById('btn-clear-selection').addEventListener('click', () => {
+        selectedIds.clear();
+        updateToolbar();
+        renderList();
+      });
+
+      document.getElementById('btn-copy-summary').addEventListener('click', () => {
+        const picked = db.gapItems.filter(g => selectedIds.has(g.gapId)).map(g => `• [${g.gapTypeLabel}] ${g.title}（${g.statutes.join('、')}）`).join('\n');
+        if (navigator.clipboard) navigator.clipboard.writeText(picked).catch(() => {});
+        showToast(`已複製 ${selectedIds.size} 筆立法檢視摘要`);
+      });
+
+      document.getElementById('btn-export-json').addEventListener('click', () => {
+        showToast(`已準備 ${selectedIds.size} 筆漏洞 JSON 資料`);
+      });
+
+      window.setHolesViewState = function (state) {
+        ['ready', 'loading', 'empty', 'error'].forEach(s => {
+          const el = document.getElementById('holes-' + s);
+          s === state ? el.removeAttribute('hidden') : el.setAttribute('hidden', '');
+        });
+        document.querySelectorAll('.state-btn').forEach(btn => {
+          const active = btn.dataset.viewState === state;
+          btn.className = active
+            ? 'state-btn min-h-[44px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        });
+        if (state === 'ready') renderList();
+      };
+      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setHolesViewState(b.dataset.viewState)));
+
+      updateToolbar();
+      renderList();
+    })();
+  </script>
+
+
+</body></html>
