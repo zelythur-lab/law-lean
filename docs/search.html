@@ -383,6 +383,13 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       db.statutes.forEach((x,i)=>{x.id=i;x.raw=x.sourceText;x.cond=x.conditionText;x.effect=x.outcomeText;x.ex=x.exceptionText||'（無）';x.ledger='（無）';x.trustLabel='草稿';});
       fetch('shards/manifest.json').then(r=>r.json()).then(manifest=>{
         window.__shardManifest=manifest;
+        window.__loadShard=async function(law){
+          const m=manifest.find(x=>x.laws.includes(law));
+          if(!m) return [];
+          const data=await (await fetch('shards/'+m.file)).json();
+          const entry=data.find(x=>x[0]===law);
+          return entry?entry[1].map(r=>({statuteId:law+'第'+r[0]+'條',article:r[0],para:r[1],normType:r[2],normLabel:r[2],trustLevel:'draft',conditionText:'',outcomeText:r[3],exceptionText:'',sourceText:r[3],id:law+r[0]+r[1],raw:r[3],cond:'',effect:r[3],ex:'（無）',ledger:'（無）',trustLabel:'草稿'})):[];
+        };
         const total=manifest.reduce((a,m)=>a+m.count,0);
         const el=document.querySelector('h1'); if(el) el.textContent='條文查詢（全量 '+total.toLocaleString()+' 條分片）';
       }).catch(()=>{});
