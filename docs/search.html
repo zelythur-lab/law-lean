@@ -417,7 +417,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p><strong>但書／例外：</strong>${item.ex}</p>
             <p><strong>相關憲判與大法庭：</strong>${item.ledger}</p>
           </div>
-          <button type="button" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
+          <button type="button" onclick="window.open('https://github.com/zelythur-lab/law-lean/issues/new?title='+encodeURIComponent('抽取有誤：'+document.querySelector('h2')?.textContent),'_blank')" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">
             <span class="material-symbols-outlined text-[18px]" aria-hidden="true">flag</span><span>抽取有誤・回報修正</span>
           </button>
         `;
