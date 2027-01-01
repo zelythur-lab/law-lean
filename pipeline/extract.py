@@ -46,6 +46,10 @@ def build_prompt(row):
 注意「得」是 permission、「應」是 obligation、「不得」是 prohibition，不要混淆；
 但書（「但…」）通常是例外，填進 exceptions 或 condition 的 not。
 開放結構詞彙（如「情節重大」）填 param，不要自己定義。
+全部用繁體中文，不要出現簡體字。
+condition 只能有 type、id、a、b 四種欄位；not 的內容放 a 裡面，
+寫成 {"type": "not", "a": {"type": "fact", "id": "..."}}，不要把 id 直接放在 not 上。
+and/or 只有 a、b 兩個子條件，三個以上就巢狀包，不要加 c 欄位。
 
 JSON 格式：
 {SCHEMA}
@@ -60,6 +64,9 @@ JSON 格式：
 def validate_expr(e, path="condition"):
     if not isinstance(e, dict) or "type" not in e:
         return f"{path} 不是合法表達式"
+    extra = set(e) - {"type", "id", "a", "b"}
+    if extra:
+        return f"{path} 有多餘欄位 {sorted(extra)}"
     t = e["type"]
     if t in ("always", "never"):
         return None
@@ -147,6 +154,8 @@ def main():
             row = json.loads(line)
             if args.law and row["law_name"] != args.law:
                 continue
+            if "條" not in row["article_no"]:
+                continue  # 跳過編/章/節標題，不是條文
             rows.append(row)
             if len(rows) >= args.limit:
                 break
