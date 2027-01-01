@@ -1,0 +1,628 @@
+[
+ {
+  "case": "111年憲判字第1號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "道路交通管理處罰條例35-4",
+   "道路交通管理處罰條例35-5"
+  ],
+  "date": "2022-02-25",
+  "name": "肇事駕駛人受強制抽血檢測酒精濃度案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310024"
+ },
+ {
+  "case": "111年憲判字第2號",
+  "effect": "合憲附條件",
+  "targets": [
+   "民法195-1"
+  ],
+  "date": "2022-02-25",
+  "name": "強制道歉案（二）",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309998"
+ },
+ {
+  "case": "111年憲判字第3號",
+  "effect": "違憲定期2年逾期得聲請",
+  "targets": [
+   "刑事訴訟法416-1-1"
+  ],
+  "date": "2022-03-25",
+  "name": "被告之辯護人對羈押裁定抗告案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340434"
+ },
+ {
+  "case": "111年憲判字第4號",
+  "effect": "違憲定期2年逾期得登記",
+  "targets": [
+   "原住民身分法4-2"
+  ],
+  "date": "2022-04-01",
+  "name": "原住民與非原住民結婚所生子女之原住民身分案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309908"
+ },
+ {
+  "case": "111年憲判字第5號",
+  "effect": "合憲",
+  "targets": [
+   "所得稅法39-1"
+  ],
+  "date": "2022-04-29",
+  "name": "營利事業所得跨年度盈虧互抵案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309913"
+ },
+ {
+  "case": "111年憲判字第6號",
+  "effect": "合憲",
+  "targets": [
+   "食品安全衛生管理法15-1-5",
+   "動物用藥品管理法32-3-1"
+  ],
+  "date": "2022-05-13",
+  "name": "萊劑殘留標準之權限爭議案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309577"
+ },
+ {
+  "case": "111年憲判字第7號",
+  "effect": "違憲定期2年逾期得行使",
+  "targets": [
+   "刑事訴訟法33-1"
+  ],
+  "date": "2022-05-27",
+  "name": "偵查中辯護人在場筆記權等之救濟案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309994"
+ },
+ {
+  "case": "111年憲判字第8號",
+  "effect": "違憲定期2年逾期法院得為之",
+  "targets": [
+   "家事事件法91-1"
+  ],
+  "date": "2022-05-27",
+  "name": "改定親權事件暫時處分案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340546"
+ },
+ {
+  "case": "111年憲判字第9號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "公務人員考績法12-1-2",
+   "公務人員考績法施行細則13-2"
+  ],
+  "date": "2022-06-24",
+  "name": "公務人員考績丁等免職案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=339757"
+ },
+ {
+  "case": "111年憲判字第10號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "警察人員人事條例31-1-11",
+   "消防法42-1-2"
+  ],
+  "date": "2022-06-24",
+  "name": "警消人員獎懲累積達二大過免職案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309974"
+ },
+ {
+  "case": "111年憲判字第11號",
+  "effect": "違憲定期2年逾期得訴訟",
+  "targets": [
+   "教師法33",
+   "教師法34"
+  ],
+  "date": "2022-07-29",
+  "name": "公立大學就不續聘教師之再申訴決定提起行政訴訟案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309958"
+ },
+ {
+  "case": "111年憲判字第12號",
+  "effect": "合憲",
+  "targets": [
+   "國立臺灣大學教師評鑑辦法6-1"
+  ],
+  "date": "2022-07-29",
+  "name": "臺大法律學院教師評鑑案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340615"
+ },
+ {
+  "case": "111年憲判字第13號",
+  "effect": "違憲定期失效3年",
+  "targets": [
+   "全民健康保險法79-1",
+   "全民健康保險法80-1"
+  ],
+  "date": "2022-08-12",
+  "name": "健保資料庫案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309956"
+ },
+ {
+  "case": "111年憲判字第14號",
+  "effect": "合憲",
+  "targets": [
+   "農田水利法23-1",
+   "農田水利法24-1"
+  ],
+  "date": "2022-08-12",
+  "name": "農田水利會改制案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=325412"
+ },
+ {
+  "case": "111年憲判字第15號",
+  "effect": "合憲",
+  "targets": [
+   "農田水利法22-1",
+   "農田水利法23-2"
+  ],
+  "date": "2022-08-12",
+  "name": "農田水利用地照舊使用案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310029"
+ },
+ {
+  "case": "111年憲判字第16號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "道路交通管理處罰條例35-3"
+  ],
+  "date": "2022-10-14",
+  "name": "司法警察（官）採尿取證案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310030"
+ },
+ {
+  "case": "111年憲判字第17號",
+  "effect": "違憲定期3年逾期得登記",
+  "targets": [
+   "原住民身分法2-1",
+   "原住民身分法2-2"
+  ],
+  "date": "2022-10-28",
+  "name": "西拉雅族原住民身分案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310021"
+ },
+ {
+  "case": "111年憲判字第18號",
+  "effect": "合憲",
+  "targets": [
+   "刑法38-1-1",
+   "刑法施行法10-3-2"
+  ],
+  "date": "2022-12-02",
+  "name": "沒收犯罪所得規定溯及既往案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309960"
+ },
+ {
+  "case": "111年憲判字第19號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "全民健康保險法37-1",
+   "全民健康保險法38-1"
+  ],
+  "date": "2022-12-23",
+  "name": "全民健保停保復保案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=341172"
+ },
+ {
+  "case": "111年憲判字第20號",
+  "effect": "合憲",
+  "targets": [
+   "最高行政法院103年8月份第1次庭長法官聯席會議決議"
+  ],
+  "date": "2022-12-30",
+  "name": "請求准許發給外籍配偶居留簽證案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309995"
+ },
+ {
+  "case": "112年憲判字第1號",
+  "effect": "違憲立即得請求",
+  "targets": [
+   "祭祀公業條例4-1",
+   "祭祀公業條例4-2"
+  ],
+  "date": "2023-01-13",
+  "name": "祭祀公業派下員資格案（二）",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309875"
+ },
+ {
+  "case": "112年憲判字第2號",
+  "effect": "合憲",
+  "targets": [
+   "刑事訴訟法420-1-6"
+  ],
+  "date": "2023-02-10",
+  "name": "「減輕或免除其刑」之再審事由案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309945"
+ },
+ {
+  "case": "112年憲判字第3號",
+  "effect": "合憲",
+  "targets": [
+   "公職年資併計社團年資條例"
+  ],
+  "date": "2023-03-17",
+  "name": "公職年資併社團年資案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340469"
+ },
+ {
+  "case": "112年憲判字第4號",
+  "effect": "部分違憲定期2年",
+  "targets": [
+   "民法1052-2"
+  ],
+  "date": "2023-03-24",
+  "name": "限制唯一有責配偶請求裁判離婚案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310013"
+ },
+ {
+  "case": "112年憲判字第5號",
+  "effect": "合憲",
+  "targets": [
+   "證券交易法175",
+   "證券交易法43-1"
+  ],
+  "date": "2023-04-28",
+  "name": "證交法公開收購之空白刑法案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=344513"
+ },
+ {
+  "case": "112年憲判字第6號",
+  "effect": "合憲",
+  "targets": [
+   "軍事審判法181-5"
+  ],
+  "date": "2023-05-05",
+  "name": "軍法判決之特別救濟案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310005"
+ },
+ {
+  "case": "112年憲判字第7號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "工會法施行細則2"
+  ],
+  "date": "2023-05-19",
+  "name": "成立廠場企業工會案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=345269"
+ },
+ {
+  "case": "112年憲判字第8號",
+  "effect": "合憲",
+  "targets": [
+   "刑法310",
+   "刑法311"
+  ],
+  "date": "2023-06-09",
+  "name": "誹謗罪案（二）",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340775"
+ },
+ {
+  "case": "112年憲判字第9號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "刑事訴訟法122-2",
+   "刑事訴訟法133-1"
+  ],
+  "date": "2023-06-16",
+  "name": "搜索律師事務所案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=345006"
+ },
+ {
+  "case": "112年憲判字第10號",
+  "effect": "合憲",
+  "targets": [
+   "所得稅法66-2-2",
+   "所得稅法66-6-1"
+  ],
+  "date": "2023-07-21",
+  "name": "虛增股東可扣抵稅額帳戶金額案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=325406"
+ },
+ {
+  "case": "112年憲判字第11號",
+  "effect": "合憲",
+  "targets": [
+   "刑法146"
+  ],
+  "date": "2023-07-28",
+  "name": "選舉幽靈人口案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309954"
+ },
+ {
+  "case": "112年憲判字第12號",
+  "effect": "合憲",
+  "targets": [
+   "刑事訴訟法159-3"
+  ],
+  "date": "2023-08-04",
+  "name": "未到庭證人警詢陳述之證據能力案（二）",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309916"
+ },
+ {
+  "case": "112年憲判字第13號",
+  "effect": "部分違憲定期2年",
+  "targets": [
+   "毒品危害防制條例4-1"
+  ],
+  "date": "2023-08-11",
+  "name": "販賣第一級毒品案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=325399"
+ },
+ {
+  "case": "112年憲判字第14號",
+  "effect": "違憲定期失效2年",
+  "targets": [
+   "刑事訴訟法17-8",
+   "刑事訴訟法18-1"
+  ],
+  "date": "2023-08-14",
+  "name": "刑事訴訟程序法官迴避案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=351424"
+ },
+ {
+  "case": "112年憲判字第15號",
+  "effect": "部分違憲立即失效",
+  "targets": [
+   "公務人員保障法21-2",
+   "慰問金發給辦法3-1"
+  ],
+  "date": "2023-09-28",
+  "name": "公務人員執行職務意外受傷請領慰問金案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309832"
+ },
+ {
+  "case": "112年憲判字第16號",
+  "effect": "合憲",
+  "targets": [
+   "勞動基準法56-2"
+  ],
+  "date": "2023-10-27",
+  "name": "提撥勞工退休金差額案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310022"
+ },
+ {
+  "case": "112年憲判字第17號",
+  "effect": "違憲立即失效",
+  "targets": [
+   "醫療法84"
+  ],
+  "date": "2023-11-03",
+  "name": "禁止醫師為醫療廣告案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=310025"
+ },
+ {
+  "case": "112年憲判字第18號",
+  "effect": "違憲立即擴大適用",
+  "targets": [
+   "公職人員選舉罷免法69-1"
+  ],
+  "date": "2023-11-17",
+  "name": "選舉重新計票案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=351004"
+ },
+ {
+  "case": "112年憲判字第19號",
+  "effect": "合憲",
+  "targets": [
+   "土地稅減免規則9"
+  ],
+  "date": "2023-12-07",
+  "name": "供公眾通行之法定空地地價稅案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309986"
+ },
+ {
+  "case": "112年憲判字第20號",
+  "effect": "違憲立即不再援用",
+  "targets": [
+   "最高法院70年台上字第311號判例"
+  ],
+  "date": "2023-12-29",
+  "name": "日治時期私有土地經土地總登記程序登記為國有案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309944"
+ },
+ {
+  "case": "113年憲判字第1號",
+  "effect": "合憲",
+  "targets": [
+   "毒品危害防制條例19-3",
+   "刑法2-2"
+  ],
+  "date": "2024-01-26",
+  "name": "毒品案件擴大利得沒收案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=346741"
+ },
+ {
+  "case": "113年憲判字第2號",
+  "effect": "違憲定期2年",
+  "targets": [
+   "刑法79-1-5"
+  ],
+  "date": "2024-03-15",
+  "name": "無期徒刑假釋撤銷後執行殘餘刑期案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=309854"
+ },
+ {
+  "case": "113年憲判字第3號",
+  "effect": "合憲限縮",
+  "targets": [
+   "刑法309-1"
+  ],
+  "date": "2024-04-26",
+  "name": "公然侮辱罪案（一）",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=340393"
+ },
+ {
+  "case": "113年憲判字第4號",
+  "effect": "合憲限縮",
+  "targets": [
+   "刑法309-1"
+  ],
+  "date": "2024-04-26",
+  "name": "公然侮辱罪案（二）等",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=352146"
+ },
+ {
+  "case": "113年憲判字第5號",
+  "effect": "部分違憲立即失效",
+  "targets": [
+   "刑法140"
+  ],
+  "date": "2024-05-24",
+  "name": "侮辱公務員罪及侮辱職務罪案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=339983"
+ },
+ {
+  "case": "113年憲判字第6號",
+  "effect": "違憲定期失效1年",
+  "targets": [
+   "一般警察人員考試規則8-1"
+  ],
+  "date": "2024-05-31",
+  "name": "消防警察人員類別考試身高限制案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=349469"
+ },
+ {
+  "case": "113年憲判字第7號",
+  "effect": "部分違憲定期失效1年",
+  "targets": [
+   "教師法35-2"
+  ],
+  "date": "2024-08-09",
+  "name": "具合格教師資格代理教師職前年資提敘案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=346206"
+ },
+ {
+  "case": "113年憲判字第8號",
+  "effect": "合憲附條件程序違憲定期2年",
+  "targets": [
+   "刑法死刑規定",
+   "刑事訴訟法死刑程序"
+  ],
+  "date": "2024-09-20",
+  "name": "死刑案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=351689"
+ },
+ {
+  "case": "113年憲判字第9號",
+  "effect": "違憲立即失效",
+  "targets": [
+   "立法院職權行使法多條",
+   "刑法141-1"
+  ],
+  "date": "2024-10-25",
+  "name": "立法院職權行使法等案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=352966"
+ },
+ {
+  "case": "113年憲判字第10號",
+  "effect": "合憲",
+  "targets": [
+   "醫療法21",
+   "醫療法22-2"
+  ],
+  "date": "2024-10-28",
+  "name": "醫療費用收取標準案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=350658"
+ },
+ {
+  "case": "113年憲判字第11號",
+  "effect": "部分違憲定期2年",
+  "targets": [
+   "遺產及贈與稅法15-1-1"
+  ],
+  "date": "2024-10-28",
+  "name": "擬制遺產課稅案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=349244"
+ },
+ {
+  "case": "114年憲判字第1號",
+  "effect": "違憲立即失效",
+  "targets": [
+   "憲法訴訟法4-3",
+   "憲法訴訟法30",
+   "憲法訴訟法95"
+  ],
+  "date": "2025-12-19",
+  "name": "憲法訴訟法修正案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=355485"
+ },
+ {
+  "case": "115年憲判字第1號",
+  "effect": "合憲",
+  "targets": [
+   "刑事訴訟法416-1-1"
+  ],
+  "date": "2026-01-02",
+  "name": "辯護人對羈押處分提起準抗告案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=350743"
+ },
+ {
+  "case": "115年憲判字第2號",
+  "effect": "部分違憲定期2年",
+  "targets": [
+   "全民健康保險法85"
+  ],
+  "date": "2026-02-06",
+  "name": "違反全民健康保險法扣費義務之裁罰案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=343660"
+ },
+ {
+  "case": "115年憲判字第3號",
+  "effect": "部分違憲立即失效",
+  "targets": [
+   "少年事件處理法15"
+  ],
+  "date": "2026-03-27",
+  "name": "少年保護事件禁止再行移送案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=358150"
+ },
+ {
+  "case": "115年憲判字第4號",
+  "effect": "合憲判例不再援用",
+  "targets": [
+   "刑事訴訟法348-2",
+   "最高法院29年上字第3382號判例"
+  ],
+  "date": "2026-05-08",
+  "name": "刑事訴訟上訴不可分原則適用範圍案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=351300"
+ },
+ {
+  "case": "115年憲判字第5號",
+  "effect": "合憲",
+  "targets": [
+   "刑法施行法8-2"
+  ],
+  "date": "2026-06-05",
+  "name": "犯最重本刑為死刑之罪的追訴權時效變更案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=343661"
+ },
+ {
+  "case": "115年憲判字第6號",
+  "effect": "部分違憲立即失效",
+  "targets": [
+   "刑法80-1"
+  ],
+  "date": "2026-08-14",
+  "name": "被害人為兒少之性犯罪追訴權時效案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=352140"
+ },
+ {
+  "case": "115年憲判字第7號",
+  "effect": "違憲立即失效",
+  "targets": [
+   "入出國及移民法56-4",
+   "入出國及移民法79-1-4"
+  ],
+  "date": "2026-10-08",
+  "name": "移民業務廣告事前審查案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=352187"
+ },
+ {
+  "case": "115年憲判字第8號",
+  "effect": "部分違憲立即失效",
+  "targets": [
+   "兒童及少年福利與權益保障法16-1"
+  ],
+  "date": "2026-12-11",
+  "name": "收養兒少強制媒合服務案",
+  "url": "https://cons.judicial.gov.tw/docdata.aspx?fid=38&id=352825"
+ }
+]
