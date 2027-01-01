@@ -42,7 +42,7 @@ EXAMPLE = """條文：刑法第 23 條「對於現在不法之侵害，而出於
 
 
 def build_prompt(row):
-    return f"""你是法律形式化抽取器。把下面條文抽成一條規則，只輸出 JSON，不要其他文字。
+    return f"""你是法律形式化抽取器。把下面條文抽成一條規則，只輸出 JSON，不要其他文字。JSON 壓成一行，不要換行、不要縮排。
 注意「得」是 permission、「應」是 obligation、「不得」是 prohibition，不要混淆；
 但書（「但…」）通常是例外，填進 exceptions 或 condition 的 not。
 開放結構詞彙（如「情節重大」）填 param，不要自己定義。
@@ -97,7 +97,8 @@ def parse_model_json(text):
     m = re.search(r"\{.*\}", text, re.S)
     if not m:
         raise ValueError("模型輸出裡找不到 JSON")
-    return json.loads(m.group(0))
+    raw = re.sub(r",\s*([}\]])", r"\1", m.group(0))  # 修尾隨逗號
+    return json.loads(raw)
 
 
 def mock_extract(row):
@@ -134,7 +135,7 @@ def hf_extract_factory(model_name, batch_size=8):
                 [{"role": "user", "content": build_prompt(r)}],
                 tokenize=False, add_generation_prompt=True) for r in chunk]
             inputs = tok(texts, return_tensors="pt", padding=True).to(model.device)
-            out = model.generate(**inputs, max_new_tokens=320,
+            out = model.generate(**inputs, max_new_tokens=640,
                                  do_sample=False,
                                  pad_token_id=tok.pad_token_id)
             for j in range(len(chunk)):
