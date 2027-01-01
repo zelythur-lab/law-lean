@@ -111,28 +111,44 @@ def mock_extract(row):
     }
 
 
-def hf_extract_factory(model_name):
+def hf_extract_factory(model_name, batch_size=8):
+    """回傳批次抽取函數：輸入 rows 清單，輸出 draft 清單。
+    左側 padding 批次生成，比逐條快數倍。"""
     import torch
     from transformers import (AutoModelForCausalLM, AutoTokenizer,
                               BitsAndBytesConfig)
 
     tok = AutoTokenizer.from_pretrained(model_name)
+    tok.padding_side = "left"
+    if tok.pad_token is None:
+        tok.pad_token = tok.eos_token
     model = AutoModelForCausalLM.from_pretrained(
         model_name, dtype=torch.float16, device_map="auto",
         quantization_config=BitsAndBytesConfig(load_in_4bit=True))
 
-    def extract(row):
-        msgs = [{"role": "user", "content": build_prompt(row)}]
-        text = tok.apply_chat_template(
-            msgs, tokenize=False, add_generation_prompt=True)
-        inputs = tok(text, return_tensors="pt").to(model.device)
-        out = model.generate(**inputs, max_new_tokens=512,
-                             do_sample=False)
-        reply = tok.decode(out[0][inputs["input_ids"].shape[1]:],
-                           skip_special_tokens=True)
-        return parse_model_json(reply)
+    def extract_batch(rows):
+        drafts = []
+        for i in range(0, len(rows), batch_size):
+            chunk = rows[i:i + batch_size]
+            texts = [tok.apply_chat_template(
+                [{"role": "user", "content": build_prompt(r)}],
+                tokenize=False, add_generation_prompt=True) for r in chunk]
+            inputs = tok(texts, return_tensors="pt", padding=True).to(model.device)
+            out = model.generate(**inputs, max_new_tokens=320,
+                                 do_sample=False,
+                                 pad_token_id=tok.pad_token_id)
+            for j in range(len(chunk)):
+                reply = tok.decode(
+                    out[j][inputs["input_ids"].shape[1]:],
+                    skip_special_tokens=True)
+                try:
+                    drafts.append(parse_model_json(reply))
+                except Exception as e:
+                    drafts.append({"_error": str(e)})
+            print(f"  {min(i + batch_size, len(rows))}/{len(rows)}", flush=True)
+        return drafts
 
-    return extract
+    return extract_batch
 
 
 def main():
@@ -143,10 +159,13 @@ def main():
     ap.add_argument("--limit", type=int, default=20)
     ap.add_argument("--backend", choices=["mock", "hf"], default="mock")
     ap.add_argument("--model", default="Qwen/Qwen2.5-7B-Instruct")
+    ap.add_argument("--batch", type=int, default=8,
+                    help="批次大小，T4 顯存夠可拉到 16")
     args = ap.parse_args()
 
-    extract = mock_extract if args.backend == "mock" \
-        else hf_extract_factory(args.model)
+    extract_batch = None
+    if args.backend == "hf":
+        extract_batch = hf_extract_factory(args.model, args.batch)
 
     rows = []
     with open(args.articles, encoding="utf-8") as f:
@@ -160,14 +179,18 @@ def main():
             if len(rows) >= args.limit:
                 break
 
+    if extract_batch is not None:
+        all_drafts = extract_batch(rows)
+    else:
+        all_drafts = [mock_extract(r) for r in rows]
+
     ok = bad = 0
     with open(args.out, "w", encoding="utf-8") as out:
-        for row in rows:
-            try:
-                draft = extract(row)
+        for row, draft in zip(rows, all_drafts):
+            if "_error" in draft:
+                err = draft.pop("_error")
+            else:
                 err = validate_draft(draft)
-            except Exception as e:  # 模型輸出壞掉就記錄，不中斷整批
-                draft, err = {}, str(e)
             record = {
                 "law": row["law_name"],
                 "article": row["article_no"],
