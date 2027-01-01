@@ -39,7 +39,7 @@ function render(){
   <div class="card">
     <h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}</h2>
     <div class="src">${r.sourceText||''}</div>
-    <p><b>種類</b>：${r.kind}</p>
+    <p><b>待審原因</b>：${(r.review_reasons||[]).join('；')}</p><p><b>種類</b>：${r.kind}</p>
     <p><b>條件</b>：${condText(r.condition)}</p>
     <p><b>結果</b>：${r.effectText||r.effect}</p>
     <textarea id="note" placeholder="錯誤原因（按錯誤時填）"></textarea><br>
@@ -62,7 +62,7 @@ document.getElementById('export').onclick=()=>{
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='review-results.json';a.click();
 };
-fetch('rules.json').then(r=>r.json()).then(d=>{RULES=d;render();});
+fetch('candidates.json').then(r=>r.json()).then(d=>{RULES=d;render();});
 </script>
 </body>
 </html>
