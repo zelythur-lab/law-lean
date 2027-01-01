@@ -288,7 +288,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 搜尋與篩選列 -->
       <section class="flex flex-col lg:flex-row gap-gutter-md lg:items-center justify-between">
         <div class="flex flex-wrap gap-gutter-sm" role="group" aria-label="漏洞類型篩選">
-          <button type="button" data-filter="all" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">全部 (3)</button>
+          <button type="button" data-filter="all" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">全部 (0)</button>
           <button type="button" data-filter="conflict" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">條文打架</button>
           <button type="button" data-filter="loop" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">例外繞圈</button>
           <button type="button" data-filter="omission" class="filter-chip min-h-[44px] px-gutter-md rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-md">規定缺口</button>
@@ -303,7 +303,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <section id="export-toolbar" class="rounded-md bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-sm">
         <div class="flex items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-[20px]" aria-hidden="true">checklist</span>
-          <span id="selected-count-text" class="font-label text-label-lg tabular-nums">已勾選 2 筆漏洞</span>
+          <span id="selected-count-text" class="font-label text-label-lg tabular-nums">已勾選 0 筆漏洞</span>
         </div>
         <div class="flex flex-wrap items-center gap-gutter-sm">
           <button id="btn-copy-summary" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">
@@ -340,8 +340,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       <!-- 狀態 3：空狀態（查無結果） -->
       <section id="holes-empty" hidden class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
         <span class="material-symbols-outlined text-[36px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
-        <h2 class="font-title text-title-md">找不到符合條件的法條漏洞</h2>
-        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">請試著切換「全部」篩選條件，或清除搜尋關鍵字。</p>
+        <h2 class="font-title text-title-md">尚無漏洞資料</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">漏洞掃描建置中，確認後的真漏洞會列在這裡。</p>
         <button id="btn-reset-filter" type="button" class="min-h-[44px] px-gutter-md rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">顯示全部漏洞</button>
       </section>
 
