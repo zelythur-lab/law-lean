@@ -19,6 +19,8 @@ textarea{width:100%;height:70px}
 <p id="prog"></p>
 <div id="box"></div>
 <button id="export">匯出審查結果 JSON</button>
+<button id="exportCsv">匯出表格 CSV</button>
+<button id="exportTxt">匯出文字報告</button>
 <script>
 let RULES=[], idx=+(localStorage.getItem('review_idx')||0);
 let results=JSON.parse(localStorage.getItem('review_results')||'{}');
@@ -61,6 +63,33 @@ document.getElementById('export').onclick=()=>{
   const blob=new Blob([JSON.stringify(results,null,1)],{type:'application/json'});
   const a=document.createElement('a');a.href=URL.createObjectURL(blob);
   a.download='review-results.json';a.click();
+};
+function download(name,text,type){
+  const blob=new Blob([text],{type});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
+}
+document.getElementById('exportCsv').onclick=()=>{
+  let csv='\ufeff法條,項,種類,條件,結果,待審原因,判定,備註\n';
+  for(const r of RULES){
+    const k=r.law+'|'+r.article+'|'+(r.para||'');const j=results[k]||{};
+    const esc=t=>'"'+String(t||'').replace(/"/g,'""')+'"';
+    csv+=[esc(r.law+'第'+r.article+'條'),esc(r.para||''),esc(r.kind),
+      esc(condText(r.condition)),esc(r.effectText||r.effect),
+      esc((r.review_reasons||[]).join('；')),
+      esc(j.ok===undefined?'未審':j.ok?'正確':'錯誤'),esc(j.note||'')].join(',')+'\n';
+  }
+  download('review.csv',csv,'text/csv');
+};
+document.getElementById('exportTxt').onclick=()=>{
+  let txt='law-lean 審查報告\n\n';
+  for(const r of RULES){
+    const k=r.law+'|'+r.article+'|'+(r.para||'');const j=results[k]||{};
+    txt+=`${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}［${r.kind}］\n`;
+    txt+=`原文：${r.sourceText||''}\n條件：${condText(r.condition)}\n結果：${r.effectText||r.effect}\n`;
+    txt+=`待審原因：${(r.review_reasons||[]).join('；')}\n`;
+    txt+=`判定：${j.ok===undefined?'未審':j.ok?'正確':'錯誤'}${j.note?'（'+j.note+'）':''}\n\n`;
+  }
+  download('review.txt',txt,'text/plain');
 };
 fetch('candidates.json').then(r=>r.json()).then(d=>{RULES=d;render();});
 </script>
