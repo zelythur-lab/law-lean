@@ -62,17 +62,20 @@ function evaluate(){
   const maxP=Math.max(0,...surviving.map(r=>r.priority||0));
   const top=surviving.filter(r=>(r.priority||0)===maxP);
   const effects=[...new Set(top.map(r=>r.effect))];
-  return {surviving,defeated,effects};
+  // 與 Lean Core.Eval 完全一致：多效果時結論為空、效果進競合
+  const conclusion=effects.length===1?effects[0]:null;
+  const conflicts=effects.length>1?effects:[];
+  return {surviving,defeated,effects,conclusion,conflicts};
 }
 const name=r=>`${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}`;
 function card(r,cls=''){
   return `<div class="card ${cls}"><b>${name(r)}</b> <span class="kind">${r.kind}</span><br>${r.effectText||r.effect}<div class="src">${(r.sourceText||'').slice(0,200)}</div></div>`;
 }
 document.getElementById('run').onclick=()=>{
-  const {surviving,defeated,effects}=evaluate();
+  const {surviving,defeated,conclusion,conflicts}=evaluate();
   document.getElementById('out').innerHTML=
-    `<h2>結論：${effects.length===1?effects[0]:'（多條同時觸發，見競合）'}</h2>`+
-    (effects.length>1?`<p>競合效果：${effects.join('；')}</p>`:'')+
+    `<h2>結論：${conclusion??'（多條同時觸發，見競合）'}</h2>`+
+    (conflicts.length?`<p>競合效果：${conflicts.join('；')}</p>`:'')+
     `<h3>適用條文（${surviving.length}）</h3>`+surviving.slice(0,50).map(r=>card(r)).join('')+
     (defeated.length?`<h3>被例外撤銷（${defeated.length}）</h3>`+defeated.map(r=>card(r,'defeated')).join(''):'');
 };
