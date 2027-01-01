@@ -28,6 +28,18 @@ SEED = [
      "effect": "不罰", "effectText": "正當防衛不罰",
      "sourceText": "對於現在不法之侵害，而出於防衛自己或他人權利之行為，不罰。",
      "exceptions": [], "priority": 10},
+    {"law": "民法", "article": "13", "para": 1, "kind": "constitutive",
+     "condition": {"type": "fact", "id": "未滿七歲"},
+     "effect": "無行為能力", "effectText": "未滿七歲之未成年人無行為能力",
+     "sourceText": "未滿七歲之未成年人，無行為能力。",
+     "exceptions": [], "priority": 0},
+    {"law": "民法", "article": "8", "para": 1, "kind": "power",
+     "condition": {"type": "and", "a": {"type": "fact", "id": "失蹤滿七年"},
+                   "b": {"type": "fact", "id": "利害關係人或檢察官聲請"}},
+     "effect": "法院得為死亡之宣告",
+     "effectText": "失蹤人失蹤滿七年，法院得因聲請為死亡之宣告",
+     "sourceText": "失蹤人失蹤滿七年後，法院得因利害關係人或檢察官之聲請，為死亡之宣告。",
+     "exceptions": [], "priority": 0},
 ]
 
 
