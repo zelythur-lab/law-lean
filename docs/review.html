@@ -33,6 +33,7 @@ border-radius:14px;color:#1a73e8;cursor:pointer;font-size:14px;background:#fff}
 <button id="exportCsv">匯出表格 CSV</button>
 <button id="exportTxt">匯出文字報告</button>
 <script>
+if(localStorage.getItem('review_version')!=='2027-01-01-c'){localStorage.removeItem('review_idx');localStorage.removeItem('review_results');localStorage.setItem('review_version','2027-01-01-c');}
 let RULES=[], idx=+(localStorage.getItem('review_idx')||0);
 let results=JSON.parse(localStorage.getItem('review_results')||'{}');
 function condText(e){
