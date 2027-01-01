@@ -30,10 +30,12 @@ def classify(text):
         return "constitutive"
     if "不得" in text or "禁止" in text:
         return "prohibition"
-    if re.search(r"(^|，|；)得|得請求|得為|得因|得於", text):
+    if re.search(r"(^|，|；)得|得請求|得為|得因|得於|得.{0,8}(聲請|請求|解除|撤銷|宣告)", text):
         return "power" if any(w in text for w in POWER_WORDS) else "permission"
     if "應" in text or "須" in text or "負" in text and "責任" in text:
         return "obligation"
+    if re.search(r"依.{1,20}之規定$|準用之$|適用之$", text):
+        return "obligation" if "準用" not in text and "適用" not in text else "constitutive"
     return "constitutive"
 
 
@@ -101,7 +103,7 @@ def extract(row):
     else:
         condition = ({"type": "fact", "id": cond_text} if cond_text
                      else {"type": "always"})
-    kind = classify(main)
+    kind = classify(effect)
     back = (f"若{cond_text}，則{effect}。" if cond_text
             else f"{effect}。")
     if exception_note:
@@ -110,7 +112,7 @@ def extract(row):
         "kind": kind,
         "condition": condition,
         "effect": effect[:40],
-        "effectText": main,
+        "effectText": effect,
         "exceptions": [],
         "backTranslation": back,
     }
@@ -173,10 +175,19 @@ def extract_all(row):
         else:
             paras.append(p)
     # 不過濾：每一項都保留，項號才是真的
-    if len(paras) <= 1:
-        return [(None, extract(row), row["content"])]
     out = []
     for i, para in enumerate(paras, 1):
-        sub = dict(row, content=para)
-        out.append((i, extract(sub), para))
+        # 款列舉行不拆句，併在第一句
+        lines = para.split("\n")
+        head = lines[0]
+        rest = "\n".join(lines[1:])
+        sents = [x.strip() for x in re.split(r"[。；]", head) if x.strip()]
+        if len(sents) <= 1:
+            out.append((i if len(paras) > 1 else None, 1,
+                        extract(dict(row, content=para)), para))
+        else:
+            for j, sent in enumerate(sents, 1):
+                content = sent + ("\n" + rest if j == 1 and rest else "")
+                out.append((i if len(paras) > 1 else None, j,
+                            extract(dict(row, content=content)), sent + "。"))
     return out

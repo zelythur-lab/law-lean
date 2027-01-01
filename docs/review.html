@@ -44,7 +44,8 @@ function condText(e){
   if(e.type==='or')return condText(e.a)+' 或 '+condText(e.b);
   return e.type;
 }
-function key(r){return r.law+'|'+r.article+'|'+(r.para||'');}
+function key(r){return r.law+'|'+r.article+'|'+(r.para||'')+'|'+(r.sent||1);}
+function groupKey(r){return r.law+'|'+r.article+'|'+(r.para||'');}
 function tag(j){
   if(!j)return '<span class="tag none">未審</span>';
   return j.ok?'<span class="tag ok">已標正確</span>':'<span class="tag bad">已標錯誤</span>';
@@ -65,39 +66,47 @@ function render(){
     }).join(''):'';
   const r=RULES[idx];
   if(!r){document.getElementById('box').innerHTML='審完了，按匯出給我';return;}
-  const j=results[key(r)];
-  document.getElementById('box').innerHTML=`
-  <div class="card">
-    <h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''} ${tag(j)}</h2>
-    <div class="src">${r.sourceText||''}</div>
-    ${(r.context&&r.context.length)?`<details><summary>同條其他項（上下文）</summary><div class="src">${r.context.map(c=>'第'+(c.para||'')+'項：'+c.text).join('\n\n')}</div></details>`:''}
-    <p><b>待審原因</b>：${(r.review_reasons||[]).join('；')}</p>
-    <p><b>種類</b>：${r.kind}</p>
-    <p><b>條件</b>：${condText(r.condition)}</p>
-    <p><b>結果</b>：${r.effectText||r.effect}</p>
-    <div id="chips"></div>
-    <textarea id="note" placeholder="錯誤原因（按錯誤時填）">${j?j.note||'':''}</textarea><br>
-    <button class="ok" onclick="judge(true)">正確</button>
-    <button class="bad" onclick="judge(false)">錯誤</button>
-    <button onclick="idx=Math.max(0,idx-1);save();render()">上一條</button>
-    <button onclick="idx++;save();render()">下一條</button>
-  </div>`;
+  const group=RULES.filter(x=>groupKey(x)===groupKey(r));
+  document.getElementById('box').innerHTML=
+    `<h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}${group.length>1?'（共'+group.length+'句，逐句審）':''}</h2>`+
+    group.map((g,gi)=>{
+      const j=results[key(g)]; const gi2=RULES.indexOf(g);
+      return `<div class="card">
+      <h3>第${g.sent||1}句 ${tag(j)}</h3>
+      <div class="src">${g.sourceText||''}</div>
+      ${(g.context&&g.context.length)?`<details><summary>同條其他項（上下文）</summary><div class="src">${g.context.map(c=>'第'+(c.para||'')+'項：'+c.text).join('\n\n')}</div></details>`:''}
+      <p><b>待審原因</b>：${(g.review_reasons||[]).join('；')}</p>
+      <p><b>種類</b>：${g.kind}</p>
+      <p><b>條件</b>：${condText(g.condition)}</p>
+      <p><b>結果</b>：${g.effectText||g.effect}</p>
+      <div class="chips" data-i="${gi2}"></div>
+      <textarea id="note-${gi2}" placeholder="錯誤原因（按錯誤時填）">${j?j.note||'':''}</textarea><br>
+      <button class="ok" onclick="judgeAt(${gi2},true)">正確</button>
+      <button class="bad" onclick="judgeAt(${gi2},false)">錯誤</button>
+      </div>`;
+    }).join('')+
+    `<button onclick="prevGroup()">上一條</button>
+     <button onclick="nextGroup()">下一條</button>`;
   renderChips();
 }
-const QUICK=['結果重複條件','條件切錯','主句選錯','種類錯','漏例外','漏但書','效果截斷','條件漏了','結果不完整','準用句搶主句'];
-function renderChips(){
-  if(!document.getElementById('chips'))return;
-  document.getElementById('chips').innerHTML=QUICK.map(q=>
-    `<span class="chip" onclick="addNote('${q}')">${q}</span>`).join('');
+function nextGroup(){
+  const gk=groupKey(RULES[idx]);
+  while(idx<RULES.length&&groupKey(RULES[idx])===gk)idx++;
+  save();render();
 }
-function addNote(q){
-  const t=document.getElementById('note');
-  t.value=t.value?(t.value.endsWith('；')?t.value+q:t.value+'；'+q):q;
-  t.focus();
+function prevGroup(){
+  idx=Math.max(0,idx-1);
+  const gk=groupKey(RULES[idx]);
+  while(idx>0&&groupKey(RULES[idx-1])===gk)idx--;
+  save();render();
+}
+function judgeAt(i,ok){
+  results[key(RULES[i])]={ok,note:document.getElementById('note-'+i).value};
+  save();render();
 }
 function save(){localStorage.setItem('review_idx',idx);
   localStorage.setItem('review_results',JSON.stringify(results));}
-function judge(ok){
+function judge(ok){judgeAt(idx,ok);return;
   const r=RULES[idx];
   results[key(r)]={ok,note:document.getElementById('note').value};
   idx++; save(); render(); renderChips();
