@@ -430,8 +430,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
       const amendedItems = expItems.filter(i => i.amendmentStatus && !i.amendmentStatus.includes('未修正'));
       const pendingItems = expItems.filter(i => !amendedItems.includes(i));
-      const renderCard = item => {
-        const isOverdue = item.remainingDays < 0;
+      const renderCard = (item, amended) => {
+        const isOverdue = !amended && item.remainingDays < 0;
         const borderCls = isOverdue ? 'border-light-conflict dark:border-dark-conflict' : 'border-light-outline-variant dark:border-dark-outline-variant';
         const pillCls = isOverdue
           ? 'bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container'
@@ -454,7 +454,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         `;
       };
       document.getElementById('expiration-wall').innerHTML = pendingItems.map(renderCard).join('');
-      document.getElementById('amended-wall').innerHTML = amendedItems.map(renderCard).join('');
+      document.getElementById('amended-wall').innerHTML = amendedItems.map(i => renderCard(i, true)).join('');
 
       // 2. 憲判字前後對照
       const sb = db.sandboxComparison;
