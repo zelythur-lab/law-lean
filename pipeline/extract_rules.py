@@ -113,8 +113,11 @@ def extract(row):
     exc_m = re.search(r"除([^，。]{1,30})外，?", main)
     exception_text = f"除{exc_m.group(1)}外" if exc_m else ""
     main = re.sub(r"除[^，。]{1,30}外，?", "", main)
-    # 但書切出
+    # 但書切出：同句但＋後續但開頭句子
     exception_note = ""
+    for s2 in sentences:
+        if s2.startswith("但"):
+            exception_text = (exception_text + "；" if exception_text else "") + s2.strip("。")
     if "但" in main:
         main, exception_note = main.split("但", 1)
         main = main.strip("，。")
