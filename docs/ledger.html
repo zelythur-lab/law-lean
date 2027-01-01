@@ -294,6 +294,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <span class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">依失效期限日自動計算剩餘天數，逾期紅標置頂</span>
           </div>
           <div id="expiration-wall" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
+          <h2 class="font-headline text-headline-md">已修法</h2>
+          <div id="amended-wall" class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md"></div>
         </section>
 
         <!-- 2. 憲判字前後對照沙盒（純色調對比，不使用 opacity） -->
@@ -426,7 +428,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         return { ...item, remainingDays: diffDays };
       }).sort((a, b) => a.remainingDays - b.remainingDays);
 
-      document.getElementById('expiration-wall').innerHTML = expItems.map(item => {
+      const amendedItems = expItems.filter(i => i.amendmentStatus && !i.amendmentStatus.includes('未修正'));
+      const pendingItems = expItems.filter(i => !amendedItems.includes(i));
+      const renderCard = item => {
         const isOverdue = item.remainingDays < 0;
         const borderCls = isOverdue ? 'border-light-conflict dark:border-dark-conflict' : 'border-light-outline-variant dark:border-dark-outline-variant';
         const pillCls = isOverdue
@@ -448,7 +452,9 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             <p class="font-body text-label-md">修法狀態：${item.amendmentStatus || '未追蹤'}</p>
           </article>
         `;
-      }).join('');
+      };
+      document.getElementById('expiration-wall').innerHTML = pendingItems.map(renderCard).join('');
+      document.getElementById('amended-wall').innerHTML = amendedItems.map(renderCard).join('');
 
       // 2. 憲判字前後對照
       const sb = db.sandboxComparison;
