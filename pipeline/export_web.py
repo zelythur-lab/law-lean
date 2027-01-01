@@ -61,6 +61,7 @@ def main():
                     "kind": d["kind"], "condition": d["condition"],
                     "effect": d["effect"], "effectText": d["effectText"],
                     "sourceText": para_text, "exceptions": [], "exceptionText": d.get("exceptionText",""),
+                    "exceptionFacts": [x.strip() for x in d.get("exceptionText","").split("；") if x.strip()],
                     "priority": 0})
     os.makedirs("web", exist_ok=True)
     with open("docs/rules.json", "w", encoding="utf-8") as f:
