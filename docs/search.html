@@ -400,6 +400,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       };
       let activeId = db.statutes[0].id;
       let query = '';
+      document.getElementById('draft-toggle')?.addEventListener('change', renderList);
 
       function buildDetailHTML(item) {
         return `
@@ -428,7 +429,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
       const mobileContent = document.getElementById('mobile-drawer-content');
 
       function renderList() {
-        const filtered = db.statutes.filter(s => !query || s.statuteId.includes(query) || s.raw.includes(query));
+        const includeDraft = document.getElementById('draft-toggle')?.checked;
+        const filtered = db.statutes.filter(s => (includeDraft || s.trustLevel !== 'draft') && (!query || s.statuteId.includes(query) || s.raw.includes(query)));
         if (filtered.length === 0) {
           window.setSearchViewState('empty');
           return;
