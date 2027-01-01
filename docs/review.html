@@ -70,6 +70,7 @@ function render(){
   <div class="card">
     <h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''} ${tag(j)}</h2>
     <div class="src">${r.sourceText||''}</div>
+    ${(r.context&&r.context.length)?`<details><summary>同條其他項（上下文）</summary><div class="src">${r.context.map(c=>'第'+(c.para||'')+'項：'+c.text).join('\n\n')}</div></details>`:''}
     <p><b>待審原因</b>：${(r.review_reasons||[]).join('；')}</p>
     <p><b>種類</b>：${r.kind}</p>
     <p><b>條件</b>：${condText(r.condition)}</p>
