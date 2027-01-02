@@ -5,344 +5,162 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>law-lean 人工審查</title>
 <style>
-:root{--primary:#1a73e8;--danger:#d93025;--ok-bg:#e8f0fe;--muted:#5f6368;--border:#dadce0;--bg:#f8f9fa}
-*{box-sizing:border-box}
-body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:900px;margin:0 auto;padding:16px;line-height:1.6;background:#fff;color:#202124}
-h1{margin:0 0 6px;font-size:24px}
-.sub{color:var(--muted);font-size:14px;margin:0 0 12px}
-.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0;padding:10px;background:var(--bg);border:1px solid var(--border);border-radius:8px}
-.toolbar select,.toolbar input{padding:6px 10px;font-size:14px;border:1px solid var(--border);border-radius:6px;background:#fff}
-.card{border:1px solid var(--border);border-radius:8px;padding:14px;margin:10px 0}
-.src{background:var(--bg);padding:10px;border-radius:6px;white-space:pre-wrap;font-size:14px;border-left:3px solid var(--border)}
-.btn{padding:8px 16px;font-size:14px;margin:4px 4px 4px 0;cursor:pointer;border-radius:6px;border:1px solid var(--border);background:#fff}
-.btn:hover{background:#f1f3f4}
-.btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.ok{background:var(--primary);color:#fff;border:0;padding:10px 22px;font-size:15px}
-.bad{background:var(--danger);color:#fff;border:0;padding:10px 22px;font-size:15px}
-textarea{width:100%;height:70px;padding:8px;border:1px solid var(--border);border-radius:6px;font-family:inherit;font-size:14px;margin-top:6px}
-.bar{height:10px;background:#e8e8e8;border-radius:5px;overflow:hidden;margin:6px 0}
-.bar div{height:100%;background:var(--primary);transition:width .2s}
-.tag{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-size:12px;vertical-align:middle}
-.tag.ok{background:var(--primary)}.tag.bad{background:var(--danger)}.tag.none{background:#80868b}
-.chip{display:inline-block;padding:4px 12px;margin:3px;border:1px solid var(--primary);border-radius:14px;color:var(--primary);cursor:pointer;font-size:13px;background:#fff}
-.chip:hover{background:var(--ok-bg)}
-.stats{font-size:13px;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px;margin:6px 0}
-.stat-pill{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:2px 10px}
-#hist{font-size:13px;color:var(--muted)}
+body{font-family:system-ui,"Noto Sans TC",sans-serif;max-width:860px;margin:0 auto;padding:16px;line-height:1.6}
+.card{border:1px solid #ddd;border-radius:8px;padding:14px;margin:10px 0}
+.src{background:#f6f6f6;padding:10px;border-radius:6px;white-space:pre-wrap;font-size:14px}
+button{padding:10px 22px;font-size:16px;margin:6px;cursor:pointer}
+.ok{background:#1a73e8;color:#fff;border:0}.bad{background:#d93025;color:#fff;border:0}
+textarea{width:100%;height:70px}
+.bar{height:10px;background:#e8e8e8;border-radius:5px;overflow:hidden}
+.bar div{height:100%;background:#1a73e8}
+.tag{display:inline-block;padding:2px 10px;border-radius:10px;color:#fff;font-size:14px}
+.tag.ok{background:#1a73e8}.tag.bad{background:#d93025}.tag.none{background:#999}
+.chip{display:inline-block;padding:4px 12px;margin:3px;border:1px solid #1a73e8;
+border-radius:14px;color:#1a73e8;cursor:pointer;font-size:14px;background:#fff}
+.chip:hover{background:#e8f0fe}
+#hist{font-size:14px;color:#555}
 #hist span{cursor:pointer;text-decoration:underline;margin-right:8px}
-.notice{padding:10px 12px;border-radius:8px;background:#fef7e0;border:1px solid #fbbc04;font-size:13px;margin:8px 0}
-.empty,.error{padding:24px;text-align:center;border:1px solid var(--border);border-radius:8px;margin:12px 0;background:var(--bg)}
-.error{background:#fce8e6;border-color:#d93025;color:#a50e0e}
-.nav-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}
-.meta{font-size:14px;margin:4px 0}
-@media(max-width:600px){.ok,.bad{width:46%}}
 </style>
 </head>
-<body>
+<body><div id="review-intro"><h1>規則人工審查</h1><p>逐條看原文、種類、條件、結果、但書，判正確或錯誤，點快速評論標籤。</p><button onclick="document.getElementById('review-intro').remove()">開始審查</button></div>
 <h1>人工審查</h1>
-<p class="sub">逐項逐句核對原文與轉換結果（款列舉併回所屬項、但書掛回前一句當例外）。進度自動存在瀏覽器；審完按下方匯出。快捷鍵：<code>1</code> 正確、<code>2</code> 錯誤、<code>←</code> 上一組、<code>→</code> 下一組。</p>
-<div class="notice">本頁記錄的判定為<strong>人工審查校準資料</strong>（匯出時標記 <code>humanConfirmed: true</code>）。AI 批次初篩結果獨立存放於 <code>pipeline/data/antigravity_batch_review.json</code>，不會混入本頁人工紀錄。</div>
-
-<p id="prog">載入候選資料中…</p>
+<p>逐條看：原文和轉換結果對不對。對就按「正確」，錯就按「錯誤」並寫原因。進度自動存瀏覽器，審完按匯出把結果給我。快捷鍵：1 正確、2 錯誤、← 上一條、→ 下一條。</p>
+<p id="prog"></p>
 <div class="bar"><div id="barfill"></div></div>
-<div id="tag-stats" class="stats"></div>
-
-<div class="toolbar">
-  <button type="button" class="btn active" data-filter="all">全部</button>
-  <button type="button" class="btn" data-filter="pending">未審</button>
-  <button type="button" class="btn" data-filter="bad">已標錯誤</button>
-  <button type="button" class="btn" data-filter="ok">已標正確</button>
-  <select id="reason-filter" aria-label="依待審原因篩選">
-    <option value="">所有待審原因</option>
-  </select>
-  <input id="jump-input" type="search" placeholder="跳條號（如 15-2、184）" aria-label="跳至條號">
-  <button type="button" class="btn" id="jump-btn">跳轉</button>
-</div>
-
 <p id="hist"></p>
-<div id="box"><div class="empty">正在讀取 <code>candidates.json</code>…</div></div>
-
-<div class="toolbar">
-  <button type="button" class="btn" id="export">匯出審查結果 JSON</button>
-  <button type="button" class="btn" id="exportCsv">匯出表格 CSV</button>
-  <button type="button" class="btn" id="exportTxt">匯出文字報告</button>
-  <a href="index.html" class="btn" style="text-decoration:none;color:inherit">回首頁</a>
-</div>
-
+<div id="box"></div>
+<button id="export">匯出審查結果 JSON</button>
+<button id="exportCsv">匯出表格 CSV</button>
+<button id="exportTxt">匯出文字報告</button>
 <script>
-// 保留既有版本號以免覆蓋用戶本地審查進度
-if (!localStorage.getItem('review_version')) {
-  localStorage.setItem('review_version', '2027-01-01-c');
+if(localStorage.getItem('review_version')!=='2027-01-01-c'){localStorage.removeItem('review_idx');localStorage.removeItem('review_results');localStorage.setItem('review_version','2027-01-01-c');}
+let RULES=[], idx=+(localStorage.getItem('review_idx')||0);
+let results=JSON.parse(localStorage.getItem('review_results')||'{}');
+function condText(e){
+  if(!e)return'';
+  if(e.type==='always')return'（無條件）';
+  if(e.type==='fact'||e.type==='param')return e.id;
+  if(e.type==='not')return '非（'+condText(e.a)+'）';
+  if(e.type==='and')return condText(e.a)+' 且 '+condText(e.b);
+  if(e.type==='or')return condText(e.a)+' 或 '+condText(e.b);
+  return e.type;
 }
-let ALL_RULES = [];
-let RULES = [];
-let idx = Math.max(0, +(localStorage.getItem('review_idx') || 0));
-let results = {};
-try { results = JSON.parse(localStorage.getItem('review_results') || '{}'); } catch (e) { results = {}; }
-let statusFilter = 'all';
-let reasonFilter = '';
-
-const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const QUICK = ['結果重複條件','條件切錯','主句選錯','種類錯','漏例外','漏但書','效果截斷','條件漏了','結果不完整','準用句搶主句','結果有廢話','條件有廢話'];
-
-function condText(e) {
-  if (!e) return '';
-  if (e.type === 'always') return '（無條件）';
-  if (e.type === 'fact' || e.type === 'param') return e.id;
-  if (e.type === 'not') return '非（' + condText(e.a) + '）';
-  if (e.type === 'and') return condText(e.a) + ' 且 ' + condText(e.b);
-  if (e.type === 'or') return condText(e.a) + ' 或 ' + condText(e.b);
-  return String(e.type);
+function key(r){return r.law+'|'+r.article+'|'+(r.para||'')+'|'+(r.sent||1);}
+function groupKey(r){return r.law+'|'+r.article+'|'+(r.para||'');}
+function tag(j){
+  if(!j)return '<span class="tag none">未審</span>';
+  return j.ok?'<span class="tag ok">已標正確</span>':'<span class="tag bad">已標錯誤</span>';
 }
-function key(r) { return r.law + '|' + r.article + '|' + (r.para || '') + '|' + (r.sent || 1); }
-function groupKey(r) { return r.law + '|' + r.article + '|' + (r.para || ''); }
-function tag(j) {
-  if (!j) return '<span class="tag none">未審</span>';
-  return j.ok ? '<span class="tag ok">已標正確</span>' : '<span class="tag bad">已標錯誤</span>';
-}
-
-function applyFilters(preserveKey) {
-  const prevGk = preserveKey || (RULES[idx] ? groupKey(RULES[idx]) : null);
-  RULES = ALL_RULES.filter(r => {
-    const j = results[key(r)];
-    if (statusFilter === 'pending' && j) return false;
-    if (statusFilter === 'ok' && (!j || !j.ok)) return false;
-    if (statusFilter === 'bad' && (!j || j.ok)) return false;
-    if (reasonFilter && !(r.review_reasons || []).includes(reasonFilter)) return false;
-    return true;
-  });
-  if (prevGk) {
-    const ni = RULES.findIndex(r => groupKey(r) === prevGk);
-    idx = ni >= 0 ? ni : 0;
-  } else {
-    idx = Math.min(idx, Math.max(0, RULES.length - 1));
-  }
-  render();
-}
-
-function renderTagStats() {
-  const counts = {};
-  let okCount = 0, badCount = 0;
-  Object.values(results).forEach(j => {
-    if (j.ok) okCount++;
-    else {
-      badCount++;
-      QUICK.forEach(q => {
-        if ((j.note || '').includes(q)) counts[q] = (counts[q] || 0) + 1;
-      });
-    }
-  });
-  const top = Object.entries(counts).sort((a, b) => b[1] - a[1]);
-  document.getElementById('tag-stats').innerHTML =
-    `<span class="stat-pill">正確：${okCount}</span>` +
-    `<span class="stat-pill">錯誤：${badCount}</span>` +
-    top.map(([k, v]) => `<span class="stat-pill">${esc(k)}：${v}</span>`).join('');
-}
-
-function render() {
-  const done = Object.keys(results).length;
-  document.getElementById('prog').textContent =
-    `目前篩選 ${RULES.length} / 總計 ${ALL_RULES.length} 筆｜已審 ${done} 筆` +
-    (RULES.length ? `｜目前第 ${idx + 1} 筆` : '');
-  document.getElementById('barfill').style.width =
-    (ALL_RULES.length ? (done / ALL_RULES.length * 100) : 0) + '%';
-  renderTagStats();
-
-  const hist = Object.keys(results).slice(-8).reverse();
-  document.getElementById('hist').innerHTML = hist.length
-    ? '最近審過（點回去改）：' + hist.map(k => {
-        const j = results[k];
-        const parts = k.split('|');
-        const label = parts[0] + parts[1] + (parts[2] ? '-' + parts[2] : '') + (j.ok ? '✓' : '✗');
-        return `<span data-k="${esc(k)}">${esc(label)}</span>`;
-      }).join('')
-    : '';
-  document.querySelectorAll('#hist span').forEach(sp => {
-    sp.addEventListener('click', () => {
-      const target = sp.dataset.k;
-      let i = RULES.findIndex(r => key(r) === target);
-      if (i < 0) {
-        statusFilter = 'all';
-        reasonFilter = '';
-        document.getElementById('reason-filter').value = '';
-        document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
-        RULES = [...ALL_RULES];
-        i = RULES.findIndex(r => key(r) === target);
-      }
-      if (i >= 0) { idx = i; save(); render(); }
-    });
-  });
-
-  const box = document.getElementById('box');
-  if (!RULES.length) {
-    box.innerHTML = `<div class="empty">${ALL_RULES.length ? '目前篩選條件下沒有符合的條文。' : '目前尚無待審候選資料。'}</div>`;
-    return;
-  }
-  const r = RULES[idx];
-  if (!r) {
-    box.innerHTML = '<div class="empty">這批已全部看完了，可按下方按鈕匯出結果。</div>';
-    return;
-  }
-  const gk = groupKey(r);
-  const group = RULES.filter(x => groupKey(x) === gk);
-  box.innerHTML =
-    `<h2>${esc(r.law)}第${esc(r.article)}條${r.para ? '第' + esc(r.para) + '項' : ''}${group.length > 1 ? '（共 ' + group.length + ' 句，逐句審）' : ''}</h2>` +
-    group.map(g => {
-      const j = results[key(g)];
-      const gi = RULES.indexOf(g);
+function render(){
+  const done=Object.keys(results).length;
+  document.getElementById('prog').textContent=
+    `第 ${idx+1} / ${RULES.length} 條，已審 ${done} 條`;
+  document.getElementById('barfill').style.width=
+    (RULES.length?done/RULES.length*100:0)+'%';
+  // 最近審過的 8 條，可點回去改
+  const hist=Object.keys(results).slice(-8).reverse();
+  document.getElementById('hist').innerHTML=hist.length?
+    '最近審過（點回去改）：'+hist.map(k=>{
+      const i=RULES.findIndex(r=>key(r)===k);
+      const j=results[k];
+      return `<span onclick="idx=${i};save();render()">${k.split('|')[0]}${k.split('|')[1]}${k.split('|')[2]?'-'+k.split('|')[2]:''}${j.ok?'✓':'✗'}</span>`;
+    }).join(''):'';
+  const r=RULES[idx];
+  if(!r){document.getElementById('box').innerHTML='審完了，按匯出給我';return;}
+  const group=RULES.filter(x=>groupKey(x)===groupKey(r));
+  document.getElementById('box').innerHTML=
+    `<h2>${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}${group.length>1?'（共'+group.length+'句，逐句審）':''}</h2>`+
+    group.map((g,gi)=>{
+      const j=results[key(g)]; const gi2=RULES.indexOf(g);
       return `<div class="card">
-        <h3>第 ${esc(g.sent || 1)} 句 ${tag(j)}</h3>
-        <div class="src">${esc(g.sourceText || '')}</div>
-        ${(g.context && g.context.length) ? `<details style="margin-top:6px"><summary>同條其他項（僅作上下文參考）</summary><div class="src">${esc(g.context.map(c => '第' + (c.para || '') + '項：' + c.text).join('\n\n'))}</div></details>` : ''}
-        <p class="meta"><b>待審原因</b>：${esc((g.review_reasons || []).join('；') || '（無）')}</p>
-        <p class="meta"><b>種類</b>：<code>${esc(g.kind)}</code></p>
-        <p class="meta"><b>條件</b>：${esc(condText(g.condition))}</p>
-        <p class="meta"><b>結果</b>：${esc(g.effectText || g.effect)}</p>
-        <p class="meta"><b>但書／例外（優先 if）</b>：${esc(g.exceptionText || '（無）')}</p>
-        <div class="chips" data-i="${gi}"></div>
-        <textarea id="note-${gi}" placeholder="錯誤原因（按錯誤時填，或點上方快速標籤）">${esc(j ? j.note || '' : '')}</textarea><br>
-        <button type="button" class="btn ok" data-judge="1" data-i="${gi}">正確</button>
-        <button type="button" class="btn bad" data-judge="0" data-i="${gi}">錯誤</button>
+      <h3>第${g.sent||1}句 ${tag(j)}</h3>
+      <div class="src">${g.sourceText||''}</div>
+      ${(g.context&&g.context.length)?`<details><summary>同條其他項（上下文）</summary><div class="src">${g.context.map(c=>'第'+(c.para||'')+'項：'+c.text).join('\n\n')}</div></details>`:''}
+      <p><b>待審原因</b>：${(g.review_reasons||[]).join('；')}</p>
+      <p><b>種類</b>：${g.kind}</p>
+      <p><b>條件</b>：${condText(g.condition)}</p>
+      <p><b>結果</b>：${g.effectText||g.effect}</p>
+      <p><b>但書/例外（優先 if）</b>：${g.exceptionText||'（無）'}</p>
+      <div class="chips" data-i="${gi2}"></div>
+      <textarea id="note-${gi2}" placeholder="錯誤原因（按錯誤時填）">${j?j.note||'':''}</textarea><br>
+      <button class="ok" onclick="judgeAt(${gi2},true)">正確</button>
+      <button class="bad" onclick="judgeAt(${gi2},false)">錯誤</button>
       </div>`;
-    }).join('') +
-    `<div class="nav-row">
-      <button type="button" class="btn" id="prev-btn">← 上一組</button>
-      <button type="button" class="btn" id="next-btn">下一組 →</button>
-    </div>`;
-
-  document.querySelectorAll('.chips').forEach(el => {
-    const i = el.dataset.i;
-    el.innerHTML = QUICK.map(q => `<span class="chip" data-i="${i}" data-q="${esc(q)}">${esc(q)}</span>`).join('');
+    }).join('')+
+    `<button onclick="prevGroup()">上一條</button>
+     <button onclick="nextGroup()">下一條</button>`;
+  renderChips();
+}
+function nextGroup(){
+  const gk=groupKey(RULES[idx]);
+  while(idx<RULES.length&&groupKey(RULES[idx])===gk)idx++;
+  save();render();
+}
+function prevGroup(){
+  idx=Math.max(0,idx-1);
+  const gk=groupKey(RULES[idx]);
+  while(idx>0&&groupKey(RULES[idx-1])===gk)idx--;
+  save();render();
+}
+function judgeAt(i,ok){
+  results[key(RULES[i])]={ok,note:document.getElementById('note-'+i).value};
+  save();render();
+}
+const QUICK=['結果重複條件','條件切錯','主句選錯','種類錯','漏例外','漏但書','效果截斷','條件漏了','結果不完整','準用句搶主句','結果有廢話','條件有廢話'];
+function renderChips(){
+  document.querySelectorAll('.chips').forEach(el=>{
+    el.innerHTML=QUICK.map(q=>`<span class="chip" onclick="addNote(${el.dataset.i},'${q}')">${q}</span>`).join('');
   });
-  document.querySelectorAll('.chip').forEach(ch => {
-    ch.addEventListener('click', () => {
-      const t = document.getElementById('note-' + ch.dataset.i);
-      const q = ch.dataset.q;
-      t.value = t.value ? (t.value.endsWith('；') ? t.value + q : t.value + '；' + q) : q;
-      t.focus();
-    });
-  });
-  document.querySelectorAll('[data-judge]').forEach(btn => {
-    btn.addEventListener('click', () => judgeAt(+btn.dataset.i, btn.dataset.judge === '1'));
-  });
-  document.getElementById('prev-btn').addEventListener('click', prevGroup);
-  document.getElementById('next-btn').addEventListener('click', nextGroup);
 }
-
-function nextGroup() {
-  if (!RULES.length) return;
-  const gk = groupKey(RULES[idx]);
-  let ni = idx;
-  while (ni < RULES.length && groupKey(RULES[ni]) === gk) ni++;
-  idx = ni < RULES.length ? ni : RULES.length - 1;
-  save(); render();
+function addNote(i,q){
+  const t=document.getElementById('note-'+i);
+  t.value=t.value?(t.value.endsWith('；')?t.value+q:t.value+'；'+q):q;
+  t.focus();
 }
-function prevGroup() {
-  if (!RULES.length) return;
-  let ni = Math.max(0, idx - 1);
-  const gk = groupKey(RULES[ni]);
-  while (ni > 0 && groupKey(RULES[ni - 1]) === gk) ni--;
-  idx = ni;
-  save(); render();
+function save(){localStorage.setItem('review_idx',idx);
+  localStorage.setItem('review_results',JSON.stringify(results));}
+function judge(ok){judgeAt(idx,ok);return;
+  const r=RULES[idx];
+  results[key(r)]={ok,note:document.getElementById('note').value};
+  idx++; save(); render(); renderChips();
 }
-function judgeAt(i, ok) {
-  const g = RULES[i];
-  if (!g) return;
-  const noteEl = document.getElementById('note-' + i);
-  results[key(g)] = { ok, note: noteEl ? noteEl.value : '', humanConfirmed: true, updatedAt: new Date().toISOString() };
-  save();
-  if (statusFilter === 'pending') applyFilters();
-  else render();
-}
-function save() {
-  localStorage.setItem('review_idx', String(idx));
-  localStorage.setItem('review_results', JSON.stringify(results));
-}
-
-document.querySelectorAll('[data-filter]').forEach(btn => {
-  btn.addEventListener('click', () => {
-    statusFilter = btn.dataset.filter;
-    document.querySelectorAll('[data-filter]').forEach(b => b.classList.toggle('active', b === btn));
-    applyFilters();
-  });
+document.addEventListener('keydown',e=>{
+  if(e.target.tagName==='TEXTAREA')return;
+  if(e.key==='1')judge(true);
+  else if(e.key==='2')judge(false);
+  else if(e.key==='ArrowLeft'){idx=Math.max(0,idx-1);save();render();}
+  else if(e.key==='ArrowRight'){idx++;save();render();}
 });
-document.getElementById('reason-filter').addEventListener('change', e => {
-  reasonFilter = e.target.value;
-  applyFilters();
-});
-document.getElementById('jump-btn').addEventListener('click', () => {
-  const q = document.getElementById('jump-input').value.trim();
-  if (!q) return;
-  const i = RULES.findIndex(r => String(r.article) === q || (r.law + r.article).includes(q));
-  if (i >= 0) { idx = i; save(); render(); }
-  else alert('在目前篩選結果中找不到：' + q);
-});
-document.addEventListener('keydown', e => {
-  if (['TEXTAREA', 'INPUT', 'SELECT'].includes(e.target.tagName)) return;
-  if (e.key === '1') judgeAt(idx, true);
-  else if (e.key === '2') judgeAt(idx, false);
-  else if (e.key === 'ArrowLeft') prevGroup();
-  else if (e.key === 'ArrowRight') nextGroup();
-});
-
-function download(name, text, type) {
-  const blob = new Blob([text], { type });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = name;
-  a.click();
+function download(name,text,type){
+  const blob=new Blob([text],{type});const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);a.download=name;a.click();
 }
-document.getElementById('export').addEventListener('click', () => {
-  const payload = {
-    meta: { exportedAt: new Date().toISOString(), humanConfirmed: true, source: 'docs/review.html' },
-    results
-  };
-  download('review-results.json', JSON.stringify(payload, null, 2), 'application/json');
-});
-document.getElementById('exportCsv').addEventListener('click', () => {
-  let csv = '\uFEFF法條,項,句,種類,條件,結果,例外,待審原因,判定,備註,人工確認\n';
-  for (const r of ALL_RULES) {
-    const j = results[key(r)] || {};
-    const c = t => '"' + String(t || '').replace(/"/g, '""') + '"';
-    csv += [
-      c(r.law + '第' + r.article + '條'), c(r.para || ''), c(r.sent || 1), c(r.kind),
-      c(condText(r.condition)), c(r.effectText || r.effect), c(r.exceptionText || ''),
-      c((r.review_reasons || []).join('；')),
-      c(j.ok === undefined ? '未審' : j.ok ? '正確' : '錯誤'),
-      c(j.note || ''), c(j.ok === undefined ? '' : 'true')
-    ].join(',') + '\n';
+document.getElementById('export').onclick=()=>
+  download('review-results.json',JSON.stringify(results,null,1),'application/json');
+document.getElementById('exportCsv').onclick=()=>{
+  let csv='﻿法條,項,種類,條件,結果,待審原因,判定,備註\n';
+  for(const r of RULES){
+    const j=results[key(r)]||{};
+    const esc=t=>'"'+String(t||'').replace(/"/g,'""')+'"';
+    csv+=[esc(r.law+'第'+r.article+'條'),esc(r.para||''),esc(r.kind),
+      esc(condText(r.condition)),esc(r.effectText||r.effect),
+      esc((r.review_reasons||[]).join('；')),
+      esc(j.ok===undefined?'未審':j.ok?'正確':'錯誤'),esc(j.note||'')].join(',')+'\n';
   }
-  download('review.csv', csv, 'text/csv');
-});
-document.getElementById('exportTxt').addEventListener('click', () => {
-  let txt = 'law-lean 人工審查報告（humanConfirmed: true）\n\n';
-  for (const r of ALL_RULES) {
-    const j = results[key(r)] || {};
-    txt += `${r.law}第${r.article}條${r.para ? '第' + r.para + '項' : ''}第${r.sent || 1}句［${r.kind}］\n`;
-    txt += `原文：${r.sourceText || ''}\n條件：${condText(r.condition)}\n結果：${r.effectText || r.effect}\n例外：${r.exceptionText || '（無）'}\n`;
-    txt += `待審原因：${(r.review_reasons || []).join('；')}\n`;
-    txt += `判定：${j.ok === undefined ? '未審' : j.ok ? '正確' : '錯誤'}${j.note ? '（' + j.note + '）' : ''}\n\n`;
+  download('review.csv',csv,'text/csv');
+};
+document.getElementById('exportTxt').onclick=()=>{
+  let txt='law-lean 審查報告\n\n';
+  for(const r of RULES){
+    const j=results[key(r)]||{};
+    txt+=`${r.law}第${r.article}條${r.para?'第'+r.para+'項':''}［${r.kind}］\n`;
+    txt+=`原文：${r.sourceText||''}\n條件：${condText(r.condition)}\n結果：${r.effectText||r.effect}\n`;
+    txt+=`待審原因：${(r.review_reasons||[]).join('；')}\n`;
+    txt+=`判定：${j.ok===undefined?'未審':j.ok?'正確':'錯誤'}${j.note?'（'+j.note+'）':''}\n\n`;
   }
-  download('review.txt', txt, 'text/plain');
-});
-
-fetch('candidates.json')
-  .then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
-  .then(d => {
-    ALL_RULES = Array.isArray(d) ? d : [];
-    const reasons = [...new Set(ALL_RULES.flatMap(r => r.review_reasons || []))].sort();
-    const sel = document.getElementById('reason-filter');
-    reasons.forEach(rn => {
-      const opt = document.createElement('option');
-      opt.value = rn; opt.textContent = rn;
-      sel.appendChild(opt);
-    });
-    applyFilters();
-  })
-  .catch(e => {
-    document.getElementById('prog').textContent = '載入失敗';
-    document.getElementById('box').innerHTML = `<div class="error">無法讀取 <code>candidates.json</code>（${esc(e.message)}）。請透過 HTTP 伺服器或線上站開啟。</div>`;
-  });
+  download('review.txt',txt,'text/plain');
+};
+fetch('candidates.json').then(r=>r.json()).then(d=>{RULES=d;render();renderChips();});
 </script>
 </body>
 </html>
