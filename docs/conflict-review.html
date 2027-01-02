@@ -1,10 +1,13 @@
-<div id="review-intro"><h1>衝突人工審查</h1><p>逐組看同條件不同效果，判真衝突或假警報。</p><button onclick="document.getElementById('review-intro').remove()">開始審查</button></div><!doctype html><meta charset="utf-8"><title>衝突人工審查</title>
-<h1>衝突候選人工審查</h1><div id="app"></div>
-<button onclick="exp()">匯出判定</button>
+<!doctype html><meta charset="utf-8"><title>衝突人工審查</title>
+<style>body{font-family:system-ui;max-width:900px;margin:auto;padding:16px}article{border:1px solid #ccc;border-radius:12px;padding:16px;margin:12px 0}.rule{background:#f6f6f6;padding:8px;margin:6px 0;border-radius:8px}button{padding:8px 16px;margin:4px}</style>
+<div id="review-intro"><h1>衝突人工審查</h1><p>逐組看同條件不同效果，判真衝突或假警報。判定存本機，可匯出。</p><button onclick="document.getElementById('review-intro').remove()">開始審查</button></div>
+<p id="prog"></p><div id="app"></div><button onclick="exp()">匯出判定</button>
 <script>
 let data=[],res=JSON.parse(localStorage.getItem('conflict_review')||'{}');
 fetch('conflicts.json').then(r=>r.json()).then(d=>{data=d;render()});
-function render(){document.getElementById('app').innerHTML=data.map((c,i)=>`<article><h2>${i+1}. ${c.fact||c.condition||''}</h2><pre>${JSON.stringify(c,null,1).slice(0,1200)}</pre><button onclick="mark(${i},'真衝突')">真衝突</button><button onclick="mark(${i},'假警報')">假警報</button><span>${res[i]||'未審'}</span></article>`).join('')}
-function mark(i,v){res[i]=v;localStorage.setItem('conflict_review',JSON.stringify(res));render()}
+function render(){document.getElementById('prog').textContent='已審 '+Object.keys(res).length+' / '+data.length;
+document.getElementById('app').innerHTML=data.map((c,i)=>`<article><h2>${i+1}. 條件：${c.condition}</h2><p>嚴重度 ${c.severity}・未人工確認</p>${c.rules.map(r=>`<div class="rule"><b>${r.statute}</b>（${r.kind}）<br>效果：${r.effect}${r.exceptionText?'<br>但書：'+r.exceptionText:''}</div>`).join('')}<button onclick="mark(${i},'真衝突')">真衝突</button><button onclick="mark(${i},'假警報')">假警報</button><input placeholder="備註" value="${(res[i+'_note']||'')}" onchange="note(${i},this.value)"><span>${res[i]||'未審'}</span></article>`).join('')}
+function mark(i,v){res[i]=v;save()}function note(i,v){res[i+'_note']=v;save()}
+function save(){localStorage.setItem('conflict_review',JSON.stringify(res));render()}
 function exp(){const b=new Blob([JSON.stringify(res,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='conflict-review.json';a.click()}
 </script>
