@@ -238,7 +238,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
 
   <!-- 結構化 JSON 資料源（非寫死於 HTML DOM） -->
-  <script id="law-lean-json" type="application/json">{"siteMetrics": {"civilCodeCount": 2500, "constitutionalJudgmentCount": 60, "grandChamberCount": 65, "verifiedCasesCount": 500, "disclaimerText": "供教學、研究與立法檢視，非正式法律意見"}, "normTypes": [{"key": "obligation", "label": "義務・必須做", "exampleStatute": "民法第 429 條第 1 項", "plainDesc": "法律要求當事人一定要做某件事，不做就可能構成違約或違法。", "exampleText": "房東必須維持租屋處適合居住的狀態，並負責修繕。"}, {"key": "prohibition", "label": "禁止・禁止做", "exampleStatute": "刑法第 306 條", "plainDesc": "法律明確畫出紅線，規定絕對不能做某些行為。", "exampleText": "沒有正當理由，禁止侵入他人住宅。"}, {"key": "permission", "label": "許可・可以做", "exampleStatute": "民法第 765 條", "plainDesc": "法律允許你自由做某個事實行為，別人不能隨便阻止你。", "exampleText": "屋主可以在法令限制內自由使用、收益自己的房子。"}, {"key": "power", "label": "權能・能改變法律關係", "exampleStatute": "消保法第 19 條", "plainDesc": "只要你單方面表示意思，就能讓原本有效的契約消滅或產生新義務。", "exampleText": "網購消費者在七天內通知退貨，就能直接解除買賣契約。"}, {"key": "constitutive", "label": "構成性・成立條件定義", "exampleStatute": "民法第 153 條", "plainDesc": "定義某個法律概念「怎麼算成立」，本身不直接命令誰做什麼。", "exampleText": "雙方意思表示一致，買賣契約就算成立。"}], "trustBadges": [{"status": "verified", "label": "數學驗證＋人工覆核", "plainDesc": "推論邏輯已通過數學證明檢查，且經法律專業人員逐條核對條文原意，可信度最高。"}, {"status": "tested", "label": "機器測試通過未覆核", "plainDesc": "已通過自動化測試案例比對，但尚未完成人工法學覆核，使用時建議對照原始條文。"}, {"status": "draft", "label": "未審查草稿", "plainDesc": "剛完成條文拆解的模型草稿，尚未經過完整案例測試與人工審查，僅供探索參考。"}], "competingIssues": [{"title": "故意侵害 vs 正當防衛", "plainDesc": "民法第184條、刑法第23條：故意不法侵害他人權利負賠償責任，但正當防衛成立時，民法184被撤銷。這是例外優先 if 的標準例子。"}, {"title": "契約成立 vs 效力未定", "plainDesc": "民法第153條、民法第79條：意思表示一致契約成立，但限制行為能力人未得允許訂立的契約，須經法定代理人承認始生效力。"}]}</script>
+  <script id="law-lean-json" type="application/json">{"siteMetrics": {"civilCodeCount": 2500, "constitutionalJudgmentCount": 60, "grandChamberCount": 65, "verifiedCasesCount": 500, "disclaimerText": "供教學、研究與立法檢視，非正式法律意見", "shiziCount": 813, "conflictCount": 9}, "normTypes": [{"key": "obligation", "label": "義務・必須做", "exampleStatute": "民法第 429 條第 1 項", "plainDesc": "法律要求當事人一定要做某件事，不做就可能構成違約或違法。", "exampleText": "房東必須維持租屋處適合居住的狀態，並負責修繕。"}, {"key": "prohibition", "label": "禁止・禁止做", "exampleStatute": "刑法第 306 條", "plainDesc": "法律明確畫出紅線，規定絕對不能做某些行為。", "exampleText": "沒有正當理由，禁止侵入他人住宅。"}, {"key": "permission", "label": "許可・可以做", "exampleStatute": "民法第 765 條", "plainDesc": "法律允許你自由做某個事實行為，別人不能隨便阻止你。", "exampleText": "屋主可以在法令限制內自由使用、收益自己的房子。"}, {"key": "power", "label": "權能・能改變法律關係", "exampleStatute": "消保法第 19 條", "plainDesc": "只要你單方面表示意思，就能讓原本有效的契約消滅或產生新義務。", "exampleText": "網購消費者在七天內通知退貨，就能直接解除買賣契約。"}, {"key": "constitutive", "label": "構成性・成立條件定義", "exampleStatute": "民法第 153 條", "plainDesc": "定義某個法律概念「怎麼算成立」，本身不直接命令誰做什麼。", "exampleText": "雙方意思表示一致，買賣契約就算成立。"}], "trustBadges": [{"status": "verified", "label": "數學驗證＋人工覆核", "plainDesc": "推論邏輯已通過數學證明檢查，且經法律專業人員逐條核對條文原意，可信度最高。"}, {"status": "tested", "label": "機器測試通過未覆核", "plainDesc": "已通過自動化測試案例比對，但尚未完成人工法學覆核，使用時建議對照原始條文。"}, {"status": "draft", "label": "未審查草稿", "plainDesc": "剛完成條文拆解的模型草稿，尚未經過完整案例測試與人工審查，僅供探索參考。"}], "competingIssues": [{"title": "故意侵害 vs 正當防衛", "plainDesc": "民法第184條、刑法第23條：故意不法侵害他人權利負賠償責任，但正當防衛成立時，民法184被撤銷。這是例外優先 if 的標準例子。"}, {"title": "契約成立 vs 效力未定", "plainDesc": "民法第153條、民法第79條：意思表示一致契約成立，但限制行為能力人未得允許訂立的契約，須經法定代理人承認始生效力。"}]}</script>
 
   <div class="min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
     <!-- 共用頂部導覽列 -->
@@ -442,7 +442,14 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const el = document.getElementById('learn-' + s);
           s === state ? el.removeAttribute('hidden') : el.setAttribute('hidden', '');
         });
+        document.querySelectorAll('.state-btn').forEach(btn => {
+          const active = btn.dataset.viewState === state;
+          btn.className = active
+            ? 'state-btn min-h-[44px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
+            : 'state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+        });
       };
+      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setLearnViewState(b.dataset.viewState)));
     })();
   </script>
 
