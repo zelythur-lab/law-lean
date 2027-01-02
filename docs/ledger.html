@@ -517,4 +517,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   </script>
 
 
+<section id="shizi-section"><h2>釋字清單（813 筆）</h2><input id="shizi-q" placeholder="搜尋釋字號或關鍵字"><div id="shizi-list"></div></section>
+<script>fetch('shizi_list.json').then(r=>r.json()).then(d=>{const el=document.getElementById('shizi-list');const render=q=>{el.innerHTML=d.filter(x=>!q||String(x.no).includes(q)||(x.text||'').includes(q)).slice(0,50).map(x=>'<article><h3>釋字第 '+x.no+' 號</h3><time>'+(x.date||'')+'</time><p>'+(x.text||'').slice(0,200)+'</p></article>').join('')};render('');document.getElementById('shizi-q').oninput=e=>render(e.target.value)});</script>
 </body></html>
