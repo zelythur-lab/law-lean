@@ -1,0 +1,10 @@
+<!doctype html><meta charset="utf-8"><title>衝突人工審查</title>
+<h1>衝突候選人工審查</h1><div id="app"></div>
+<button onclick="exp()">匯出判定</button>
+<script>
+let data=[],res=JSON.parse(localStorage.getItem('conflict_review')||'{}');
+fetch('conflicts.json').then(r=>r.json()).then(d=>{data=d;render()});
+function render(){document.getElementById('app').innerHTML=data.map((c,i)=>`<article><h2>${i+1}. ${c.fact||c.condition||''}</h2><pre>${JSON.stringify(c,null,1).slice(0,1200)}</pre><button onclick="mark(${i},'真衝突')">真衝突</button><button onclick="mark(${i},'假警報')">假警報</button><span>${res[i]||'未審'}</span></article>`).join('')}
+function mark(i,v){res[i]=v;localStorage.setItem('conflict_review',JSON.stringify(res));render()}
+function exp(){const b=new Blob([JSON.stringify(res,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='conflict-review.json';a.click()}
+</script>
