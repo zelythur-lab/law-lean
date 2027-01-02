@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="zh-Hant" class="scroll-smooth"><head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>trial.html — law-lean 推論試算</title>
+  <title>推論試算 — law-lean</title>
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
 globalThis.tailwind = globalThis.tailwind || {};
@@ -237,11 +237,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface antialiased">
 
-  <!-- 規則 JSON 資料源（所有條號、種類、結果敘述皆從此載入） -->
-  <script id="law-lean-json" type="application/json">{"facts": [{"id": "不能協議", "label": "不能協議"}, {"id": "前項請求權", "label": "前項請求權"}, {"id": "法院為監護之宣告", "label": "法院為監護之宣告"}, {"id": "法院", "label": "法院"}, {"id": "承租人", "label": "承租人"}, {"id": "農育權人", "label": "農育權人"}, {"id": "原債權確定", "label": "原債權確定"}, {"id": "監護人", "label": "監護人"}, {"id": "前項損害之發生，如別有應負責任之人", "label": "前項損害之發生，如別有應負責任之人"}, {"id": "債權人", "label": "債權人"}, {"id": "無約定", "label": "無約定"}, {"id": "無約定亦無習慣", "label": "無約定亦無習慣"}, {"id": "未定期限", "label": "未定期限"}, {"id": "借用人", "label": "借用人"}, {"id": "未定報酬額", "label": "未定報酬額"}, {"id": "無價目表", "label": "無價目表"}, {"id": "土地所有人", "label": "土地所有人"}, {"id": "前二項情形，法令另有規定或另有習慣", "label": "前二項情形，法令另有規定或另有習慣"}, {"id": "前項約定，非經登記", "label": "前項約定，非經登記"}, {"id": "不動產所有人設定抵押權", "label": "不動產所有人設定抵押權"}, {"id": "質權人", "label": "質權人"}, {"id": "前項情形，雖非財產上之損害，受害人亦", "label": "前項情形，雖非財產上之損害，受害人亦"}, {"id": "法院為前項裁判", "label": "法院為前項裁判"}, {"id": "養子女為未成年人", "label": "養子女為未成年人"}, {"id": "直系血親卑親屬", "label": "直系血親卑親屬"}, {"id": "直系血親尊親屬", "label": "直系血親尊親屬"}, {"id": "兄弟姊妹", "label": "兄弟姊妹"}, {"id": "遺產分割", "label": "遺產分割"}, {"id": "受監護之原因消滅", "label": "受監護之原因消滅"}, {"id": "法人", "label": "法人"}, {"id": "董事有數人", "label": "董事有數人"}, {"id": "法人解散", "label": "法人解散"}, {"id": "限制行為能力人未", "label": "限制行為能力人未"}, {"id": "以日、星期、月或年定期間", "label": "以日、星期、月或年定期間"}, {"id": "如有損害，並", "label": "如有損害，並"}, {"id": "不法侵害他人致死", "label": "不法侵害他人致死"}, {"id": "前項規定，如商業上另有習慣", "label": "前項規定，如商業上另有習慣"}, {"id": "由第三人為選擇", "label": "由第三人為選擇"}, {"id": "債權人遲延中", "label": "債權人遲延中"}, {"id": "前項拋棄", "label": "前項拋棄"}, {"id": "債務人於受通知", "label": "債務人於受通知"}, {"id": "提存", "label": "提存"}, {"id": "買受人於契約成立", "label": "買受人於契約成立"}, {"id": "前項情形，出賣人", "label": "前項情形，出賣人"}, {"id": "租用基地建築房屋", "label": "租用基地建築房屋"}, {"id": "前項情形，其租金數額當事人不能協議", "label": "前項情形，其租金數額當事人不能協議"}, {"id": "租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔", "label": "租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔"}, {"id": "無約定方法", "label": "無約定方法"}, {"id": "逾二十年", "label": "逾二十年"}, {"id": "前項期限，當事人", "label": "前項期限，當事人"}, {"id": "前項終止契約", "label": "前項終止契約"}, {"id": "旅遊開始", "label": "旅遊開始"}, {"id": "於到達", "label": "於到達"}, {"id": "代辦商", "label": "代辦商"}, {"id": "受寄人", "label": "受寄人"}, {"id": "運送物由數運送人相繼運送", "label": "運送物由數運送人相繼運送"}, {"id": "會首", "label": "會首"}, {"id": "人事保證未定期間", "label": "人事保證未定期間"}, {"id": "各共有人", "label": "各共有人"}, {"id": "逾三十年", "label": "逾三十年"}], "rules": [{"statuteId": "民法第14條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "受監護之原因消滅", "outcomeText": "法院應依前項聲請權人之聲請，撤銷其宣告", "exceptionText": "", "requires": ["受監護之原因消滅"]}, {"statuteId": "民法第27條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法人", "outcomeText": "應設董事", "exceptionText": "", "requires": ["法人"]}, {"statuteId": "民法第27條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "董事有數人", "outcomeText": "法人事務之執行，取決於全體董事過半數之同意", "exceptionText": "除章程另有規定外", "requires": ["董事有數人"]}, {"statuteId": "民法第27條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "董事有數人", "outcomeText": "各董事均得代表法人", "exceptionText": "除章程另有規定外", "requires": ["董事有數人"]}, {"statuteId": "民法第27條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "法人", "outcomeText": "得設監察人，監察法人事務之執行", "exceptionText": "", "requires": ["法人"]}, {"statuteId": "民法第37條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "法人解散", "outcomeText": "其財產之清算，由董事為之", "exceptionText": "但其章程有特別規定，或總會另有決議者，不在此限", "requires": ["法人解散"]}, {"statuteId": "民法第42條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院", "outcomeText": "得隨時為監督上必要之檢查及處分", "exceptionText": "", "requires": ["法院"]}, {"statuteId": "民法第44條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法人解散", "outcomeText": "於清償債務後，其賸餘財產之歸屬，應依其章程之規定，或總會之決議", "exceptionText": "除法律另有規定外；但以公益為目的之法人解散時，其賸餘財產不得歸屬於自然人或以營利為目的之團體", "requires": ["法人解散"]}, {"statuteId": "民法第78條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "限制行為能力人未", "outcomeText": "得法定代理人之允許，所為之單獨行為，無效", "exceptionText": "", "requires": ["限制行為能力人未"]}, {"statuteId": "民法第79條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "限制行為能力人未", "outcomeText": "得法定代理人之允許，所訂立之契約，須經法定代理人之承認，始生效力", "exceptionText": "", "requires": ["限制行為能力人未"]}, {"statuteId": "民法第120條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "以日、星期、月或年定期間", "outcomeText": "其始日不算入", "exceptionText": "", "requires": ["以日、星期、月或年定期間"]}, {"statuteId": "民法第121條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "以日、星期、月或年定期間", "outcomeText": "以期間末日之終止，為期間之終止", "exceptionText": "", "requires": ["以日、星期、月或年定期間"]}, {"statuteId": "民法第182條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "如有損害，並", "outcomeText": "應賠償", "exceptionText": "", "requires": ["如有損害，並"]}, {"statuteId": "民法第191條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項損害之發生，如別有應負責任之人", "outcomeText": "賠償損害之所有人，對於該應負責者，有求償權", "exceptionText": "", "requires": ["前項損害之發生，如別有應負責任之人"]}, {"statuteId": "民法第192條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "不法侵害他人致死", "outcomeText": "對於支出醫療及增加生活上需要之費用或殯葬費之人，亦應負損害賠償責任", "exceptionText": "", "requires": ["不法侵害他人致死"]}, {"statuteId": "民法第194條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不法侵害他人致死", "outcomeText": "被害人之父、母、子、女及配偶，雖非財產上之損害，亦得請求賠償相當之金額", "exceptionText": "", "requires": ["不法侵害他人致死"]}, {"statuteId": "民法第195條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但以金額賠償之請求權已依契約承諾，或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第206條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "債權人", "outcomeText": "不得以折扣或其他方法，巧取利益", "exceptionText": "除前條限定之利息外", "requires": ["債權人"]}, {"statuteId": "民法第207條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "前項規定，如商業上另有習慣", "outcomeText": "不適用之", "exceptionText": "", "requires": ["前項規定，如商業上另有習慣"]}, {"statuteId": "民法第209條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "由第三人為選擇", "outcomeText": "應向債權人及債務人以意思表示為之", "exceptionText": "", "requires": ["由第三人為選擇"]}, {"statuteId": "民法第210條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "由第三人為選擇", "outcomeText": "如第三人不能或不欲選擇時，選擇權屬於債務人", "exceptionText": "", "requires": ["由第三人為選擇"]}, {"statuteId": "民法第237條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "債權人遲延中", "outcomeText": "債務人僅就故意或重大過失，負其責任", "exceptionText": "", "requires": ["債權人遲延中"]}, {"statuteId": "民法第238條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "債權人遲延中", "outcomeText": "債務人無須支付利息", "exceptionText": "", "requires": ["債權人遲延中"]}, {"statuteId": "民法第241條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "前項拋棄", "outcomeText": "應預先通知債權人", "exceptionText": "但不能通知者，不在此限", "requires": ["前項拋棄"]}, {"statuteId": "民法第294條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "債權人", "outcomeText": "得將債權讓與於第三人", "exceptionText": "但左列債權，不在此限：\n一、依債權之性質，不得讓與者", "requires": ["債權人"]}, {"statuteId": "民法第299條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "債務人於受通知", "outcomeText": "所得對抗讓與人之事由，皆得以之對抗受讓人", "exceptionText": "", "requires": ["債務人於受通知"]}, {"statuteId": "民法第299條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "債務人於受通知", "outcomeText": "對於讓與人有債權者，如其債權之清償期，先於所讓與之債權或同時屆至者，債務人得對於受讓人主張抵銷", "exceptionText": "", "requires": ["債務人於受通知"]}, {"statuteId": "民法第327條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "提存", "outcomeText": "應於清償地之法院提存所為之", "exceptionText": "", "requires": ["提存"]}, {"statuteId": "民法第328條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "提存", "outcomeText": "給付物毀損、滅失之危險，由債權人負擔，債務人亦無須支付利息，或賠償其孳息未收取之損害", "exceptionText": "", "requires": ["提存"]}, {"statuteId": "民法第351條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "買受人於契約成立", "outcomeText": "知有權利之瑕疵者，出賣人不負擔保之責", "exceptionText": "但契約另有訂定者，不在此限", "requires": ["買受人於契約成立"]}, {"statuteId": "民法第355條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "買受人於契約成立", "outcomeText": "知其物有前條第一項所稱之瑕疵者，出賣人不負擔保之責", "exceptionText": "", "requires": ["買受人於契約成立"]}, {"statuteId": "民法第368條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，出賣人", "outcomeText": "得請求買受人提存價金", "exceptionText": "", "requires": ["前項情形，出賣人"]}, {"statuteId": "民法第422-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "租用基地建築房屋", "outcomeText": "承租人於契約成立後，得請求出租人為地上權之登記", "exceptionText": "", "requires": ["租用基地建築房屋"]}, {"statuteId": "民法第425-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，其租金數額當事人不能協議", "outcomeText": "得請求法院定之", "exceptionText": "", "requires": ["前項情形，其租金數額當事人不能協議"]}, {"statuteId": "民法第426-2條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "前項情形，出賣人", "outcomeText": "應將出賣條件以書面通知優先承買權人", "exceptionText": "", "requires": ["前項情形，出賣人"]}, {"statuteId": "民法第430條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔", "outcomeText": "承租人得定相當期限，催告出租人修繕，如出租人於其期限內不為修繕者，承租人得終止契約或自行修繕而請求出租人償還其費用或於租金中扣除之", "exceptionText": "", "requires": ["租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔"]}, {"statuteId": "民法第437條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔", "outcomeText": "或因防止危害有設備之必要，或第三人就租賃物主張權利者，承租人應即通知出租人", "exceptionText": "但為出租人所已知者，不在此限", "requires": ["租賃關係存續中，租賃物如有修繕之必要，應由出租人負擔"]}, {"statuteId": "民法第438條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "承租人", "outcomeText": "應依約定方法，為租賃物之使用、收益", "exceptionText": "", "requires": ["承租人"]}, {"statuteId": "民法第438條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "無約定方法", "outcomeText": "應以依租賃物之性質而定之方法為之", "exceptionText": "", "requires": ["無約定方法"]}, {"statuteId": "民法第439條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "承租人", "outcomeText": "應依約定日期，支付租金", "exceptionText": "", "requires": ["承租人"]}, {"statuteId": "民法第439條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無約定", "outcomeText": "依習慣", "exceptionText": "", "requires": ["無約定"]}, {"statuteId": "民法第439條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "無約定亦無習慣", "outcomeText": "應於租賃期滿時支付之", "exceptionText": "", "requires": ["無約定亦無習慣"]}, {"statuteId": "民法第448條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "承租人", "outcomeText": "得提出擔保，以免出租人行使留置權，並得提出與各個留置物價值相當之擔保，以消滅對於該物之留置權", "exceptionText": "", "requires": ["承租人"]}, {"statuteId": "民法第449條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "逾二十年", "outcomeText": "縮短為二十年", "exceptionText": "", "requires": ["逾二十年"]}, {"statuteId": "民法第449條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "前項期限，當事人", "outcomeText": "得更新之", "exceptionText": "", "requires": ["前項期限，當事人"]}, {"statuteId": "民法第449條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "租用基地建築房屋", "outcomeText": "不適用第一項之規定", "exceptionText": "", "requires": ["租用基地建築房屋"]}, {"statuteId": "民法第450條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "未定期限", "outcomeText": "各當事人得隨時終止契約", "exceptionText": "但有利於承租人之習慣者，從其習慣", "requires": ["未定期限"]}, {"statuteId": "民法第450條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "前項終止契約", "outcomeText": "應依習慣先期通知", "exceptionText": "但不動產之租金，以星期、半個月或一個月定其支付之期限者，出租人應以曆定星期、半個月或一個月之末日為契約終止期，並應至少於一星期、半個月或一個月前通知之", "requires": ["前項終止契約"]}, {"statuteId": "民法第456條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "承租人", "outcomeText": "自租賃關係終止時起算", "exceptionText": "", "requires": ["承租人"]}, {"statuteId": "民法第467條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "借用人", "outcomeText": "應依約定方法，使用借用物", "exceptionText": "", "requires": ["借用人"]}, {"statuteId": "民法第467條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "無約定方法", "outcomeText": "應以依借用物之性質而定之方法使用之", "exceptionText": "", "requires": ["無約定方法"]}, {"statuteId": "民法第468條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "借用人", "outcomeText": "應以善良管理人之注意，保管借用物", "exceptionText": "", "requires": ["借用人"]}, {"statuteId": "民法第470條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "未定期限", "outcomeText": "應於依借貸之目的使用完畢時返還之", "exceptionText": "但經過相當時期，可推定借用人已使用完畢者，貸與人亦得為返還之請求", "requires": ["未定期限"]}, {"statuteId": "民法第473條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "借用人", "outcomeText": "自借貸關係終止時起算", "exceptionText": "", "requires": ["借用人"]}, {"statuteId": "民法第477條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "未定期限", "outcomeText": "應於借貸關係終止時支付之", "exceptionText": "但其借貸期限逾一年者，應於每年終支付之", "requires": ["未定期限"]}, {"statuteId": "民法第483條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "未定報酬額", "outcomeText": "按照價目表所定給付之", "exceptionText": "", "requires": ["未定報酬額"]}, {"statuteId": "民法第483條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無價目表", "outcomeText": "按照習慣給付", "exceptionText": "", "requires": ["無價目表"]}, {"statuteId": "民法第486條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無約定", "outcomeText": "依習慣", "exceptionText": "", "requires": ["無約定"]}, {"statuteId": "民法第486條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無約定亦無習慣", "outcomeText": "依左列之規定：", "exceptionText": "", "requires": ["無約定亦無習慣"]}, {"statuteId": "民法第487-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項損害之發生，如別有應負責任之人", "outcomeText": "僱用人對於該應負責者，有求償權", "exceptionText": "", "requires": ["前項損害之發生，如別有應負責任之人"]}, {"statuteId": "民法第491條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "未定報酬額", "outcomeText": "按照價目表所定給付之", "exceptionText": "", "requires": ["未定報酬額"]}, {"statuteId": "民法第491條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無價目表", "outcomeText": "按照習慣給付", "exceptionText": "", "requires": ["無價目表"]}, {"statuteId": "民法第514-3條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "旅遊開始", "outcomeText": "旅遊營業人依前項規定終止契約時，旅客得請求旅遊營業人墊付費用將其送回原出發地", "exceptionText": "", "requires": ["旅遊開始"]}, {"statuteId": "民法第514-3條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "於到達", "outcomeText": "由旅客附加利息償還之", "exceptionText": "", "requires": ["於到達"]}, {"statuteId": "民法第514-4條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "旅遊開始", "outcomeText": "旅客得變更由第三人參加旅遊", "exceptionText": "", "requires": ["旅遊開始"]}, {"statuteId": "民法第514-5條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "於到達", "outcomeText": "由旅客附加利息償還之", "exceptionText": "", "requires": ["於到達"]}, {"statuteId": "民法第542條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "如有損害，並", "outcomeText": "應賠償", "exceptionText": "", "requires": ["如有損害，並"]}, {"statuteId": "民法第546條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項損害之發生，如別有應負責任之人", "outcomeText": "委任人對於該應負責者，有求償權", "exceptionText": "", "requires": ["前項損害之發生，如別有應負責任之人"]}, {"statuteId": "民法第558條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "代辦商", "outcomeText": "不得負擔票據上之義務，或為消費借貸，或為訴訟", "exceptionText": "除有書面之授權外", "requires": ["代辦商"]}, {"statuteId": "民法第560條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "代辦商", "outcomeText": "得依契約所定，請求報酬，或請求償還其費用", "exceptionText": "", "requires": ["代辦商"]}, {"statuteId": "民法第566條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "未定報酬額", "outcomeText": "按照價目表所定給付之", "exceptionText": "", "requires": ["未定報酬額"]}, {"statuteId": "民法第566條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無價目表", "outcomeText": "按照習慣給付", "exceptionText": "", "requires": ["無價目表"]}, {"statuteId": "民法第589條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "受寄人", "outcomeText": "不得請求報酬", "exceptionText": "除契約另有訂定或依情形非受報酬即不為保管者外", "requires": ["受寄人"]}, {"statuteId": "民法第592條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "受寄人", "outcomeText": "應自己保管寄託物", "exceptionText": "但經寄託人之同意或另有習慣或有不得已之事由者，得使第三人代為保管", "requires": ["受寄人"]}, {"statuteId": "民法第602條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "前項規定，如商業上另有習慣", "outcomeText": "不適用之", "exceptionText": "", "requires": ["前項規定，如商業上另有習慣"]}, {"statuteId": "民法第632條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "無約定", "outcomeText": "依習慣", "exceptionText": "", "requires": ["無約定"]}, {"statuteId": "民法第632條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "無約定亦無習慣", "outcomeText": "應於相當期間內運送之", "exceptionText": "", "requires": ["無約定亦無習慣"]}, {"statuteId": "民法第637條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "運送物由數運送人相繼運送", "outcomeText": "對於運送物之喪失、毀損或遲到，應連帶負責", "exceptionText": "除其中有能證明無第六百三十五條所規定之責任者外", "requires": ["運送物由數運送人相繼運送"]}, {"statuteId": "民法第653條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "運送物由數運送人相繼運送", "outcomeText": "其最後之運送人，就運送人全體應得之運費及其他費用，得行使第六百四十七條、第六百五十條及第六百五十二條所定之權利", "exceptionText": "", "requires": ["運送物由數運送人相繼運送"]}, {"statuteId": "民法第709-2條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "會首", "outcomeText": "不得兼為同一合會之會員", "exceptionText": "", "requires": ["會首"]}, {"statuteId": "民法第709-7條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "會首", "outcomeText": "應於前項期限內，代得標會員收取會款，連同自己之會款，於期滿之翌日前交付得標會員", "exceptionText": "", "requires": ["會首"]}, {"statuteId": "民法第756-3條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "人事保證未定期間", "outcomeText": "自成立之日起有效期間為三年", "exceptionText": "", "requires": ["人事保證未定期間"]}, {"statuteId": "民法第756-4條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "人事保證未定期間", "outcomeText": "保證人得隨時終止契約", "exceptionText": "", "requires": ["人事保證未定期間"]}, {"statuteId": "民法第756-4條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "前項終止契約", "outcomeText": "應於三個月前通知僱用人", "exceptionText": "但當事人約定較短之期間者，從其約定", "requires": ["前項終止契約"]}, {"statuteId": "民法第775條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "土地所有人", "outcomeText": "不得妨阻由鄰地自然流至之水", "exceptionText": "", "requires": ["土地所有人"]}, {"statuteId": "民法第777條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "土地所有人", "outcomeText": "不得設置屋簷、工作物或其他設備，使雨水或其他液體直注於相鄰之不動產", "exceptionText": "", "requires": ["土地所有人"]}, {"statuteId": "民法第779條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "前二項情形，法令另有規定或另有習慣", "outcomeText": "從其規定或習慣", "exceptionText": "", "requires": ["前二項情形，法令另有規定或另有習慣"]}, {"statuteId": "民法第784條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "前二項情形，法令另有規定或另有習慣", "outcomeText": "從其規定或習慣", "exceptionText": "", "requires": ["前二項情形，法令另有規定或另有習慣"]}, {"statuteId": "民法第785條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "前二項情形，法令另有規定或另有習慣", "outcomeText": "從其規定或習慣", "exceptionText": "", "requires": ["前二項情形，法令另有規定或另有習慣"]}, {"statuteId": "民法第788條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得請求法院以判決定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第790條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "土地所有人", "outcomeText": "得禁止他人侵入其地內", "exceptionText": "但有下列情形之一，不在此限：\n一、他人有通行權者", "requires": ["土地所有人"]}, {"statuteId": "民法第796條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得請求法院以判決定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第819條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "各共有人", "outcomeText": "得自由處分其應有部分", "exceptionText": "", "requires": ["各共有人"]}, {"statuteId": "民法第823條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "各共有人", "outcomeText": "得隨時請求分割共有物", "exceptionText": "除法令另有規定外；但因物之使用目的不能分割或契約訂有不分割之期限者，不在此限", "requires": ["各共有人"]}, {"statuteId": "民法第823條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "逾三十年", "outcomeText": "縮短為三十年", "exceptionText": "", "requires": ["逾三十年"]}, {"statuteId": "民法第838條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項約定，非經登記", "outcomeText": "不得對抗第三人", "exceptionText": "", "requires": ["前項約定，非經登記"]}, {"statuteId": "民法第838-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得請求法院以判決定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第840條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得請求法院斟酌建築物與土地使用之利益，以判決定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第841-2條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項約定，非經登記", "outcomeText": "不得對抗第三人", "exceptionText": "", "requires": ["前項約定，非經登記"]}, {"statuteId": "民法第841-4條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得聲請法院裁定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第850-1條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "逾二十年", "outcomeText": "縮短為二十年", "exceptionText": "但以造林、保育為目的或法令另有規定者，不在此限", "requires": ["逾二十年"]}, {"statuteId": "民法第850-3條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "農育權人", "outcomeText": "得將其權利讓與他人或設定抵押權", "exceptionText": "但契約另有約定或另有習慣者，不在此限", "requires": ["農育權人"]}, {"statuteId": "民法第850-3條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項約定，非經登記", "outcomeText": "不得對抗第三人", "exceptionText": "", "requires": ["前項約定，非經登記"]}, {"statuteId": "民法第850-5條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "農育權人", "outcomeText": "不得將土地或農育工作物出租於他人", "exceptionText": "但農育工作物之出租另有習慣者，從其習慣", "requires": ["農育權人"]}, {"statuteId": "民法第850-6條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "農育權人", "outcomeText": "應依設定之目的及約定之方法，為土地之使用收益", "exceptionText": "", "requires": ["農育權人"]}, {"statuteId": "民法第850-8條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "農育權人", "outcomeText": "得為增加土地生產力或使用便利之特別改良", "exceptionText": "", "requires": ["農育權人"]}, {"statuteId": "民法第866條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不動產所有人設定抵押權", "outcomeText": "於同一不動產上，得設定地上權或其他以使用收益為目的之物權，或成立租賃關係", "exceptionText": "但其抵押權不因此而受影響", "requires": ["不動產所有人設定抵押權"]}, {"statuteId": "民法第866條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "不動產所有人設定抵押權", "outcomeText": "於同一不動產上，成立第一項以外之權利者，準用前項之規定", "exceptionText": "", "requires": ["不動產所有人設定抵押權"]}, {"statuteId": "民法第867條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不動產所有人設定抵押權", "outcomeText": "得將不動產讓與他人", "exceptionText": "但其抵押權不因此而受影響", "requires": ["不動產所有人設定抵押權"]}, {"statuteId": "民法第876條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "得聲請法院以判決定之", "exceptionText": "", "requires": ["不能協議"]}, {"statuteId": "民法第881-3條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "原債權確定", "outcomeText": "抵押權人與抵押人得約定變更第八百八十一條之一第二項所定債權之範圍或其債務人", "exceptionText": "", "requires": ["原債權確定"]}, {"statuteId": "民法第881-4條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "逾三十年", "outcomeText": "縮短為三十年", "exceptionText": "", "requires": ["逾三十年"]}, {"statuteId": "民法第881-4條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "前項期限，當事人", "outcomeText": "得更新之", "exceptionText": "", "requires": ["前項期限，當事人"]}, {"statuteId": "民法第881-7條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "原債權確定", "outcomeText": "最高限額抵押權之抵押權人或債務人為法人而有合併之情形者，抵押人得自知悉合併之日起十五日內，請求確定原債權", "exceptionText": "但自合併登記之日起已逾三十日，或抵押人為合併之當事人者，不在此限", "requires": ["原債權確定"]}, {"statuteId": "民法第881-8條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "原債權確定", "outcomeText": "抵押權人經抵押人之同意，得將最高限額抵押權之全部或分割其一部讓與他人", "exceptionText": "", "requires": ["原債權確定"]}, {"statuteId": "民法第881-8條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "原債權確定", "outcomeText": "抵押權人經抵押人之同意，得使他人成為最高限額抵押權之共有人", "exceptionText": "", "requires": ["原債權確定"]}, {"statuteId": "民法第885條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "質權人", "outcomeText": "不得使出質人或債務人代自己占有質物", "exceptionText": "", "requires": ["質權人"]}, {"statuteId": "民法第888條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "質權人", "outcomeText": "應以善良管理人之注意，保管質物", "exceptionText": "", "requires": ["質權人"]}, {"statuteId": "民法第889條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "質權人", "outcomeText": "得收取質物所生之孳息", "exceptionText": "但契約另有約定者，不在此限", "requires": ["質權人"]}, {"statuteId": "民法第924-2條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，其租金數額當事人不能協議", "outcomeText": "得請求法院以判決定之", "exceptionText": "", "requires": ["前項情形，其租金數額當事人不能協議"]}, {"statuteId": "民法第977條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，雖非財產上之損害，受害人亦", "outcomeText": "得請求賠償相當之金額", "exceptionText": "", "requires": ["前項情形，雖非財產上之損害，受害人亦"]}, {"statuteId": "民法第977條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但已依契約承諾，或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第979條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但已依契約承諾或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第988-1條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但已依契約承諾或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第999條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，雖非財產上之損害，受害人亦", "outcomeText": "得請求賠償相當之金額", "exceptionText": "但以受害人無過失者為限", "requires": ["前項情形，雖非財產上之損害，受害人亦"]}, {"statuteId": "民法第999條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但已依契約承諾或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第1030-1條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "法院為前項裁判", "outcomeText": "應綜合衡酌夫妻婚姻存續期間之家事勞動、子女照顧養育、對家庭付出之整體協力狀況、共同生活及分居時間之久暫、婚後財產取得時間、雙方之經濟能力等因素", "exceptionText": "", "requires": ["法院為前項裁判"]}, {"statuteId": "民法第1052-1條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法院", "outcomeText": "應依職權通知該管戶政機關", "exceptionText": "", "requires": ["法院"]}, {"statuteId": "民法第1055條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院", "outcomeText": "得依請求或依職權，為未行使或負擔權利義務之一方酌定其與未成年子女會面交往之方式及期間", "exceptionText": "但其會面交往有妨害子女之利益者，法院得依請求或依職權變更之", "requires": ["法院"]}, {"statuteId": "民法第1056條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "前項情形，雖非財產上之損害，受害人亦", "outcomeText": "得請求賠償相當之金額", "exceptionText": "但以受害人無過失者為限", "requires": ["前項情形，雖非財產上之損害，受害人亦"]}, {"statuteId": "民法第1056條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "前項請求權", "outcomeText": "不得讓與或繼承", "exceptionText": "但已依契約承諾或已起訴者，不在此限", "requires": ["前項請求權"]}, {"statuteId": "民法第1080條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "養子女為未成年人", "outcomeText": "並應向法院聲請認可", "exceptionText": "", "requires": ["養子女為未成年人"]}, {"statuteId": "民法第1080條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "養子女為未成年人", "outcomeText": "終止收養自法院認可裁定確定時發生效力", "exceptionText": "", "requires": ["養子女為未成年人"]}, {"statuteId": "民法第1081條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "養子女為未成年人", "outcomeText": "法院宣告終止收養關係時，應依養子女最佳利益為之", "exceptionText": "", "requires": ["養子女為未成年人"]}, {"statuteId": "民法第1089條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法院為前項裁判", "outcomeText": "應聽取未成年子女、主管機關或社會福利機構之意見", "exceptionText": "", "requires": ["法院為前項裁判"]}, {"statuteId": "民法第1097條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法院為前項裁判", "outcomeText": "應聽取受監護人、主管機關或社會福利機構之意見", "exceptionText": "", "requires": ["法院為前項裁判"]}, {"statuteId": "民法第1100條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "監護人", "outcomeText": "應以善良管理人之注意，執行監護職務", "exceptionText": "", "requires": ["監護人"]}, {"statuteId": "民法第1101條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "監護人", "outcomeText": "不得以受監護人之財產為投資", "exceptionText": "但購買公債、國庫券、中央銀行儲蓄券、金融債券、可轉讓定期存單、金融機構承兌匯票或保證商業本票，不在此限", "requires": ["監護人"]}, {"statuteId": "民法第1102條", "normType": "prohibition", "normLabel": "禁止・紅線", "trustLevel": "draft", "conditionText": "監護人", "outcomeText": "不得受讓受監護人之財產", "exceptionText": "", "requires": ["監護人"]}, {"statuteId": "民法第1104條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "監護人", "outcomeText": "得請求報酬，其數額由法院按其勞力及受監護人之資力酌定之", "exceptionText": "", "requires": ["監護人"]}, {"statuteId": "民法第1107條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "受監護之原因消滅", "outcomeText": "原監護人應即將受監護人之財產交還於受監護人", "exceptionText": "", "requires": ["受監護之原因消滅"]}, {"statuteId": "民法第1111條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "法院為監護之宣告", "outcomeText": "應依職權就配偶、四親等內之親屬、最近一年有同居事實之其他親屬、主管機關、社會福利機構或其他適當之人選定一人或數人為監護人，並同時指定會同開具財產清冊之人", "exceptionText": "", "requires": ["法院為監護之宣告"]}, {"statuteId": "民法第1112-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院", "outcomeText": "得因監護人、受監護人、第十四條第一項聲請權人之聲請，撤銷或變更前項之指定", "exceptionText": "", "requires": ["法院"]}, {"statuteId": "民法第1113-5條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院為監護之宣告", "outcomeText": "意定監護契約之本人或受任人得隨時撤回之", "exceptionText": "", "requires": ["法院為監護之宣告"]}, {"statuteId": "民法第1113-6條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院為監護之宣告", "outcomeText": "監護人共同執行職務時，監護人全體有第一千一百零六條第一項或第一千一百零六條之一第一項之情形者，法院得依第十四條第一項所定聲請權人之聲請或依職權，就第一千一百十一條第一項所列之人另行選定或改定為監護人", "exceptionText": "", "requires": ["法院為監護之宣告"]}, {"statuteId": "民法第1113-6條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院為監護之宣告", "outcomeText": "意定監護契約約定監護人數人分別執行職務時，執行同一職務之監護人全體有第一千一百零六條第一項或第一千一百零六條之一第一項之情形者，法院得依前項規定另行選定或改定全體監護人", "exceptionText": "但執行其他職務之監護人無不適任之情形者，法院應優先選定或改定其為監護人", "requires": ["法院為監護之宣告"]}, {"statuteId": "民法第1113-6條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "法院為監護之宣告", "outcomeText": "第一項及第二項所定執行職務之監護人中之一人或數人有第一千一百零六條之一第一項之情形者，法院得依第十四條第一項所定聲請權人之聲請或依職權解任之，由其他監護人執行職務", "exceptionText": "", "requires": ["法院為監護之宣告"]}, {"statuteId": "民法第1120條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "由親屬會議定之", "exceptionText": "但扶養費之給付，當事人不能協議時，由法院定之", "requires": ["不能協議"]}, {"statuteId": "民法第1156-1條", "normType": "power", "normLabel": "權能・改變法律關係", "trustLevel": "draft", "conditionText": "債權人", "outcomeText": "得向法院聲請命繼承人於三個月內提出遺產清冊", "exceptionText": "", "requires": ["債權人"]}, {"statuteId": "民法第1168條", "normType": "obligation", "normLabel": "義務・必須做", "trustLevel": "draft", "conditionText": "遺產分割", "outcomeText": "各繼承人按其所得部分，對於他繼承人因分割而得之遺產，負與出賣人同一之擔保責任", "exceptionText": "", "requires": ["遺產分割"]}, {"statuteId": "民法第1169條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "遺產分割", "outcomeText": "各繼承人按其所得部分，對於他繼承人因分割而得之債權，就遺產分割時債務人之支付能力，負擔保之責", "exceptionText": "", "requires": ["遺產分割"]}, {"statuteId": "民法第1171條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "遺產分割", "outcomeText": "其未清償之被繼承人之債務，移歸一定之人承受，或劃歸各繼承人分擔，如經債權人同意者，各繼承人免除連帶責任", "exceptionText": "", "requires": ["遺產分割"]}, {"statuteId": "民法第1174條", "normType": "permission", "normLabel": "許可・可以做", "trustLevel": "draft", "conditionText": "前項拋棄", "outcomeText": "應於知悉其得繼承之時起三個月內，以書面向法院為之", "exceptionText": "", "requires": ["前項拋棄"]}, {"statuteId": "民法第1211-1條", "normType": "constitutive", "normLabel": "構成性・定義門檻", "trustLevel": "draft", "conditionText": "不能協議", "outcomeText": "由法院酌定之", "exceptionText": "", "requires": ["不能協議"]}], "conflictPair": {"requires": []}}</script>
-
-  <div class="min-h-[884px] flex flex-col pb-[76px] lg:pb-0" data-stitch-vh="min-h-[884px]===min-h-screen">
-    <!-- 共用頂部導覽列 -->
+  <div class="min-h-screen flex flex-col pb-[76px] lg:pb-0">
     <header class="sticky top-0 z-30 bg-light-surface-container-lowest dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
       <div class="max-w-[1200px] mx-auto px-page-margin lg:px-gutter-lg h-[64px] flex items-center justify-between gap-gutter-md">
         <a href="index.html" class="inline-flex items-center gap-gutter-sm min-h-[44px] text-light-primary dark:text-dark-primary">
@@ -257,12 +253,8 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           <a href="learn.html" class="inline-flex items-center min-h-[44px] px-gutter-md rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container font-label text-label-lg">學習指南</a>
         </nav>
         <div class="flex items-center gap-gutter-xs">
-          <button id="theme-toggle" type="button" aria-label="切換深色或淺色模式" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high">
-            <span class="material-symbols-outlined text-[20px]" id="theme-icon" aria-hidden="true">dark_mode</span>
-          </button>
-          <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high">
-            <span class="material-symbols-outlined text-[22px]" aria-hidden="true">menu</span>
-          </button>
+          <button id="theme-toggle" type="button" aria-label="切換深色或淺色模式" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[20px]" id="theme-icon">dark_mode</span></button>
+          <button id="mobile-menu-btn" type="button" aria-label="開啟導覽選單" aria-expanded="false" class="lg:hidden inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[22px]">menu</span></button>
         </div>
       </div>
       <nav id="mobile-menu" hidden aria-label="手機版主導覽" class="lg:hidden border-t border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low px-page-margin py-gutter-sm flex flex-col gap-gutter-xs">
@@ -276,40 +268,42 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
     </header>
 
     <main class="flex-1 max-w-[1200px] w-full mx-auto px-page-margin lg:px-gutter-lg py-gutter-lg flex flex-col gap-gutter-lg">
-      <section class="flex flex-col sm:flex-row sm:items-end justify-between gap-gutter-md">
-        <div>
-          <h1 class="font-headline text-headline-lg">推論試算</h1>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">勾選實際發生的事實，系統由規則 JSON 即時計算適用、被推翻與衝突條文。</p>
-        </div>
-        <div class="inline-flex rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-xs" role="group" aria-label="資料狀態預覽">
-          
-          
-          
-          
-        </div>
+      <section class="flex flex-col gap-gutter-xs">
+        <h1 class="font-headline text-headline-lg">推論試算（可廢止求值器）</h1>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">求值語意鏡像 Lean <code>Core.Eval</code>：觸發條件 → 例外規則優先撤銷（defeated）→ 最高優先序結論 → 同優先序多效果回報競合（不硬選）。規則即時載入自 <code>rules.json</code>。</p>
       </section>
 
-      <!-- 上半部：事實勾選區 -->
+      <!-- 上半部：情境快選與事實勾選 -->
       <section class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md lg:p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex flex-col gap-gutter-xs">
-          <label for="fact-search" class="font-label text-label-md">搜尋事實關鍵字（打白話詞如「房東」對應「出租人」）</label>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">種子示範情境（一鍵帶入真實規則）：</span>
+          <div class="flex flex-wrap gap-gutter-sm">
+            <button type="button" data-preset="defense" class="preset-btn min-h-[40px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">正當防衛撤銷侵權（民法184 ↔ 刑法23）</button>
+            <button type="button" data-preset="tort" class="preset-btn min-h-[40px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">單純侵權賠償（民法184）</button>
+            <button type="button" data-preset="minor" class="preset-btn min-h-[40px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">未滿七歲無行為能力（民法13）</button>
+            <button type="button" data-preset="death" class="preset-btn min-h-[40px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-md">失蹤七年死亡宣告（民法8）</button>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <label for="fact-search" class="font-label text-label-md">搜尋事實標籤（支援白話詞如「房東」→「出租人」、「房客」→「承租人」）</label>
           <div class="relative">
             <span class="material-symbols-outlined text-[20px] text-light-on-surface-variant dark:text-dark-on-surface-variant absolute left-gutter-md top-1/2 -translate-y-1/2" aria-hidden="true">search</span>
-            <input id="fact-search" type="search" placeholder="輸入：房東、押金、自然耗損..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-md">
+            <input id="fact-search" type="search" placeholder="搜尋：故意、防衛、房東、租賃、繼承..." class="w-full min-h-[44px] pl-[44px] pr-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface font-body text-body-md">
           </div>
-          <p id="synonym-hint" hidden class="font-label text-label-sm text-light-primary dark:text-dark-primary">已為您對應法律用語：「房東」→「出租人」、「房客」→「承租人」</p>
+          <p id="synonym-hint" hidden class="font-label text-label-sm text-light-primary dark:text-dark-primary"></p>
         </div>
 
         <div class="flex flex-col gap-gutter-xs pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
           <div class="flex items-center justify-between">
-            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">已選事實（點右側 × 可取消）：</span>
+            <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">已選事實（點 × 取消）：</span>
             <button id="clear-all-facts" type="button" class="min-h-[36px] px-gutter-sm font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">全部取消</button>
           </div>
           <div id="pinned-facts" class="flex flex-wrap gap-gutter-sm"></div>
         </div>
 
         <div class="flex flex-col gap-gutter-xs">
-          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">點選新增或取消事實：</span>
+          <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant">點選新增或取消事實（顯示種子事實與高頻實質條件，搜尋可找全部條件）：</span>
           <div id="fact-chips" class="flex flex-wrap gap-gutter-sm"></div>
         </div>
 
@@ -325,82 +319,73 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
             </button>
             <button id="counterfactual-btn" type="button" class="inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md">
               <span class="material-symbols-outlined text-[18px]" aria-hidden="true">swap_horiz</span>
-              <span>差什麼會變</span>
+              <span>差什麼會變（翻盤分析）</span>
             </button>
           </div>
           <label class="inline-flex items-center gap-gutter-sm min-h-[44px] px-gutter-md rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container cursor-pointer">
             <input id="ledger-toggle" type="checkbox" class="w-5 h-5 rounded text-light-primary dark:text-dark-primary">
-            <span class="font-label text-label-md">套用憲判／大法庭效力帳本</span>
+            <span class="font-label text-label-md">比對憲判效力帳本</span>
           </label>
         </div>
       </section>
 
-      <!-- 狀態容器：未勾選任何事實引導 / 載入中 / 查無結果 / 錯誤 / 正常結果 -->
+      <!-- 自動判斷狀態容器 -->
       <section id="results-section" class="flex flex-col gap-gutter-lg">
-        <!-- 未勾選任何事實時的引導狀態 -->
+        <div id="state-loading" class="flex flex-col gap-gutter-md" aria-busy="true">
+          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
+        </div>
+
         <div id="state-no-facts" hidden class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-md">
           <span class="material-symbols-outlined text-[36px] text-light-primary dark:text-dark-primary" aria-hidden="true">checklist</span>
           <div class="flex flex-col gap-gutter-xs">
             <h2 class="font-headline text-headline-md">尚未勾選任何事實</h2>
-            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">請在上方點選至少一項情境事實（例如「雙方訂有住宅租賃契約」），系統就會開始推論適用的法條。</p>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">請在上方點選至少一項情境事實或示範情境，系統會以可廢止求值器即時推論。</p>
           </div>
-          <button id="restore-default-facts" type="button" class="min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">帶入「租屋扣押金」預設事實</button>
+          <button id="restore-default-facts" type="button" class="min-h-[44px] px-gutter-lg rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md">帶入「正當防衛」示範事實</button>
         </div>
 
-        <!-- 載入中狀態 -->
-        <div id="state-loading" hidden class="flex flex-col gap-gutter-md" aria-busy="true">
-          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
-          <div class="h-24 rounded-md bg-light-surface-container-high dark:bg-dark-surface-container-high"></div>
-        </div>
-
-        <!-- 空狀態（查無結果） -->
         <div id="state-empty" hidden class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-xl text-center flex flex-col items-center gap-gutter-sm">
           <span class="material-symbols-outlined text-[32px] text-light-on-surface-variant dark:text-dark-on-surface-variant" aria-hidden="true">search_off</span>
-          <h2 class="font-title text-title-lg">查無符合條件之法條結果</h2>
-          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">目前勾選的事實組合沒有觸發已收錄之條文，請嘗試增減事實標籤。</p>
+          <h2 class="font-title text-title-lg">沒有觸發任何規則</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">目前勾選的事實組合未符合任何規則的構成要件。</p>
         </div>
 
-        <!-- 錯誤狀態 -->
         <div id="state-error" hidden class="rounded-md bg-light-error-container dark:bg-dark-error-container text-light-on-error-container dark:text-dark-on-error-container p-gutter-lg flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-md">
           <div class="flex items-start gap-gutter-sm">
             <span class="material-symbols-outlined text-[24px] shrink-0" aria-hidden="true">error</span>
             <div>
               <p class="font-title text-title-md">推論規則載入失敗</p>
-              <p class="font-body text-body-md">無法讀取條文規則 JSON，請重新載入頁面。</p>
+              <p id="error-detail" class="font-body text-body-md">無法讀取 rules.json，請重新載入。</p>
             </div>
           </div>
-          <button type="button" onclick="window.setTrialViewState(&#39;ready&#39;)" class="min-h-[44px] px-gutter-md rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-md">重新載入</button>
+          <button id="retry-btn" type="button" class="min-h-[44px] px-gutter-md rounded bg-light-error dark:bg-dark-error text-light-on-error dark:text-dark-on-error font-label text-label-md">重新載入</button>
         </div>
 
-        <!-- 正常結果區（由規則 JSON 動態生成） -->
-        <div id="state-ready" class="flex flex-col gap-gutter-lg">
-          <div id="ledger-banner" hidden class="rounded-md bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container p-gutter-md flex items-start gap-gutter-sm">
-            <span class="material-symbols-outlined text-[20px] shrink-0 mt-gutter-xs" aria-hidden="true">gavel</span>
-            <p class="font-body text-body-md">已套用效力帳本：<strong>最高法院大法庭見解</strong>已標記租賃定型化契約條款限制。</p>
-          </div>
+        <div id="state-ready" hidden class="flex flex-col gap-gutter-lg">
+          <div id="conclusion-banner" class="rounded-md border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-xs"></div>
+          <div id="ledger-banner" hidden class="rounded-md bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container p-gutter-md flex items-start gap-gutter-sm"></div>
+          <div id="conflict-group" class="flex flex-col gap-gutter-md"></div>
           <div id="applicable-group" class="flex flex-col gap-gutter-md"></div>
           <div id="defeated-group" class="flex flex-col gap-gutter-md"></div>
-          <div id="conflict-group" class="flex flex-col gap-gutter-md"></div>
         </div>
       </section>
     </main>
 
-    <!-- 手機版底部固定結果摘要條 -->
     <div class="lg:hidden fixed bottom-0 inset-x-0 z-30 bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary border-t border-light-outline-variant dark:border-dark-outline-variant shadow-lg px-page-margin py-gutter-sm">
       <a href="#results-section" class="flex items-center justify-between min-h-[44px] font-label text-label-lg tabular-nums">
-        <span id="mobile-summary-text">適用 2｜被推翻 1｜衝突 1</span>
+        <span id="mobile-summary-text">載入規則中…</span>
         <span class="inline-flex items-center gap-gutter-xs"><span>看結果</span><span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_downward</span></span>
       </a>
     </div>
 
-    <!-- 翻盤條件 Modal -->
     <div id="counterfactual-modal" hidden class="fixed inset-0 z-40 bg-black/50 flex items-end lg:items-center justify-center p-0 lg:p-gutter-lg">
-      <div class="w-full lg:max-w-lg rounded-t-lg lg:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
+      <div class="w-full lg:max-w-lg max-h-[80vh] overflow-y-auto rounded-t-lg lg:rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
         <div class="flex items-center justify-between">
-          <h3 class="font-headline text-headline-sm">差什麼會變？翻盤條件分析</h3>
+          <h3 class="font-headline text-headline-sm">差什麼會變？單一事實翻盤分析</h3>
           <button id="close-cf-btn" type="button" aria-label="關閉翻盤條件分析" class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-high"><span class="material-symbols-outlined text-[20px]">close</span></button>
         </div>
-        <p class="font-body text-body-md">尚無資料，翻盤條件分析建置中。</p>
+        <div id="cf-body" class="flex flex-col gap-gutter-sm font-body text-body-md"></div>
       </div>
     </div>
 
@@ -410,7 +395,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
         <div class="flex flex-wrap items-center gap-gutter-md">
           <a href="learn.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">專案介紹與方法論</a>
           <a href="https://github.com/zelythur-lab/law-lean" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">GitHub 開放原始碼</a>
-          <a href="search.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">條文人工審查入口</a>
+          <a href="review.html" class="inline-flex items-center min-h-[44px] font-label text-label-md text-light-primary dark:text-dark-primary hover:underline">條文人工審查入口</a>
         </div>
       </div>
     </footer>
@@ -419,215 +404,388 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
   <script>
     (function () {
       const root = document.documentElement;
-      const themeBtn = document.getElementById('theme-toggle');
-      const themeIcon = document.getElementById('theme-icon');
-      try { if (localStorage.getItem('law-lean-theme') === 'dark') { root.classList.add('dark'); themeIcon.textContent = 'light_mode'; } } catch (e) {}
-      themeBtn.addEventListener('click', () => {
-        const isDark = root.classList.toggle('dark');
-        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
-        try { localStorage.setItem('law-lean-theme', isDark ? 'dark' : 'light'); } catch (e) {}
+      const themeBtn = document.getElementById("theme-toggle");
+      const themeIcon = document.getElementById("theme-icon");
+      try { if (localStorage.getItem("law-lean-theme") === "dark") { root.classList.add("dark"); themeIcon.textContent = "light_mode"; } } catch (e) {}
+      themeBtn.addEventListener("click", () => {
+        const isDark = root.classList.toggle("dark");
+        themeIcon.textContent = isDark ? "light_mode" : "dark_mode";
+        try { localStorage.setItem("law-lean-theme", isDark ? "dark" : "light"); } catch (e) {}
       });
-      const menuBtn = document.getElementById('mobile-menu-btn');
-      const mobileMenu = document.getElementById('mobile-menu');
-      menuBtn.addEventListener('click', () => {
-        const h = mobileMenu.hasAttribute('hidden');
-        h ? mobileMenu.removeAttribute('hidden') : mobileMenu.setAttribute('hidden', '');
-        menuBtn.setAttribute('aria-expanded', h ? 'true' : 'false');
+      const menuBtn = document.getElementById("mobile-menu-btn");
+      const mobileMenu = document.getElementById("mobile-menu");
+      menuBtn.addEventListener("click", () => {
+        const h = mobileMenu.hasAttribute("hidden");
+        h ? mobileMenu.removeAttribute("hidden") : mobileMenu.setAttribute("hidden", "");
+        menuBtn.setAttribute("aria-expanded", h ? "true" : "false");
       });
 
-      const db = JSON.parse(document.getElementById('law-lean-json').textContent);
-      const selectedFacts = new Set(db.facts.filter(f => f.default).map(f => f.id));
+      const esc = s => String(s ?? "").replace(/[&<>\"\x27]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","\x27":"&#39;"}[c]));
 
+      const normLabelMap = { obligation: "義務", prohibition: "禁止", permission: "許可", power: "權能", constitutive: "構成性" };
       const normBadgeClass = {
-        obligation: 'bg-light-norm-obligation-container dark:bg-dark-norm-obligation-container text-light-on-norm-obligation-container dark:text-dark-on-norm-obligation-container',
-        prohibition: 'bg-light-norm-prohibition-container dark:bg-dark-norm-prohibition-container text-light-on-norm-prohibition-container dark:text-dark-on-norm-prohibition-container',
-        permission: 'bg-light-norm-permission-container dark:bg-dark-norm-permission-container text-light-on-norm-permission-container dark:text-dark-on-norm-permission-container',
-        power: 'bg-light-norm-power-container dark:bg-dark-norm-power-container text-light-on-norm-power-container dark:text-dark-on-norm-power-container',
-        constitutive: 'bg-light-norm-constitutive-container dark:bg-dark-norm-constitutive-container text-light-on-norm-constitutive-container dark:text-dark-on-norm-constitutive-container'
+        obligation: "bg-light-norm-obligation-container dark:bg-dark-norm-obligation-container text-light-on-norm-obligation-container dark:text-dark-on-norm-obligation-container",
+        prohibition: "bg-light-norm-prohibition-container dark:bg-dark-norm-prohibition-container text-light-on-norm-prohibition-container dark:text-dark-on-norm-prohibition-container",
+        permission: "bg-light-norm-permission-container dark:bg-dark-norm-permission-container text-light-on-norm-permission-container dark:text-dark-on-norm-permission-container",
+        power: "bg-light-norm-power-container dark:bg-dark-norm-power-container text-light-on-norm-power-container dark:text-dark-on-norm-power-container",
+        constitutive: "bg-light-norm-constitutive-container dark:bg-dark-norm-constitutive-container text-light-on-norm-constitutive-container dark:text-dark-on-norm-constitutive-container"
       };
 
-      const chipsEl = document.getElementById('fact-chips');
-      const pinnedEl = document.getElementById('pinned-facts');
-      let currentViewState = 'ready';
+      const SYNONYMS = {
+        "房東": "出租人", "房客": "承租人", "押金": "擔保", "未成年": "未滿七歲", "車禍": "故意", "打人": "不法侵害他人權利"
+      };
+
+      const PRESETS = {
+        defense: ["故意", "不法侵害他人權利", "現在不法之侵害", "出於防衛自己或他人權利"],
+        tort: ["故意", "不法侵害他人權利"],
+        minor: ["未滿七歲"],
+        death: ["失蹤滿七年", "利害關係人或檢察官聲請"]
+      };
+
+      // 鏡像 LawLean/Core/Eval.lean 的可廢止求值器
+      function evalExpr(e, sel) {
+        if (!e) return false;
+        switch (e.type) {
+          case "always": return true;
+          case "never": return false;
+          case "fact":
+          case "param": return sel.has(e.id);
+          case "not": return !evalExpr(e.a, sel);
+          case "and": return evalExpr(e.a, sel) && evalExpr(e.b, sel);
+          case "or": return evalExpr(e.a, sel) || evalExpr(e.b, sel);
+        }
+        return false;
+      }
+
+      function factDeps(e) {
+        if (!e) return [];
+        if (e.type === "fact" || e.type === "param") return [e.id];
+        if (e.type === "not") return factDeps(e.a);
+        if (e.type === "and" || e.type === "or") return [...factDeps(e.a), ...factDeps(e.b)];
+        return [];
+      }
+
+      function ruleIdKey(r) {
+        return r.law + "|" + r.article + "|" + (r.para ?? "");
+      }
+
+      function formatRuleId(r) {
+        return r.law + "第" + r.article + "條" + (r.para ? "第" + r.para + "項" : "");
+      }
+
+      function condToText(e) {
+        if (!e) return "";
+        if (e.type === "always") return "（無條件）";
+        if (e.type === "fact" || e.type === "param") return e.id;
+        if (e.type === "not") return "非（" + condToText(e.a) + "）";
+        if (e.type === "and") return condToText(e.a) + " 且 " + condToText(e.b);
+        if (e.type === "or") return condToText(e.a) + " 或 " + condToText(e.b);
+        return e.type;
+      }
+
+      function evaluate(rules, sel) {
+        // 僅將非 always 條件納入試算觸發（避免所有無條件定義條文洗版）
+        const triggered = rules.filter(r => r.condition && r.condition.type !== "always" && evalExpr(r.condition, sel));
+        const tids = new Set(triggered.map(ruleIdKey));
+        const isDefeated = r => (r.exceptions || []).some(ex => {
+          const k = typeof ex === "string" ? ex : (ex.law + "|" + ex.article + "|" + (ex.para ?? ""));
+          return tids.has(k);
+        });
+        const defeated = triggered.filter(isDefeated);
+        const applied = triggered.filter(r => !isDefeated(r));
+        const maxP = applied.reduce((acc, r) => Math.max(acc, r.priority || 0), 0);
+        const top = applied.filter(r => (r.priority || 0) === maxP);
+        const uniqueEffects = [...new Set(top.map(r => r.effect))];
+        const conclusion = uniqueEffects.length === 1 ? uniqueEffects[0] : null;
+        const conflicts = uniqueEffects.length > 1 ? uniqueEffects : [];
+        return { triggered, applied, defeated, top, maxPriority: maxP, conclusion, conflicts };
+      }
+
+      let RULES = [];
+      let ALL_FACTS = [];
+      let CONS_LIST = [];
+      let selectedFacts = new Set();
+      let factQuery = "";
+      let lastEval = null;
+
+      function loadStateFromHash() {
+        const h = location.hash.slice(1);
+        if (!h.startsWith("facts=")) return false;
+        const raw = decodeURIComponent(h.slice(6));
+        if (!raw) return false;
+        selectedFacts = new Set(raw.split(",").map(s => s.trim()).filter(Boolean));
+        return true;
+      }
+
+      function syncHash() {
+        if (selectedFacts.size === 0) {
+          history.replaceState(null, "", location.pathname + location.search);
+        } else {
+          history.replaceState(null, "", "#facts=" + encodeURIComponent([...selectedFacts].join(",")));
+        }
+      }
+
+      function setState(state, errMsg) {
+        ["loading", "no-facts", "empty", "error", "ready"].forEach(s => {
+          const el = document.getElementById("state-" + s);
+          s === state ? el.removeAttribute("hidden") : el.setAttribute("hidden", "");
+        });
+        if (state === "error" && errMsg) document.getElementById("error-detail").textContent = errMsg;
+      }
 
       function renderFacts() {
-        pinnedEl.innerHTML = '';
-        chipsEl.innerHTML = '';
-        db.facts.forEach(fact => {
-          const active = selectedFacts.has(fact.id);
-          if (active) {
-            const p = document.createElement('span');
-            p.className = 'inline-flex items-center gap-gutter-xs min-h-[44px] pl-gutter-md pr-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md';
-            p.innerHTML = `<span>${fact.label}</span><button type="button" aria-label="移除 ${fact.label}" class="inline-flex items-center justify-center min-w-[36px] min-h-[36px] rounded-full"><span class="material-symbols-outlined text-[18px]">close</span></button>`;
-            p.querySelector('button').addEventListener('click', () => { selectedFacts.delete(fact.id); renderAll(); });
-            pinnedEl.appendChild(p);
-          }
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        const pinnedEl = document.getElementById("pinned-facts");
+        const chipsEl = document.getElementById("fact-chips");
+        pinnedEl.innerHTML = "";
+        chipsEl.innerHTML = "";
+
+        [...selectedFacts].forEach(fid => {
+          const p = document.createElement("span");
+          p.className = "inline-flex items-center gap-gutter-xs min-h-[40px] pl-gutter-md pr-gutter-xs rounded-full bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-md";
+          p.innerHTML = `<span>${esc(fid)}</span><button type="button" aria-label="移除 ${esc(fid)}" class="inline-flex items-center justify-center min-w-[32px] min-h-[32px] rounded-full"><span class="material-symbols-outlined text-[18px]">close</span></button>`;
+          p.querySelector("button").addEventListener("click", () => { selectedFacts.delete(fid); renderAll(); });
+          pinnedEl.appendChild(p);
+        });
+
+        let mapped = factQuery;
+        const hintEl = document.getElementById("synonym-hint");
+        const hits = [];
+        Object.entries(SYNONYMS).forEach(([k, v]) => {
+          if (factQuery.includes(k)) { mapped = v; hits.push("「" + k + "」→「" + v + "」"); }
+        });
+        if (hits.length) {
+          hintEl.textContent = "已對應法律用語：" + hits.join("、");
+          hintEl.removeAttribute("hidden");
+        } else {
+          hintEl.setAttribute("hidden", "");
+        }
+
+        const list = factQuery
+          ? ALL_FACTS.filter(f => f.includes(factQuery) || f.includes(mapped)).slice(0, 40)
+          : ALL_FACTS.slice(0, 28);
+
+        list.forEach(fid => {
+          const active = selectedFacts.has(fid);
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.setAttribute("aria-pressed", active ? "true" : "false");
           btn.className = active
-            ? 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md'
-            : 'inline-flex items-center gap-gutter-xs min-h-[44px] px-gutter-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md';
-          btn.innerHTML = active ? `<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span>${fact.label}</span>` : `<span>${fact.label}</span>`;
-          btn.addEventListener('click', () => {
-            active ? selectedFacts.delete(fact.id) : selectedFacts.add(fact.id);
+            ? "inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded-full border border-light-primary dark:border-dark-primary bg-light-secondary-container dark:bg-dark-secondary-container text-light-on-secondary-container dark:text-dark-on-secondary-container font-label text-label-md"
+            : "inline-flex items-center gap-gutter-xs min-h-[40px] px-gutter-md rounded-full border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container-low font-label text-label-md";
+          btn.innerHTML = active ? `<span class="material-symbols-outlined text-[18px]" aria-hidden="true">check</span><span>${esc(fid)}</span>` : `<span>${esc(fid)}</span>`;
+          btn.addEventListener("click", () => {
+            active ? selectedFacts.delete(fid) : selectedFacts.add(fid);
             renderAll();
           });
           chipsEl.appendChild(btn);
         });
       }
 
+      function renderRuleCard(r, isDefeated, isSeed) {
+        const borderCls = isDefeated
+          ? "border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container"
+          : "border-light-applicable dark:border-dark-applicable bg-light-surface-container-lowest dark:bg-dark-surface-container-low";
+        const trustLabel = isSeed ? "種子規則（含例外結構）" : "規則式草稿（未人工確認）";
+        const trustCls = isSeed
+          ? "bg-light-trust-tested-container dark:bg-dark-trust-tested-container text-light-on-trust-tested-container dark:text-dark-on-trust-tested-container"
+          : "bg-light-trust-draft-container dark:bg-dark-trust-draft-container text-light-on-trust-draft-container dark:text-dark-on-trust-draft-container";
+        const excNote = r.exceptionText
+          ? `<p class="font-body text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">文字但書（待結構化為例外規則 ID）：${esc(r.exceptionText)}</p>`
+          : "";
+        return `
+          <article class="rounded-md border ${borderCls} p-gutter-md flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
+              <div class="flex flex-wrap items-center gap-gutter-xs">
+                <span class="font-title text-title-md">${esc(formatRuleId(r))}</span>
+                <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[r.kind] || normBadgeClass.constitutive} font-label text-label-sm">${esc(normLabelMap[r.kind] || r.kind)}</span>
+                ${r.priority ? `<span class="px-gutter-sm py-gutter-xs rounded bg-light-surface-container dark:bg-dark-surface-container font-label text-label-sm">優先序 ${esc(r.priority)}</span>` : ""}
+              </div>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full ${trustCls} font-label text-label-sm">${esc(trustLabel)}</span>
+            </div>
+            <p class="font-body text-body-md">${esc(r.effectText || r.effect)}</p>
+            ${excNote}
+            <details class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
+              <summary class="flex items-center justify-between min-h-[40px] px-gutter-md cursor-pointer list-none font-label text-label-md">
+                <span>展開推論軌跡（條件 → 例外 → 原文）</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">expand_more</span>
+              </summary>
+              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md">
+                <p><strong>成立條件：</strong>${esc(condToText(r.condition))}</p>
+                <p><strong>例外規則：</strong>${(r.exceptions && r.exceptions.length) ? esc(r.exceptions.map(x => typeof x === "string" ? x : (x.law + "第" + x.article + "條")).join("、")) : "（無已連線例外）"}</p>
+                <p class="text-light-on-surface-variant dark:text-dark-on-surface-variant"><strong>原文：</strong>${esc(r.sourceText || "")}</p>
+              </div>
+            </details>
+          </article>
+        `;
+      }
+
+      function renderLedgerOverlay(evalRes) {
+        const banner = document.getElementById("ledger-banner");
+        const enabled = document.getElementById("ledger-toggle").checked;
+        if (!enabled) { banner.setAttribute("hidden", ""); return; }
+        const matched = [];
+        for (const r of evalRes.triggered) {
+          const needle = r.law + r.article;
+          for (const c of CONS_LIST) {
+            if ((c.targets || []).some(t => t.replace(/\s+/g, "").startsWith(needle))) {
+              matched.push({ statute: formatRuleId(r), judgment: c.case, effect: c.effect });
+            }
+          }
+        }
+        banner.removeAttribute("hidden");
+        if (matched.length === 0) {
+          banner.innerHTML = `<span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">verified_user</span><p class="font-body text-body-md">已比對 ${CONS_LIST.length} 筆憲判字清單：目前觸發的條文中，無命中已登錄之憲判標的（不代表絕對無關，部分案件標的仍待逐條細化）。</p>`;
+        } else {
+          banner.innerHTML = `<span class="material-symbols-outlined text-[20px] shrink-0" aria-hidden="true">gavel</span><div class="font-body text-body-md"><strong>憲判字命中提醒：</strong>${matched.map(m => esc(m.statute + " ← " + m.judgment + "（" + m.effect + "）")).join("；")}</div>`;
+        }
+      }
+
       function renderResults() {
-        const noFactsEl = document.getElementById('state-no-facts');
-        const readyEl = document.getElementById('state-ready');
-        const loadingEl = document.getElementById('state-loading');
-        const emptyEl = document.getElementById('state-empty');
-        const errorEl = document.getElementById('state-error');
-        [noFactsEl, readyEl, loadingEl, emptyEl, errorEl].forEach(el => el.setAttribute('hidden', ''));
-
-        if (currentViewState !== 'ready') {
-          document.getElementById('state-' + currentViewState).removeAttribute('hidden');
-          return;
-        }
+        syncHash();
+        if (!RULES.length) return;
         if (selectedFacts.size === 0) {
-          noFactsEl.removeAttribute('hidden');
-          document.getElementById('mobile-summary-text').textContent = '尚未勾選事實（請至少選 1 項）';
+          setState("no-facts");
+          document.getElementById("mobile-summary-text").textContent = "尚未勾選事實";
           return;
         }
-
-        const matchedRules = db.rules.filter(r => r.requires.every(req => selectedFacts.has(req)));
-        const applicable = matchedRules.filter(r => r.outcomeState === 'applicable');
-        const defeated = matchedRules.filter(r => r.outcomeState === 'defeated');
-        const hasConflict = db.conflictPair.requires.every(req => selectedFacts.has(req));
-
-        if (applicable.length === 0 && defeated.length === 0 && !hasConflict) {
-          emptyEl.removeAttribute('hidden');
-          document.getElementById('mobile-summary-text').textContent = '適用 0｜被推翻 0｜衝突 0';
+        const ev = evaluate(RULES, selectedFacts);
+        lastEval = ev;
+        if (ev.triggered.length === 0) {
+          setState("empty");
+          document.getElementById("mobile-summary-text").textContent = "適用 0｜被推翻 0｜競合 0";
           return;
         }
+        setState("ready");
+        document.getElementById("mobile-summary-text").textContent = `適用 ${ev.applied.length}｜被推翻 ${ev.defeated.length}｜競合 ${ev.conflicts.length}`;
 
-        readyEl.removeAttribute('hidden');
-        document.getElementById('mobile-summary-text').textContent = `適用 ${applicable.length}｜被推翻 ${defeated.length}｜衝突 ${hasConflict ? 1 : 0}`;
+        const concEl = document.getElementById("conclusion-banner");
+        if (ev.conclusion) {
+          concEl.innerHTML = `<span class="font-label text-label-sm text-light-applicable dark:text-dark-applicable">最高優先序（${ev.maxPriority}）單一結論</span><p class="font-headline text-headline-sm">${esc(ev.conclusion)}</p>`;
+        } else if (ev.conflicts.length > 1) {
+          concEl.innerHTML = `<span class="font-label text-label-sm text-light-conflict dark:text-dark-conflict">同優先序（${ev.maxPriority}）多效果同時觸發・不硬選單一結論</span><p class="font-body text-body-md">出現 ${ev.conflicts.length} 種不同效果：${ev.conflicts.map(x => "「" + esc(x) + "」").join("、")}</p>`;
+        } else {
+          concEl.innerHTML = `<p class="font-body text-body-md">無明確單一結論。</p>`;
+        }
 
-        // 適用組
-        const appGroup = document.getElementById('applicable-group');
-        appGroup.innerHTML = applicable.length ? `
+        renderLedgerOverlay(ev);
+
+        const conGroup = document.getElementById("conflict-group");
+        conGroup.innerHTML = ev.conflicts.length > 1 ? `
           <div class="flex items-center gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-applicable dark:bg-dark-applicable text-light-on-applicable dark:text-dark-on-applicable font-label text-label-md tabular-nums">${applicable.length}</span>
-            <h2 class="font-headline text-headline-md text-light-applicable dark:text-dark-applicable">這些適用</h2>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-conflict dark:bg-dark-conflict text-light-on-conflict dark:text-dark-on-conflict font-label text-label-md tabular-nums">${ev.conflicts.length}</span>
+            <h2 class="font-headline text-headline-md text-light-conflict dark:text-dark-conflict">同優先序同時觸發（多個不同效果）</h2>
           </div>
           <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
-            ${applicable.map(r => `
-              <article class="rounded-md bg-light-surface-container-lowest dark:bg-dark-surface-container-low border border-light-applicable dark:border-dark-applicable p-gutter-md flex flex-col gap-gutter-sm">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-                  <div class="flex flex-wrap items-center gap-gutter-xs">
-                    <span class="font-title text-title-md">${r.statuteId}</span>
-                    <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[r.normType]} font-label text-label-sm">${r.normLabel}</span>
-                  </div>
-                  <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-trust-verified-container dark:bg-dark-trust-verified-container text-light-on-trust-verified-container dark:text-dark-on-trust-verified-container font-label text-label-sm">
-                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">verified</span><span>${r.trustLabel}</span>
-                  </span>
-                </div>
-                <p class="font-body text-body-md">${r.outcomeText}</p>
-                <details class="group rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-low dark:bg-dark-surface-container">
-                  <summary class="flex items-center justify-between min-h-[44px] px-gutter-md py-gutter-sm cursor-pointer list-none font-label text-label-md">
-                    <span>展開推論樹（成立條件 → 例外 → 效果）</span>
-                    <span class="material-symbols-outlined text-[20px] group-open:rotate-180" aria-hidden="true">expand_more</span>
-                  </summary>
-                  <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs font-body text-body-md">
-                    ${(r.reasoningSteps || []).map(s => `<p>${s}</p>`).join('')}
-                    <details class="mt-gutter-xs"><summary class="min-h-[44px] flex items-center font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant cursor-pointer">進階：查看驗證詳情</summary><p class="font-mono text-mono-sm">Lean Proof ID: ${r.leanProofId}</p></details>
-                  </div>
-                </details>
-              </article>
-            `).join('')}
+            ${ev.top.map(r => renderRuleCard(r, false, r.__isSeed)).join("")}
           </div>
-        ` : '';
+        ` : "";
 
-        // 被推翻組
-        const defGroup = document.getElementById('defeated-group');
-        defGroup.innerHTML = defeated.length ? `
+        const appGroup = document.getElementById("applicable-group");
+        appGroup.innerHTML = ev.applied.length ? `
           <div class="flex items-center gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-defeated dark:bg-dark-defeated text-light-on-defeated dark:text-dark-on-defeated font-label text-label-md tabular-nums">${defeated.length}</span>
-            <h2 class="font-headline text-headline-md text-light-defeated dark:text-dark-defeated">這些本來適用，但被例外取消</h2>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-applicable dark:bg-dark-applicable text-light-on-applicable dark:text-dark-on-applicable font-label text-label-md tabular-nums">${ev.applied.length}</span>
+            <h2 class="font-headline text-headline-md text-light-applicable dark:text-dark-applicable">適用（未被例外撤銷）</h2>
           </div>
-          ${defeated.map(r => `
-            <article class="rounded-md bg-light-surface-container-low dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-sm">
-              <div class="flex flex-wrap items-center justify-between gap-gutter-xs">
-                <div class="flex flex-wrap items-center gap-gutter-xs">
-                  <span class="font-title text-title-md">${r.statuteId}</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[r.normType]} font-label text-label-sm">${r.normLabel}</span>
-                </div>
-                <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-trust-tested-container dark:bg-dark-trust-tested-container text-light-on-trust-tested-container dark:text-dark-on-trust-tested-container font-label text-label-sm">
-                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">science</span><span>${r.trustLabel}</span>
-                </span>
-              </div>
-              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">${r.outcomeText}</p>
-            </article>
-          `).join('')}
-        ` : '';
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            ${ev.applied.slice(0, 40).map(r => renderRuleCard(r, false, r.__isSeed)).join("")}
+          </div>
+        ` : "";
 
-        // 衝突組（上下對照卡）
-        const conGroup = document.getElementById('conflict-group');
-        const cp = db.conflictPair;
-        conGroup.innerHTML = hasConflict ? `
+        const defGroup = document.getElementById("defeated-group");
+        defGroup.innerHTML = ev.defeated.length ? `
           <div class="flex items-center gap-gutter-sm">
-            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-conflict dark:bg-dark-conflict text-light-on-conflict dark:text-dark-on-conflict font-label text-label-md tabular-nums">1</span>
-            <h2 class="font-headline text-headline-md text-light-conflict dark:text-dark-conflict">這兩條同時成立但結果相反，需要進一步判斷</h2>
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-full bg-light-defeated dark:bg-dark-defeated text-light-on-defeated dark:text-dark-on-defeated font-label text-label-md tabular-nums">${ev.defeated.length}</span>
+            <h2 class="font-headline text-headline-md text-light-defeated dark:text-dark-defeated">被例外推翻（defeated）</h2>
           </div>
-          <div class="rounded-md border-2 border-light-conflict dark:border-dark-conflict bg-light-surface-container-lowest dark:bg-dark-surface-container-low p-gutter-md flex flex-col gap-gutter-md">
-            <p class="font-label text-label-md text-light-conflict dark:text-dark-conflict">${cp.issue}</p>
-            <div class="flex flex-col gap-gutter-sm">
-              <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
-                  <span class="font-title text-title-md">條文 A：${cp.ruleA.statuteId}</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[cp.ruleA.normType]} font-label text-label-sm">${cp.ruleA.normLabel}</span>
-                </div>
-                <p class="font-body text-body-md">${cp.ruleA.outcomeText}</p>
-              </div>
-              <div class="flex justify-center"><span class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-conflict-container dark:bg-dark-conflict-container text-light-on-conflict-container dark:text-dark-on-conflict-container font-label text-label-sm"><span class="material-symbols-outlined text-[16px]" aria-hidden="true">bolt</span><span>結果相反・互相衝突</span></span></div>
-              <div class="rounded bg-light-surface-container-low dark:bg-dark-surface-container p-gutter-md border border-light-outline-variant dark:border-dark-outline-variant">
-                <div class="flex flex-wrap items-center justify-between gap-gutter-xs mb-gutter-xs">
-                  <span class="font-title text-title-md">條文 B：${cp.ruleB.statuteId}</span>
-                  <span class="px-gutter-sm py-gutter-xs rounded ${normBadgeClass[cp.ruleB.normType]} font-label text-label-sm">${cp.ruleB.normLabel}</span>
-                </div>
-                <p class="font-body text-body-md">${cp.ruleB.outcomeText}</p>
-              </div>
-            </div>
+          <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-md">
+            ${ev.defeated.map(r => renderRuleCard(r, true, r.__isSeed)).join("")}
           </div>
-        ` : '';
+        ` : "";
       }
 
       function renderAll() { renderFacts(); renderResults(); }
-      renderAll();
 
-      document.getElementById('clear-all-facts').addEventListener('click', () => { selectedFacts.clear(); renderAll(); });
-      document.getElementById('restore-default-facts').addEventListener('click', () => { db.facts.filter(f => f.default).forEach(f => selectedFacts.add(f.id)); renderAll(); });
-      document.getElementById('fact-search').addEventListener('input', (e) => {
-        const v = e.target.value.trim();
-        (v.includes('房東') || v.includes('房客')) ? document.getElementById('synonym-hint').removeAttribute('hidden') : document.getElementById('synonym-hint').setAttribute('hidden', '');
-      });
-      document.getElementById('ledger-toggle').addEventListener('change', (e) => {
-        e.target.checked ? document.getElementById('ledger-banner').removeAttribute('hidden') : document.getElementById('ledger-banner').setAttribute('hidden', '');
-      });
-      document.getElementById('counterfactual-btn').addEventListener('click', () => document.getElementById('counterfactual-modal').removeAttribute('hidden'));
-      document.getElementById('close-cf-btn').addEventListener('click', () => document.getElementById('counterfactual-modal').setAttribute('hidden', ''));
-      document.getElementById('copy-link-btn').addEventListener('click', () => { document.getElementById('copy-link-text').textContent = '已複製連結'; setTimeout(() => document.getElementById('copy-link-text').textContent = '複製分享連結', 1500); });
-      document.getElementById('copy-cite-btn').addEventListener('click', () => { document.getElementById('copy-cite-text').textContent = '已複製引註'; setTimeout(() => document.getElementById('copy-cite-text').textContent = '複製引註摘要', 1500); });
+      async function boot() {
+        setState("loading");
+        try {
+          const [rulesData, consData] = await Promise.all([
+            fetch("rules.json").then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); }),
+            fetch("cons_all.json").then(r => r.ok ? r.json() : []).catch(() => [])
+          ]);
+          RULES = rulesData.map((r, i) => ({ ...r, __isSeed: i < 4 }));
+          CONS_LIST = Array.isArray(consData) ? consData : [];
+          const seedFacts = [...new Set(RULES.slice(0, 4).flatMap(r => factDeps(r.condition)))];
+          const freq = new Map();
+          RULES.slice(4).forEach(r => factDeps(r.condition).forEach(f => {
+            if (f.length >= 2) freq.set(f, (freq.get(f) || 0) + 1);
+          }));
+          const otherFacts = [...freq.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0]).filter(f => !seedFacts.includes(f));
+          ALL_FACTS = [...seedFacts, ...otherFacts];
 
-      window.setTrialViewState = function (state) {
-        currentViewState = state;
-        document.querySelectorAll('.state-btn').forEach(btn => {
-          const active = btn.dataset.viewState === state;
-          btn.className = active
-            ? 'state-btn min-h-[36px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
-            : 'state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
+          if (!loadStateFromHash()) {
+            selectedFacts = new Set(PRESETS.defense);
+          }
+          renderAll();
+        } catch (e) {
+          setState("error", "無法讀取 rules.json（" + e.message + "）。");
+        }
+      }
+
+      document.querySelectorAll(".preset-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          selectedFacts = new Set(PRESETS[btn.dataset.preset] || []);
+          renderAll();
         });
-        renderResults();
-      };
-      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setTrialViewState(b.dataset.viewState)));
+      });
+      document.getElementById("clear-all-facts").addEventListener("click", () => { selectedFacts.clear(); renderAll(); });
+      document.getElementById("restore-default-facts").addEventListener("click", () => { selectedFacts = new Set(PRESETS.defense); renderAll(); });
+      document.getElementById("fact-search").addEventListener("input", e => { factQuery = e.target.value.trim(); renderFacts(); });
+      document.getElementById("ledger-toggle").addEventListener("change", () => { if (lastEval) renderLedgerOverlay(lastEval); });
+      document.getElementById("retry-btn").addEventListener("click", boot);
+
+      document.getElementById("copy-link-btn").addEventListener("click", async () => {
+        try { await navigator.clipboard.writeText(location.href); } catch (e) {}
+        const t = document.getElementById("copy-link-text");
+        t.textContent = "已複製分享連結";
+        setTimeout(() => t.textContent = "複製分享連結", 1500);
+      });
+
+      document.getElementById("copy-cite-btn").addEventListener("click", async () => {
+        const txt = lastEval
+          ? `law-lean 試算｜事實：${[...selectedFacts].join("、")}｜結論：${lastEval.conclusion || "競合：" + lastEval.conflicts.join(" / ")}｜適用：${lastEval.applied.map(formatRuleId).join("、")}｜被推翻：${lastEval.defeated.map(formatRuleId).join("、") || "無"}`
+          : "law-lean 試算（尚無結果）";
+        try { await navigator.clipboard.writeText(txt); } catch (e) {}
+        const t = document.getElementById("copy-cite-text");
+        t.textContent = "已複製引註摘要";
+        setTimeout(() => t.textContent = "複製引註摘要", 1500);
+      });
+
+      document.getElementById("counterfactual-btn").addEventListener("click", () => {
+        const body = document.getElementById("cf-body");
+        if (!lastEval || selectedFacts.size === 0) {
+          body.innerHTML = "<p>請先勾選至少一項事實再進行翻盤分析。</p>";
+        } else {
+          const baseConc = lastEval.conclusion || ("CONFLICT:" + lastEval.conflicts.join("|"));
+          const baseDef = lastEval.defeated.length;
+          const flips = [];
+          for (const fid of selectedFacts) {
+            const alt = new Set(selectedFacts);
+            alt.delete(fid);
+            const r = evaluate(RULES, alt);
+            const altConc = r.conclusion || ("CONFLICT:" + r.conflicts.join("|"));
+            if (altConc !== baseConc || r.defeated.length !== baseDef) {
+              flips.push(`<li>移除「<strong>${esc(fid)}</strong>」→ 結論變為「${esc(r.conclusion || (r.conflicts.length ? "競合：" + r.conflicts.join("／") : "無"))}」（被推翻 ${r.defeated.length} 條）</li>`);
+            }
+          }
+          body.innerHTML = flips.length
+            ? `<p>逐一移除目前已選事實並重算可廢止求值器，會改變結論或推翻結果的關鍵爭點如下：</p><ul class="list-disc pl-6 flex flex-col gap-2">${flips.join("")}</ul>`
+            : `<p>單獨移除任一已選事實，最高優先序結論與被推翻條數均不變。</p>`;
+        }
+        document.getElementById("counterfactual-modal").removeAttribute("hidden");
+      });
+      document.getElementById("close-cf-btn").addEventListener("click", () => document.getElementById("counterfactual-modal").setAttribute("hidden", ""));
+
+      boot();
     })();
   </script>
-
-
 </body></html>

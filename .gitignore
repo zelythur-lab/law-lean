@@ -1,2 +1,4 @@
 .lake/
 .lawdb/
+AGENTS.md
+__pycache__/

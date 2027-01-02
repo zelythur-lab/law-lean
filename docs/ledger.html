@@ -512,14 +512,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const el = document.getElementById('ledger-' + s);
           s === state ? el.removeAttribute('hidden') : el.setAttribute('hidden', '');
         });
-        document.querySelectorAll('.state-btn').forEach(btn => {
-          const active = btn.dataset.viewState === state;
-          btn.className = active
-            ? 'state-btn min-h-[44px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
-            : 'state-btn min-h-[44px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
-        });
       };
-      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setLedgerViewState(b.dataset.viewState)));
     })();
   </script>
 

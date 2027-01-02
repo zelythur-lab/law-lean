@@ -402,12 +402,6 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
               <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">由失效期限日動態計算剩餘天數，逾期紅標置頂。</p>
             </div>
             <div class="flex flex-wrap items-center gap-gutter-sm">
-              <div class="inline-flex rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface-container-lowest dark:bg-dark-surface-container p-gutter-xs" role="group" aria-label="資料狀態預覽切換">
-                
-                
-                
-                
-              </div>
               <a href="ledger.html" class="inline-flex items-center gap-gutter-xs min-h-[44px] font-label text-label-lg text-light-primary dark:text-dark-primary hover:underline">
                 <span>查看完整效力帳本</span>
                 <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
@@ -577,14 +571,7 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
           const el = document.getElementById('countdown-' + s);
           s === state ? el.removeAttribute('hidden') : el.setAttribute('hidden', '');
         });
-        document.querySelectorAll('.state-btn').forEach(btn => {
-          const active = btn.dataset.viewState === state;
-          btn.className = active
-            ? 'state-btn min-h-[36px] px-gutter-sm rounded bg-light-primary dark:bg-dark-primary text-light-on-primary dark:text-dark-on-primary font-label text-label-sm'
-            : 'state-btn min-h-[36px] px-gutter-sm rounded font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant';
-        });
       };
-      document.querySelectorAll('.state-btn').forEach(b => b.addEventListener('click', () => window.setHomeViewState(b.dataset.viewState)));
     })();
   </script>
 
