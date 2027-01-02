@@ -52,7 +52,7 @@ def validate_draft(d):
 POWER_WORDS = ["請求", "解除", "宣告", "撤銷", "選任", "聲請", "訴請", "召集", "終止", "辭任", "解任", "指定", "承認", "追認", "撤回", "讓與", "主張", "行使", "拍賣", "提存", "減輕", "免除", "申請", "催告", "除去", "解散", "變更", "求償", "抗辯", "禁止", "處分", "限制", "否認", "提起", "回贖", "拋棄", "扣減", "選定", "調整", "設定", "代表"]
 
 _ITEM_RE = re.compile(r"^[一二三四五六七八九十百千]+、")
-_EXCEPT_RE = re.compile(r"除([^，。；]{1,60}?)外，?")
+_EXCEPT_RE = re.compile(r"除([^。；]{1,80}?)外(?=[，。])")
 _PROVISO_SPLIT_RE = re.compile(r"(?<!於)但(?!書|見)")
 
 
@@ -91,6 +91,8 @@ def split_condition_effect(sentence):
     s = sentence.strip("，。；： ")
     # 1. 「X，於Y（不）準用之/適用之/亦同」避免貪婪誤切「得...情形」
     m = re.match(r"^(.{2,140}?)，於(.{2,120}?)((?:不)?(?:準用|適用)之|亦同)$", s)
+    if m and m.group(1).endswith("規定") and m.group(2) in ("本條", "本法", "前項"):
+        return None, s
     if m:
         cond = m.group(2).strip("， ")
         eff = (m.group(1).strip("， ") + "，" + m.group(3)).strip("。")
@@ -104,20 +106,35 @@ def split_condition_effect(sentence):
     # 3. 「X者，應/得/不得/須/負/由/以/視為/推定Y」
     m = re.match(r"^(.{2,120}?)者，((?:應|得|不得|須|負|由|以|視為|推定).+)$", s)
     if m:
-        return m.group(1).strip("， "), m.group(2).strip("。：:")
+        return re.sub(r"^(若|如|倘)", "", m.group(1).strip("， ")), m.group(2).strip("。：:")
     # 4. 「X者/時/後/前，Y」
     m = re.match(r"^(.{2,120}?)(?:者|時|後|前)，(.+)$", s)
     if m:
-        return m.group(1).strip("， "), m.group(2).strip("。：:")
-    # 5. 「因/於/若/在X，Y」
-    m = re.match(r"^(?:因|於|若|在)(.{2,120}?)[，](.+)$", s)
+        return re.sub(r"^(若|如|倘)", "", m.group(1).strip("， ")), m.group(2).strip("。：:")
+    # 5. 「X，無效/不生效力/視為/推定Y」整段前文是條件（未得…所為之行為，無效）
+    m = re.match(r"^(.{2,160}?)[，](無效|不生效力|失其效力|視為.+|推定.+|不罰|免罰)$", s)
+    if m:
+        return re.sub(r"^(若|如|倘)", "", m.group(1).strip("， ")), m.group(2).strip("。：:")
+    # 6. 「因/於/若/如/倘/在X，Y」
+    m = re.match(r"^(?:因|於|若|如|倘|在)(.{2,120}?)[，](.+)$", s)
     if m:
         return m.group(1).strip("， "), m.group(2).strip("。：:")
-    # 6. 「主詞 + 應/得/不得/須/負 + 效果」（排除「於...得」「未依...得」「取得」「應得」「所得」「不得」）
-    m = re.match(r"^(.{2,40}?)(?<![不應所取])(應|得|不得|須|負)(.+)$", s)
-    if m and not re.search(r"(於|未依|而|以|所)$", m.group(1)):
-        return m.group(1).strip("， "), (m.group(2) + m.group(3)).strip("。：:")
-    # 7. 無冒號句尾
+    # 7. 主詞 + modal：逐個找，跳過條件裡的假 modal
+    #    未得/非經/不得已/取得/獲得/應得/所得 的「得」不是效果（民法79條曾切成「…人未」）
+    for mm in re.finditer(r"應|不得|得|須|負", s):
+        i = mm.start()
+        if i < 2 or i > 60:
+            continue
+        prev, word = s[i - 1], mm.group(0)
+        if word == "得" and prev in "未非不取獲應所值記懂":
+            continue
+        if word == "應" and s[i:i + 2] in ("應繼", "應有", "應付", "應收", "應納"):
+            continue
+        cond = s[:i].strip("， ")
+        if cond.endswith(("未", "非", "不", "於", "而", "以", "所")) or "，" in cond[-6:]:
+            continue
+        return re.sub(r"^(若|如|倘)", "", cond), s[i:].strip("。：:")
+    # 8. 無冒號句尾
     return None, s.strip("。：:")
 
 
@@ -205,7 +222,7 @@ def extract(row):
 
     if items_cond is not None and re.search(r"如下|左列|下列|情形", main):
         condition = items_cond
-        effect = re.sub(r"(如下|左列事項|下列事項)?[:：]?$", "", main).strip("，。：:")
+        effect = re.sub(r"(如下|左列事項|下列事項)?[:：]?$", "", main).strip("，。：:") or "依下列事項辦理"
         cond_text = "符合下列情形之一"
     elif items_cond is not None and cond_text is None:
         condition = items_cond

@@ -12,6 +12,13 @@
 清單頁：https://cons.judicial.gov.tw/judcurrentNew1.aspx?fid=38
 存檔：pipeline/data/cons_all.json
 
+## 大法官解釋（釋字）
+
+全國法規資料庫司法解釋清單（大法官解釋舊制），政府資料開放授權條款第1版。
+清單頁：https://law.moj.gov.tw/Law/LawSearchJudge.aspx?ty=B1
+存檔：pipeline/data/shizi_list.json（釋字第1至813號解釋文與解釋日期；理由書不在清單頁，未抓）
+抓取程式：pipeline/fetch_shizi.py（限速、頁面快取可續跑）
+
 ## 最高法院大法庭
 
 司法院法學資料檢索 legal.judicial.gov.tw，大法庭統一見解裁判 65 筆（民事26、刑事39）。
