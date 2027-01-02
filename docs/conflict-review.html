@@ -6,7 +6,7 @@
 let data=[],res=JSON.parse(localStorage.getItem('conflict_review')||'{}');
 fetch('conflicts.json').then(r=>r.json()).then(d=>{data=d;render()});
 function render(){document.getElementById('prog').textContent='已審 '+Object.keys(res).length+' / '+data.length;
-document.getElementById('app').innerHTML=data.map((c,i)=>`<article><h2>${i+1}. 條件：${c.condition}</h2><p>嚴重度 ${c.severity}・未人工確認</p>${c.rules.map(r=>`<div class="rule"><b>${r.statute}</b>（${r.kind}）<br>效果：${r.effect}${r.exceptionText?'<br>但書：'+r.exceptionText:''}</div>`).join('')}<button onclick="mark(${i},'真衝突')">真衝突</button><button onclick="mark(${i},'假警報')">假警報</button><input placeholder="備註" value="${(res[i+'_note']||'')}" onchange="note(${i},this.value)"><span>${res[i]||'未審'}</span></article>`).join('')}
+document.getElementById('app').innerHTML=data.map((c,i)=>`<article><h2>${i+1}. 條件：${c.condition}</h2><p>嚴重度 ${c.severity}・未人工確認</p>${c.rules.map(r=>`<div class="rule"><b>${r.statute}</b>（${r.kind}）<br>原文：${r.sourceText||''}<br>效果：${r.effect}${r.exceptionText?'<br>但書：'+r.exceptionText:''}</div>`).join('')}<button onclick="mark(${i},'真衝突')">真衝突</button><button onclick="mark(${i},'假警報')">假警報</button><input placeholder="備註" value="${(res[i+'_note']||'')}" onchange="note(${i},this.value)"><span>${res[i]||'未審'}</span></article>`).join('')}
 function mark(i,v){res[i]=v;save()}function note(i,v){res[i+'_note']=v;save()}
 function save(){localStorage.setItem('conflict_review',JSON.stringify(res));render()}
 function exp(){const b=new Blob([JSON.stringify(res,null,1)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='conflict-review.json';a.click()}
